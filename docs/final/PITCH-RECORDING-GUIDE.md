@@ -42,7 +42,7 @@ That runs to about 8:35 at a comfortable pace. If you're running long on the day
 ## If the demo breaks
 
 1. **Don't debug live.** Say "Let me show you the recording instead," and switch to the backup.
-2. **Backup:** keep `docs/final/video/raw/scene-1-consent.mp4` through `scene-4-underage.mp4` open in QuickTime in one window (or the 16:9 promo `docs/final/video/decID-promo-1920x1080.mp4` from 0:08 to 0:36). Share that window and narrate the same lines.
+2. **Backup:** keep `docs/final/video/raw/scene-1-consent.mp4` through `scene-4-underage.mp4` open in QuickTime in one window (or the 16:9 promo `docs/final/video/decID-promo-1920x1080.mp4` from 0:10.5 to 0:39.5, muted so your own voice carries it). Share that window and narrate the same lines.
 3. **If the page won't load at all** (Wi-Fi): the same build runs offline. Run `npm run site:product` beforehand, then open `site/product/dist/local.html` through any local web server (for example `npx serve site/product/dist`).
 4. Reload clears the demo, so if a step goes wrong mid-demo, reload and restart from the phone. It takes about 5 seconds.
 

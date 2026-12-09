@@ -2,7 +2,7 @@
  * npm run promo-video: records the real hosted prototype (site/product/dist; run
  * `npm run site:product` first) with Playwright, then edits it with ffmpeg into
  *
- *   docs/final/video/decID-promo-1920x1080.mp4   (16:9, about 70 s, no audio: add music and voiceover)
+ *   docs/final/video/decID-promo-1920x1080.mp4   (16:9, 69.5 s, AI voiceover and original music)
  *   docs/final/video/decID-promo-1080x1920.mp4   (9:16 vertical cut for social)
  *   docs/final/video/raw/                        (the full screen recording plus one clean clip per scene, B-roll)
  *
@@ -35,17 +35,17 @@ type Mark = { id: string; start: number; end: number; phone?: Box; site?: Box };
 
 /** The scenes, in order, with the caption shown over each and its length in the edit (seconds). */
 const SCENES: { id: string; caption: string; seconds: number; vertical: "phone" | "site" | "stack" }[] = [
-  { id: "consent", caption: "One question. You see what they learn, and what they don’t.", seconds: 8, vertical: "phone" },
+  { id: "consent", caption: "One question. You see what they learn, and what they don’t.", seconds: 9, vertical: "phone" },
   { id: "checkout", caption: "The shop gets a yes and a signed receipt. Never your ID.", seconds: 6, vertical: "stack" },
   { id: "door", caption: "Same Pass at the door. Matching codes stop borrowed phones.", seconds: 8, vertical: "stack" },
   { id: "underage", caption: "Under 21? The door only learns “Not old enough”.", seconds: 6, vertical: "stack" },
-  { id: "fraud", caption: "Fake, borrowed and passed-back Passes get flagged.", seconds: 7, vertical: "site" },
+  { id: "fraud", caption: "Fake, borrowed and passed-back Passes get flagged.", seconds: 8, vertical: "site" },
   { id: "tamper", caption: "Receipts are anchored on a blockchain. Not even decID can rewrite them.", seconds: 7, vertical: "site" },
   { id: "onboarding", caption: "Businesses sign up, get a key and run a test check in minutes.", seconds: 10, vertical: "stack" },
 ];
 const CARDS = {
-  open: { seconds: 3.5, title: "Prove you’re 21.<br>Nothing else.", sub: "" },
-  problem: { seconds: 5, title: "To prove one fact,<br>you hand over your whole ID.", sub: "About 70,000 government ID photos were exposed in one age-check breach (Discord, October 2025)." },
+  open: { seconds: 4, title: "Prove you’re 21.<br>Nothing else.", sub: "" },
+  problem: { seconds: 6.5, title: "To prove one fact,<br>you hand over your whole ID.", sub: "About 70,000 government ID photos were exposed in one age-check breach (Discord, October 2025)." },
   end: { seconds: 5, title: "decID", sub: "Free for people. From $0.15 a check for businesses.<br>zacharytchung.github.io/decID" },
 };
 
@@ -311,14 +311,20 @@ function build() {
     parts.v.push(v);
   }
   card("end");
+  // Soundtrack: AI voiceover (Kokoro, stock voice) and an original music bed, mastered to -16 LUFS
+  // by docs/final/model/promo_audio.py. Both cuts share it. PROMO_PYTHON must have kokoro installed.
+  const total = [...Object.values(CARDS), ...SCENES].reduce((a, s) => a + s.seconds, 0);
+  const mix = path.join(WORK, "audio", "promo-mix.wav");
+  mkdirSync(path.dirname(mix), { recursive: true });
+  const py = process.env.PROMO_PYTHON || path.join(WORK, "tts-venv", "bin", "python");
+  execFileSync(py, [path.join(ROOT, "docs", "final", "model", "promo_audio.py"), String(total), mix], { stdio: "inherit" });
   for (const [k, name] of [["h", "decID-promo-1920x1080.mp4"], ["v", "decID-promo-1080x1920.mp4"]] as const) {
     const list = path.join(WORK, `list-${k}.txt`);
     writeFileSync(list, parts[k].map((p) => `file '${p}'`).join("\n"));
-    const silent = path.join(OUT, name);
-    // A silent stereo track keeps editors and upload sites happy; music and voiceover are added later.
-    ff(["-f", "concat", "-safe", "0", "-i", list, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", silent]);
-    const secs = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", silent]).toString().trim());
-    console.log(`${name}: ${secs.toFixed(1)} s, ${(statSync(silent).size / 1e6).toFixed(1)} MB`);
+    const out = path.join(OUT, name);
+    ff(["-f", "concat", "-safe", "0", "-i", list, "-i", mix, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out]);
+    const secs = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]).toString().trim());
+    console.log(`${name}: ${secs.toFixed(1)} s, ${(statSync(out).size / 1e6).toFixed(1)} MB`);
   }
 }
 
