@@ -1,5 +1,7 @@
 # Lovable follow-up prompt: update the decID deck for the final pitch
 
+> **Superseded (Dec 9, 2026).** The final deck was built in the repo instead of in Lovable: `site/deck/` (web deck at https://zacharytchung.github.io/decID/deck/, with `npm run deck`), exported to `docs/final/decID-Deck.pdf` and `docs/final/decID-Deck.pptx` (`npm run deck:export`). It follows this spec, with five changes from Professor Borquez's midterm feedback: slide 6 is titled as published research (not "what customers told us") and names the business interviews as the next step; slide 7 ties the SOM to channels; slide 9 compares published Veriff, Persona and Yoti prices; slide 13 is a founder slide ("Why I'm building this"); and slide 14 asks for one specific 60-day pilot with a target. The health-records line on the market slide was cut. This file is kept as the record of the original spec.
+
 This is a **follow-up message for the existing Lovable deck project** (the one built from `docs/PITCH-DECK-PROMPT.md`). It keeps the midterm deck's style and grows it to **14 slides for a 5 to 10 minute fundraising competition pitch**. Every number comes from `docs/final/PNL-SUMMARY.md`, which is generated from the P&L workbook, so the deck, the playbook and the prototype's pricing page all agree.
 
 ## Before you paste
@@ -13,7 +15,7 @@ This is a **follow-up message for the existing Lovable deck project** (the one b
 
 ## How this deck answers the feedback
 
-- **Midterm feedback from Professor Borquez:** `[MIDTERM FEEDBACK: paste it here. For each comment, write the slide number that addresses it. If no written feedback was received, delete this line.]`
+- **Midterm feedback from Professor Borquez** (deck, 112/125): rename the "What customers told us" slide until there is my own data (slide 6); add a slide on me and why I'm the person to build this (slide 13); make the ask specific, one delivery retailer and one bar for a 60-day pilot with a number (slide 14); add richer imagery (full-bleed product screenshots, a dark demo slide, an ID-card illustration). His other points are covered too: SOM tied to channels (slide 7), published competitor pricing (slide 9), and a narrower scope (health records cut from the deck).
 - **My own feedback from the midterm reflection:** the product had become too wide to explain, and the demo confused people. This version tells one story, age checks for online alcohol and venues, and moves health records off the main slides (they are one line on the market slide, as a later vertical). The live demo follows the same guided path the prototype now has.
 - **New for the final:** the business side. Pricing, go-to-market with customer acquisition cost, a P&L with break-even, and an ask with use of funds.
 
@@ -71,7 +73,7 @@ Make `PROTOTYPE_URL = "https://zacharytchung.github.io/decID/"` a single constan
 - Three numbers:
   - "67% would be more comfortable sharing only confirmation they meet the age requirement" (Jumio Online Identity Study, 8,003 adults, Aug 2026)
   - "65% prefer to verify once and reuse it" (same study)
-  - "[INSERT: my survey: n = __, __% likely to use decID]" (only if the survey has been run; otherwise replace this tile with "52% would abandon a purchase over a selfie or liveness check", LexisNexis UK, Jul 2025)
+  - (survey tile; the built deck uses the published-stat fallback: "52% would abandon a purchase over a selfie or liveness check", LexisNexis UK, Jul 2025)
 - Under it, one line: "Prototype: 83 automated end-to-end checks and 68 of 68 security attacks blocked."
 - Notes: "The research says people support age checks but don't want to give up their ID. Two-thirds would rather share only the yes, and two-thirds want to verify once and reuse it, which is exactly the product. [If run: in my own survey of __ people, __% said they'd use it.]"
 
@@ -132,7 +134,7 @@ Make `PROTOTYPE_URL = "https://zacharytchung.github.io/decID/"` a single constan
 - Headline: "Founder-led, built with AI, hiring to the plan."
 - Left: "Zachary Chung, founder. USC dual degree in Computer Science (Viterbi) and Business Administration (Marshall). Undergraduate researcher, USC Networked Systems Lab. Indie iOS developer. Co-founder, CodeCanBridge (coding for students with special needs). Operations Chair, ACM at USC."
 - Middle: "Built with Claude Code as my engineering partner: 178 unit tests, 83 end-to-end prototype checks, 68 of 68 attacks blocked."
-- Right, hiring plan: "Month 1: founding engineer · Month 4: account executive · Month 7: iOS engineer, growth marketer · Year 2: partnerships, compliance counsel". Advisors: "[INSERT: advisor names, or 'Recruiting a compliance advisor and an alcohol-retail operator']".
+- Right, hiring plan: "Month 1: founding engineer · Month 4: account executive · Month 7: iOS engineer, growth marketer · Year 2: partnerships, compliance counsel". Advisors: "Recruiting: a compliance advisor with alcohol beverage control experience, and an operator from an alcohol delivery or venue group".
 - Notes: "I'm a USC junior studying computer science and business, a researcher in the Networked Systems Lab and an iOS developer. I built this with Claude Code as my engineering partner. The gaps are sales and compliance law, so the first hires are a founding engineer and an account executive, with compliance counsel in year two."
 
 ### Slide 14. The ask (0:30)
@@ -152,5 +154,5 @@ Make `PROTOTYPE_URL = "https://zacharytchung.github.io/decID/"` a single constan
 ## After Lovable finishes
 
 - Present it once with the speaker notes and time yourself (target about 8 minutes 30 seconds, inside the 5 to 10 minute window).
-- Copy the deck's share link into `docs/final/SUBMISSION.md` and `PLAYBOOK.md` §16 (`[INSERT: deck link]`).
+- The deck link is https://zacharytchung.github.io/decID/deck/ (in `SUBMISSION.md` and `PLAYBOOK.md` §16).
 - The talking points and the live demo click path are in `docs/final/PITCH-RECORDING-GUIDE.md`.

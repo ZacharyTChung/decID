@@ -1,0 +1,314 @@
+<!--
+  The 14 slides of the decID final pitch deck. site/deck/build.ts wraps this file in index.html.
+  Spec: docs/final/PITCH-DECK-UPDATE-PROMPT.md (content and timings) plus Professor Borquez's midterm
+  feedback (see docs/final/PLAN.md). Style: docs/PITCH-DECK-PROMPT.md. Notes: docs/final/PITCH-RECORDING-GUIDE.md.
+  Every number matches docs/final/PNL-SUMMARY.md.
+-->
+
+<!-- 1 · Title -->
+<section class="slide s-title" data-title="Title" data-time="0:20">
+  <div class="title-copy">
+    <div class="wordmark">{{MARK}}<span>decID</span></div>
+    <h1>Prove you're 21.<br />Nothing else.</h1>
+    <p class="sub">Reusable, private age verification for alcohol sellers and venues.</p>
+    <p class="byline">Zachary Chung · Founder · USC · BUAD 301 Final</p>
+  </div>
+  <img class="shot hero-shot" src="img/15-landing-hero.png" alt="The decID landing page: Prove you're 21. Nothing else." />
+  <aside class="notes">
+    <p class="script">Hi, I'm Zach. Every time you buy a drink or get into a bar, you hand a stranger your whole ID to prove one fact. decID lets you prove that one fact and nothing else, and it's a working product, not a mock-up.</p>
+    <ul><li>Who I am</li><li>The one-line promise</li><li>This is a working product, not a mock-up</li></ul>
+    <p class="nums">Say: "Prove you're 21. Nothing else."</p>
+  </aside>
+</section>
+
+<!-- 2 · Problem -->
+<section class="slide s-problem" data-title="The problem" data-time="0:35">
+  <h2>To prove one fact,<br />you hand over everything.</h2>
+  <div class="problem-grid">
+    <figure class="idcard" aria-label="Illustration of an ID card with every field exposed">
+      <div class="id-top"><span>IDENTIFICATION CARD</span><span class="id-tag">Illustration</span></div>
+      <div class="id-body">
+        <div class="id-photo"><svg viewBox="0 0 80 96" aria-hidden="true"><circle cx="40" cy="34" r="18" /><path d="M8 96c4-22 18-32 32-32s28 10 32 32z" /></svg></div>
+        <dl>
+          <div><dt>Name</dt><dd><mark>ALEX RIVERA</mark></dd></div>
+          <div><dt>Address</dt><dd><mark>1234 MAPLE AVE, APT 5</mark></dd></div>
+          <div><dt>Date of birth</dt><dd><mark>03/14/2001</mark></dd></div>
+          <div><dt>ID number</dt><dd><mark>D1234567</mark></dd></div>
+        </dl>
+      </div>
+      <figcaption><span class="need">What the bar needs: <b>21 or older ✓</b></span><span class="gets">What it gets: all of the above</span></figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b>~70,000</b><span>government ID photos exposed through a vendor handling Discord's age appeals</span><small>Discord, Oct 2025</small></div>
+      <div class="stat"><b>Breached</b><span>IDScan.net, an ID scanner used by bars and venues, confirmed a breach of its cloud systems</span><small>TechCrunch, Sep 2026</small></div>
+      <div class="stat"><b>22 to 28%</b><span>of people finished a government ID upload, against 99% for a checkbox</span><small>Carnegie Mellon CyLab, USENIX Security 2026</small></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="script">Businesses have to check age, and the usual way is to collect an ID photo. Those photos pile up and leak: Discord's vendor exposed about seventy thousand of them, and this year a scanner company used by bars confirmed a breach. Customers hate it too. In a Carnegie Mellon field study, fewer than three in ten people finished an ID upload.</p>
+    <ul><li>You hand over your whole ID to prove one fact</li><li>Those photos pile up and leak</li><li>Customers quit at ID uploads</li></ul>
+    <p class="nums">~70,000 ID photos (Discord's vendor, Oct 2025) · IDScan.net breach (Sep 2026) · fewer than 3 in 10 finish an upload (Carnegie Mellon, 2026)</p>
+  </aside>
+</section>
+
+<!-- 3 · Why now -->
+<section class="slide s-now" data-title="Why now" data-time="0:30">
+  <h2>Checks are mandatory.<br />Private checks just became possible.</h2>
+  <ol class="timeline">
+    <li><b>Jun 2025</b><span>Supreme Court upholds Texas age verification (Free Speech Coalition v. Paxton)</span></li>
+    <li><b>Jul 2025</b><span>UK Online Safety Act age checks begin</span></li>
+    <li><b>Nov 2025</b><span>Apple adds passport-based Digital ID to Wallet</span></li>
+    <li><b>Jan 2027</b><span>California AB 1043 age signals take effect</span></li>
+    <li><b>Dec 2027</b><span>EU businesses must accept the EU digital identity wallet</span></li>
+  </ol>
+  <p class="now-line">Driver's licences are in Apple Wallet in <b>16 states plus Puerto Rico</b>, and browsers can now ask a phone's wallet for one fact.</p>
+  <img class="shot phone now-phone" src="img/02-phone-wallet-share-sheet.png" alt="A phone wallet sheet sharing Over 21 and not the name, birth date or photo" />
+  <aside class="notes">
+    <p class="script">The law and the phone both point the same way. More places require age checks every year, and phones can now share a single fact from a government ID. decID sits right where those meet.</p>
+    <ul><li>Laws require more checks every year</li><li>Phones now hold IDs that can share one fact</li></ul>
+    <p class="nums">Paxton (Jun 2025) · UK checks (Jul 2025) · licences in Apple Wallet in 16 states plus Puerto Rico</p>
+  </aside>
+</section>
+
+<!-- 4 · Solution -->
+<section class="slide s-solution" data-title="The solution" data-time="0:35">
+  <h2>Verify once. Answer with one tap.</h2>
+  <div class="steps3">
+    <figure><img class="shot phone" src="img/02-phone-wallet-share-sheet.png" alt="Wallet share sheet" /><figcaption><i>1</i>Get a Pass once, from the ID already in your phone</figcaption></figure>
+    <figure><img class="shot phone" src="img/04-phone-consent-sheet.png" alt="decID consent sheet: Requested 21 or older" /><figcaption><i>2</i>A business asks one question</figcaption></figure>
+    <figure class="wide"><img class="shot" src="img/05-checkout-verified.png" alt="Hopline checkout: age verified, order confirmed" /><figcaption><i>3</i>It gets yes, plus a signed receipt. Never your ID.</figcaption></figure>
+  </div>
+  <aside class="notes">
+    <p class="script">You verify once and the Pass lives on your phone. A checkout asks one question, and you see exactly what they will and won't learn. The business gets a yes and a signed receipt, and it never stores anything personal, so there is nothing to breach.</p>
+    <ul><li>Verify once</li><li>One question, and you see what they won't learn</li><li>Yes plus a signed receipt; nothing personal stored, so nothing to breach</li></ul>
+    <p class="nums">No numbers needed.</p>
+  </aside>
+</section>
+
+<!-- 5 · Live demo -->
+<section class="slide s-demo dark" data-title="Live demo" data-time="1:30">
+  <h2>Live demo.</h2>
+  <p class="demo-sub">Online at Hopline, then at the Neon Hall door.</p>
+  <div class="demo-main">
+    <img class="shot door" src="img/06-door-ok-to-enter.png" alt="Neon Hall door kiosk: OK TO ENTER with a four-letter code" />
+    <img class="shot phone code" src="img/07-phone-match-code.png" alt="The phone showing the same four-letter code" />
+    <p class="cap">Same 4-letter code on the door and the phone.</p>
+  </div>
+  <div class="demo-side">
+    <img class="shot" src="img/08-door-refused-underage.png" alt="Door kiosk: DO NOT ADMIT, Not old enough" />
+    <p class="cap">Under 21? The door learns only "Not old enough".</p>
+    <div class="qr-block"><div class="qr">{{QR}}</div><p><b>Try it: no install.</b><span>zacharytchung.github.io/decID</span></p></div>
+  </div>
+  <aside class="notes">
+    <p class="script">Let me show you instead. [Live demo, 90 seconds: start the demo, use Alex's demo ID, buy beer at Hopline, scan the Neon Hall door and point out that the codes match, then switch to Sam, who is 16, and get refused.] If the Wi-Fi fails, I play the recording.</p>
+    <ul><li>Phone: Add your ID → Use Alex's demo ID</li><li>Hopline: Verify age → Open on the demo phone → Share</li><li>What Hopline received: a yes and a receipt</li><li>Venue entry → Scan → Share with Neon Hall; the codes match</li><li>Step 4: Try Sam, who is 16 → DO NOT ADMIT</li></ul>
+    <p class="nums">Backup: docs/final/video/raw/scene-1 to scene-4, or the promo from 0:08 to 0:36.</p>
+  </aside>
+</section>
+
+<!-- 6 · Published research (renamed from "What customers told us", per midterm feedback) -->
+<section class="slide s-research" data-title="Published research" data-time="0:30">
+  <p class="kicker">Published research, not yet my own interviews</p>
+  <h2>People want the check.<br />They don't want to hand over the ID.</h2>
+  <div class="bignums">
+    <div><b>67%</b><span>would be more comfortable sharing only confirmation that they meet the age requirement</span><small>Jumio Online Identity Study, 8,003 adults, 2026</small></div>
+    <div><b>65%</b><span>prefer to verify once and reuse it</span><small>Jumio Online Identity Study, 2026</small></div>
+    <div><b>52%</b><span>would abandon a purchase over a selfie or liveness check</span><small>LexisNexis Risk Solutions, UK, Jul 2025</small></div>
+  </div>
+  <div class="research-foot">
+    <p><b>Built and tested:</b> 83 automated end-to-end checks · 68 of 68 security attacks blocked</p>
+    <p><b>Next:</b> 5 to 8 interviews with businesses that must check age, starting with "If a regulator asked you to prove you checked a customer last Friday, what would you show?"</p>
+  </div>
+  <aside class="notes">
+    <p class="script">This slide is published research, not my own interviews yet. People support age checks but don't want to give up their ID. Two-thirds would rather share only the yes, two-thirds want to verify once and reuse it, and half would abandon a purchase over a selfie check. My next step is five to eight conversations with businesses that are legally required to check, to find out whether proving the check is a problem they'd pay to solve.</p>
+    <ul><li>Say plainly: published studies, not my own data</li><li>The product matches what people ask for</li><li>Next: 5 to 8 business interviews</li></ul>
+    <p class="nums">67% and 65% (Jumio, 2026) · 52% (LexisNexis, 2025) · 83 end-to-end checks · 68 of 68 attacks blocked</p>
+  </aside>
+</section>
+
+<!-- 7 · Market -->
+<section class="slide s-market" data-title="Market" data-time="0:30">
+  <h2>A large market with a clear first wedge.</h2>
+  <div class="market-grid">
+    <div class="circles" aria-hidden="true">
+      <div class="c tam"><span>TAM</span></div>
+      <div class="c sam"><span>SAM</span></div>
+      <div class="c som"><span>SOM</span></div>
+    </div>
+    <dl class="market-list">
+      <div><dt>TAM <b>$44.2B</b></dt><dd>Digital identity solutions (2025), 20% a year to $132B by 2031 · MarketsandMarkets</dd></div>
+      <div><dt>SAM <b>about $5.4B</b></dt><dd>Age verification (2025), about 17% a year · Mordor Intelligence, 2026</dd></div>
+      <div><dt>SOM <b>$2.2M revenue in year 3</b></dt><dd>About 460 active merchants: US online alcohol sellers and 21+ venues first, then cannabis, vape and ticketing</dd></div>
+    </dl>
+  </div>
+  <p class="channel-line"><b>How we reach them (years 1 to 3, 608 merchants won):</b> 288 through POS and delivery partners · 222 through direct sales · about 100 through LinkedIn ads and trade shows</p>
+  <aside class="notes">
+    <p class="script">Digital identity is a forty-four-billion-dollar market, and age verification alone is about five billion and growing seventeen percent a year. We start where a check is legally required at every sale, online alcohol and venues. That's about 460 active merchants and 2.2 million dollars of revenue in year three, and the P&L ties every one of them to a channel: partners, direct sales, and ads and trade shows.</p>
+    <ul><li>Big market, focused wedge</li><li>Every merchant in the SOM comes from a named channel</li></ul>
+    <p class="nums">TAM $44.2B · SAM about $5.4B, about 17% a year · year 3 revenue $2.21M · 288 partner, 222 direct, about 100 ads and shows</p>
+  </aside>
+</section>
+
+<!-- 8 · Competition -->
+<section class="slide s-comp" data-title="Competition" data-time="0:30">
+  <h2>The only one that shares one fact<br />and gives the business proof.</h2>
+  <div class="quad">
+    <div class="axis-y"><span>↑ Business<br />gets proof</span><span>No proof<br />↓</span></div>
+    <div class="plane">
+      <div class="dot decid" style="left:12%;top:24%"><i></i><b>decID</b></div>
+      <div class="dot" style="left:6%;top:64%"><i></i>Apple / Google Wallet ID</div>
+      <div class="dot" style="left:6%;top:80%"><i></i>k-ID AgeKey (online platforms)</div>
+      <div class="dot" style="left:36%;top:90%"><i></i>TruAge (scan at the register)</div>
+      <div class="dot" style="left:64%;top:62%"><i></i>ID upload + selfie<br />(Persona, Veriff, Yoti)</div>
+      <div class="dot" style="left:64%;top:77%"><i></i>ID scanners (IDScan.net)</div>
+      <div class="dot" style="left:64%;top:90%"><i></i>Bouncer looks at a plastic ID</div>
+    </div>
+    <div class="axis-x"><span>← Shares one fact</span><span>Shares the whole ID →</span></div>
+  </div>
+  <p class="comp-cap">We build on wallet IDs. We add signed, independently checkable receipts, and checks at the door.</p>
+  <aside class="notes">
+    <p class="script">Upload vendors take the whole ID. Wallet IDs and newer reusable credentials like k-ID's AgeKey share one fact, but they are built for online platforms and don't give a bar or a liquor store a record it can show a regulator. decID does both, and it works at the door.</p>
+    <ul><li>Upload vendors take everything</li><li>Wallets and AgeKey share one fact but give a bar no record</li><li>decID gives both, at the door too</li></ul>
+    <p class="nums">No numbers needed.</p>
+  </aside>
+</section>
+
+<!-- 9 · Business model -->
+<section class="slide s-model" data-title="Business model" data-time="0:35">
+  <h2>Businesses pay. People never do.<br />No ads, ever.</h2>
+  <div class="model-grid">
+    <div>
+      <img class="shot pricing" src="img/16-pricing.png" alt="decID pricing: Pay as you go, Compliance and Scale" />
+      <div class="compare" role="img" aria-label="Price per check: decID 5 to 15 cents; Persona 1 dollar; Veriff 80 cents to 1.89 dollars">
+        <h3>Price per check, from published price lists</h3>
+        <div class="row us"><span>decID</span><div class="track"><div class="bar" style="left:2.5%;width:5%"></div></div><span class="val">$0.05 to $0.15</span></div>
+        <div class="row"><span>Persona</span><div class="track"><div class="bar" style="left:0;width:50%"></div></div><span class="val">$1.00</span></div>
+        <div class="row"><span>Veriff</span><div class="track"><div class="bar" style="left:40%;width:54.5%"></div></div><span class="val">$0.80 to $1.89</span></div>
+        <small>Veriff pricing page, 2026 · Persona startup program, $1 a check after 500, 2026 · Yoti: £1.80 to £2.50 on UK G-Cloud, 2026</small>
+      </div>
+    </div>
+    <div class="model-right">
+      <p><b>$0.15</b> a check · <b>$149</b>/month + $0.08 · <b>$499</b>/month + $0.05</p>
+      <p><b>$1.00</b> once, when a check activates a new Pass</p>
+      <img class="chart" src="img/revenue-mix.png" alt="Chart: revenue mix by year" />
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="script">The business pays per check, at a fraction of what upload vendors publish: Veriff charges eighty cents to a dollar eighty-nine. A compliance plan adds the auditor export, fraud alerts and the assistant. A one-time dollar covers the ID check behind a new Pass. People never pay, and because this is a privacy product we will never sell ads or data.</p>
+    <ul><li>Businesses pay per check plus an optional plan</li><li>A one-time fee covers the ID check behind a new Pass</li><li>People never pay; no ads because it's a privacy product</li></ul>
+    <p class="nums">$0.15 · $149 + $0.08 · $499 + $0.05 · $1.00 per new Pass · Veriff $0.80 to $1.89 · Persona $1 · Yoti £1.80 to £2.50</p>
+  </aside>
+</section>
+
+<!-- 10 · Go-to-market -->
+<section class="slide s-gtm" data-title="Go-to-market" data-time="0:40">
+  <h2>Land where the law forces a check.<br />Grow through the door.</h2>
+  <div class="gtm-grid">
+    <ol class="gtm-steps">
+      <li><i>1</i><div><b>Pilot</b><span>One online alcohol retailer and one LA bar, 60 days</span></div></li>
+      <li><i>2</i><div><b>Channels</b><span>Direct sales, then POS and delivery partners</span></div></li>
+      <li><i>3</i><div><b>Self-serve</b><span>Sign up, get a key, run a test check in minutes</span></div></li>
+    </ol>
+    <img class="shot gtm-mini" src="img/18-onboarding-key.png" alt="Onboarding: sandbox API key and code snippet" />
+    <figure class="gtm-phone"><img class="shot phone" src="img/22-phone-invite.png" alt="Phone: Skip the ID line together invite" /><figcaption>Built-in growth loop: "Skip the ID line together"</figcaption></figure>
+  </div>
+  <div class="strip">
+    <div><b>$2,311</b><span>Merchant CAC (years 1 to 3)</span></div>
+    <div><b>8.1x</b><span>LTV : CAC (year 3)</span></div>
+    <div><b>4.6 months</b><span>Payback</span></div>
+  </div>
+  <aside class="notes">
+    <p class="script">We start with one online alcohol retailer and one Los Angeles bar, where a check is required on every sale. Sales and POS partnerships bring merchants, and every venue door brings consumers: a guest without a Pass gets one from the door code, and the Pass invites friends to skip the line. A merchant costs us about 2,300 dollars to win and pays that back in under five months.</p>
+    <ul><li>Beachhead first</li><li>Direct sales, then POS and delivery partners</li><li>Self-serve sign-up</li><li>The door and the invite are the consumer growth loop</li></ul>
+    <p class="nums">Merchant CAC $2,311 · LTV : CAC 8.1x (year 3) · payback 4.6 months</p>
+  </aside>
+</section>
+
+<!-- 11 · Financials -->
+<section class="slide s-fin" data-title="Financials" data-time="0:45">
+  <h2>Break-even in month 43.</h2>
+  <div class="fin-grid">
+    <img class="chart big" src="img/revenue-vs-costs.png" alt="Chart: revenue against costs by month" />
+    <dl class="fin-rows">
+      <div><dt>Revenue</dt><dd>$1.00M (2028) → $2.21M (2029) → $5.34M (2031)</dd></div>
+      <div><dt>Run-rate ARR, month 36</dt><dd>$2.83M</dd></div>
+      <div><dt>Gross margin, year 3</dt><dd>83%</dd></div>
+      <div><dt>Break-even</dt><dd>Month 43 (Jul 2030)</dd></div>
+      <div><dt>Cash trough</dt><dd>$3.31M</dd></div>
+    </dl>
+  </div>
+  <aside class="notes">
+    <p class="script">Revenue reaches about one million in year two, 2.2 million in year three and 5.3 million in year five, with gross margins above eighty percent because a check costs us a fraction of a cent. We turn profitable in month 43, and the most cash we burn along the way is 3.3 million.</p>
+    <ul><li>Revenue path</li><li>Margins</li><li>When it turns profitable, and how deep the cash dip goes</li></ul>
+    <p class="nums">$1.00M (2028) · $2.21M (2029) · $5.34M (2031) · 83% gross margin, year 3 · break-even month 43 (Jul 2030) · trough $3.31M</p>
+  </aside>
+</section>
+
+<!-- 12 · Technology and moat -->
+<section class="slide s-tech" data-title="Technology and moat" data-time="0:35">
+  <h2>Proof that even we can't rewrite.</h2>
+  <div class="tech-grid">
+    <figure><img class="shot" src="img/14-tamper-caught-by-blockchain.png" alt="Receipts page catching a rewritten history through the on-chain anchor" /><figcaption>Receipts anchored on a blockchain catch an operator rewriting history</figcaption></figure>
+    <figure><img class="shot" src="img/21-dashboard-analytics.png" alt="Analytics: pass rate, drop-off, time to verify, fraud caught" /><figcaption>KPIs from records with no personal data</figcaption></figure>
+  </div>
+  <p class="standards">Open standards: W3C Verifiable Credentials · SD-JWT · ISO mobile licence · passkeys</p>
+  <aside class="notes">
+    <p class="script">Every check produces a signed receipt chained to the one before it and anchored on a public blockchain, so a regulator can verify the record without trusting us, and we can't quietly edit it. It's built on open standards, the network of businesses and receipts compounds, and the analytics never touch personal data.</p>
+    <ul><li>Receipts chained and anchored</li><li>Regulators verify without trusting us</li><li>Open standards; analytics without personal data</li></ul>
+    <p class="nums">No numbers needed. If long on time, cut this slide to one sentence.</p>
+  </aside>
+</section>
+
+<!-- 13 · Founder (added per midterm feedback: why I'm the person to build this) -->
+<section class="slide s-team" data-title="Founder and team" data-time="0:30">
+  <h2>Why I'm building this.</h2>
+  <div class="team-grid">
+    <div class="founder">
+      <div class="mono" aria-hidden="true">ZC</div>
+      <h3>Zachary Chung, founder</h3>
+      <p>USC dual degree in Computer Science (Viterbi) and Business Administration (Marshall). Undergraduate researcher, USC Networked Systems Lab. Indie iOS developer. Co-founder, CodeCanBridge. Operations Chair, ACM at USC.</p>
+    </div>
+    <div class="built">
+      <h3>Built it myself, with Claude Code</h3>
+      <p><b>178</b> unit tests</p>
+      <p><b>83</b> end-to-end prototype checks</p>
+      <p><b>68 of 68</b> attacks blocked</p>
+    </div>
+    <div class="hiring">
+      <h3>Hiring to the plan</h3>
+      <p>Month 1: founding engineer · Month 4: account executive · Month 7: iOS engineer, growth marketer · Year 2: partnerships, compliance counsel</p>
+      <p class="advisors"><b>Advisors.</b> Recruiting: a compliance advisor with alcohol beverage control experience, and an operator from an alcohol delivery or venue group.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="script">Why me: I'm a USC junior studying computer science and business, a researcher in the Networked Systems Lab and an iOS developer, so I can build the protocol, the app and the business case myself, and I did: 178 unit tests, 83 end-to-end checks and 68 of 68 attacks blocked, with Claude Code as my engineering partner. My gaps are sales and compliance law, so the first hires are a founding engineer and an account executive, and I'm recruiting a compliance advisor with alcohol control experience and an operator from a delivery or venue group.</p>
+    <ul><li>Why I'm the person to build this</li><li>Claude Code as my engineering partner</li><li>The gaps (sales, compliance law) and the first hires</li></ul>
+    <p class="nums">Founding engineer month 1 · account executive month 4 · iOS and growth month 7</p>
+  </aside>
+</section>
+
+<!-- 14 · The ask (made specific, per midterm feedback) -->
+<section class="slide s-ask" data-title="The ask" data-time="0:30">
+  <h2>Raising $4.25M seed.</h2>
+  <div class="ask-grid">
+    <figure class="donut-fig">{{DONUT}}</figure>
+    <div class="ask-right">
+      <p class="ask-line">Covers the <b>$3.31M</b> cash trough plus about <b>6 months</b> of buffer, and carries us to break-even in month 43.</p>
+      <div class="pilot">
+        <h3>The pilot I'm asking for</h3>
+        <p>One online alcohol retailer and one LA bar, for <b>60 days</b>.</p>
+        <p>Target: <b>2,000 verified checks</b>, at least <b>85% completion</b>, and both on a paid plan at the end.</p>
+      </div>
+      <img class="chart cash" src="img/cumulative-cash.png" alt="Chart: cumulative cash, trough of $3.31M in month 42" />
+    </div>
+  </div>
+  <div class="ask-foot">
+    <div class="qr small">{{QR}}</div>
+    <p><b>zacharytchung.github.io/decID</b><span>Prove you're 21. Nothing else.</span></p>
+  </div>
+  <aside class="notes">
+    <p class="script">We're raising 4.25 million dollars. That covers the 3.3 million cash trough plus about six months of buffer, and it carries us to break-even. Most of it goes to winning merchants and building the native Pass. Right now I'm asking for one thing: an online alcohol retailer and a bar in LA for a 60-day pilot. My target is two thousand verified checks, at least 85 percent completion, and both on a paid plan at the end. Prove you're 21, nothing else. Thank you.</p>
+    <ul><li>What I'm raising and what it covers</li><li>Where the money goes</li><li>The specific pilot and its target</li></ul>
+    <p class="nums">$4.25M seed · $3.31M trough · about 6 months buffer · 37% go-to-market, 22% buffer, 19% product · pilot: 2,000 checks, 85% completion, 60 days</p>
+  </aside>
+</section>

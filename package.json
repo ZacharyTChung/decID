@@ -42,7 +42,9 @@
     "verify-receipts": "tsx scripts/verify-receipts.ts",
     "deck-shots": "tsx scripts/deck-shots.ts",
     "ads": "tsx scripts/render-ads.ts",
-    "promo-video": "tsx scripts/promo-video.ts"
+    "promo-video": "tsx scripts/promo-video.ts",
+    "deck": "tsx site/deck/build.ts",
+    "deck:export": "tsx site/deck/build.ts && tsx scripts/deck-export.ts"
   },
   "dependencies": {
     "@auth0/mdl": "3.0.1",
