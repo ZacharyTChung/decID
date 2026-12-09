@@ -1,26 +1,36 @@
 # Video podcast: "Prove You're 21, Nothing Else"
 
-**Episode title:** *Prove You're 21, Nothing Else: building decID from a class comment with an AI coding partner*
+**Episode title:** *Prove You're 21, Nothing Else: how one student built decID from a class comment, with an AI coding partner*
 
-**Format:** 10 to 12 minutes, two people on camera (Zoom gallery view or two phones on tripods). A friend hosts and asks the questions below; I answer from the bullet points, in my own words. **Thumbnail:** `podcast/podcast-thumbnail-1280x720.png`. **Title card** for the first 3 seconds of the video: `podcast/podcast-title-card-1920x1080.png`.
+**Watch:** https://zacharytchung.github.io/decID/media/ (file: `podcast/decID-podcast-1920x1080.mp4`, 1920×1080, 11:09, about 26 MB). **Thumbnail:** `podcast/podcast-thumbnail-1280x720.png`. **Opening card:** `podcast/podcast-title-card-1920x1080.png` with the notice "Voices are AI generated. Content is based on Zach's notes and build history."
 
-## Run of show
+## How it was made
 
-| Time | Segment | Host does | B-roll or screen share |
-| --- | --- | --- | --- |
-| 0:00 to 0:15 | Cold open | Plays the title card, then says one line: "My friend Zach built an app so you never have to hand a bouncer your ID again." | Title card |
-| 0:15 to 1:30 | 1. Where it came from | Questions 1 to 2 | `deck-images/15-landing-hero.png` |
-| 1:30 to 3:30 | 2. What it is, in 60 seconds | Questions 3 to 4 | The promo video from 0:08 to 0:30 |
-| 3:30 to 6:00 | 3. Building it with Claude Code | Questions 5 to 7 | `docs/PROMPTS.md` scrolling; a test run in the terminal |
-| 6:00 to 8:30 | 4. What went wrong | Questions 8 to 11 | The before and after UI screenshots |
-| 8:30 to 10:30 | 5. Where age checks are going | Questions 12 to 14 | `deck-images/14-tamper-caught-by-blockchain.png` |
-| 10:30 to 11:30 | Lightning round and close | Questions 15 to 17, then the outro | The end card from the promo video |
+The episode is fully produced from the repo, with no recording session:
 
-Record locally in each person's app if you can (QuickTime or Riverside) so the audio is clean, then line the two tracks up in CapCut or iMovie. Add lower-thirds with names on first appearance.
+- **Script:** `podcast/episode.py`. Two fictional hosts, Maya and Leo, tell Zach's story in the third person. Every fact comes from the answer notes below, the build history (`docs/PRODUCT-PLAN.md`), the reflection, the P&L summary, Professor Borquez's midterm feedback (`PLAYBOOK.md` §2) and the sources in `PLAYBOOK.md` §19. The hosts say on air that they are AI voices and never claim to be Zach or to have spoken with him.
+- **Voices:** Kokoro-82M stock voices (open source, Apache 2.0): `af_heart` for Maya and `am_michael` for Leo. Neither imitates Zach or any real person.
+- **Picture:** a two-host studio view with the active speaker highlighted, speaker labels, a chapter label, captions on every line (rendered as PNG overlays, because this ffmpeg has no `drawtext`), and cutaways to the deck slides, the raw screen recordings in `video/raw/` and the prototype screenshots whenever the hosts mention them.
+- **Sound:** an original intro and outro generated in Python (`model/audio_kit.py`), ducked under the voices; the episode is mastered to −16 LUFS.
+- **Rebuild:** `npm run deck:export`, then `npm run podcast` (`scripts/podcast-video.ts`, which runs `model/podcast_audio.py`). Change the script in `podcast/episode.py` and rebuild; captions and timings follow automatically.
 
-## Questions, follow-ups and my answer notes
+## Chapters
 
-My answers are notes, not a script. Say them however feels natural.
+| Time | Chapter | Cutaways |
+| --- | --- | --- |
+| 0:00 | Opening card (title, AI-voice notice) | Title card |
+| 0:06 | Cold open | Studio |
+| 0:43 | Where it came from | Landing page; deck slide 12; the tamper recording |
+| 2:20 | What it is | Door, underage, consent and checkout recordings; deck slide 9 (pricing) |
+| 4:11 | Building it with an AI partner | Deck slide 13 (tests and attacks); the prototype overview |
+| 5:52 | What went wrong | The "Add your ID" screen; deck slides 6 and 14 (the midterm feedback and the pilot ask) |
+| 8:28 | Where age checks are going | Deck slides 2, 3, 8 and 11 |
+| 10:19 | Lightning round and close | Deck slides 10 and 5 |
+| 11:02 | End card | Prototype link |
+
+## Source notes: questions and answer notes
+
+These are Zach's own answer notes, the source the episode script was written from. They also work as a question list for a live episode later.
 
 ### 1. Where it came from
 
@@ -108,12 +118,12 @@ My answers are notes, not a script. Say them however feels natural.
 
 **Q15. One thing you'd tell a student starting a startup class?** Pick the customer before the technology, and test your demo on someone who's never seen it.
 
-**Q16. What's next for decID?** A pilot with one online alcohol retailer and a few LA venues, a security audit, then a native Pass app.
+**Q16. What's next for decID?** Five to eight interviews with businesses that must check age, a 60-day pilot with one online alcohol retailer and one LA bar, a security audit, then a native Pass app.
 
 **Q17. Where can people try it?** zacharytchung.github.io/decID. It runs in the browser with made-up people, so there's nothing to install.
 
 **Outro (host):** "Prove you're 21. Nothing else. Thanks, Zach."
 
-## Upload
+## Posting
 
-**[INSERT: podcast video link]** Export at 1080p, upload to YouTube as Unlisted with the thumbnail, and paste the link into `PLAYBOOK.md` §18 and `SUBMISSION.md`.
+Upload `podcast/decID-podcast-1920x1080.mp4` with the thumbnail, the chapter list above and this line in the description: "Voices are AI generated. Content is based on Zach Chung's notes and build history."
