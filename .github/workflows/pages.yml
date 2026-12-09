@@ -31,6 +31,8 @@ jobs:
       - run: npm ci
       - run: npm run compile
       - run: npm run site:product
+      # index.html is the body-only page for the claude.ai Artifact; Pages needs the full document.
+      - run: cp site/product/dist/local.html site/product/dist/index.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true
