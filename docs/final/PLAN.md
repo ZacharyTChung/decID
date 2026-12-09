@@ -31,8 +31,8 @@ Points are given where the assignment brief states them. Items the brief lists w
 | Video podcast | – | `PODCAST.md`, `PLAYBOOK.md` §18 | Run of show, questions, answer notes, thumbnail and title card done; recording: Needs Zach |
 | Sources | – | `PLAYBOOK.md` §19 | Done |
 | Playbook as .docx | – | `decID-Playbook.docx` | Done (46 pages, 19 sections, 22 tables, 11 images; checked by rendering in LibreOffice) |
-| Individual reflection | – | `REFLECTION.md` | Not started |
-| Submission email and checklist | – | `SUBMISSION.md` | Not started |
+| Individual reflection | – | `REFLECTION.md` | Done |
+| Submission email and checklist | – | `SUBMISSION.md` | Done (email, checklist, "only Zach" steps, final QA) |
 
 ## Phases
 
@@ -44,7 +44,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 | 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Done |
 | 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Done |
 | 6. Playbook | `PLAYBOOK.md`, `decID-Playbook.docx` | Done |
-| 7. Reflection and submission | `REFLECTION.md`, `SUBMISSION.md` | Not started |
+| 7. Reflection and submission | `REFLECTION.md`, `SUBMISSION.md` | Done |
 
 ## Inputs and what was missing
 
@@ -78,3 +78,4 @@ Points are given where the assignment brief states them. Items the brief lists w
 15. **Deck.** 14 slides: "demo" and "in-person checks" share slide 5 (a live demo of both), to stay within 12 to 14. The SAM was refreshed from Marketintelo's $1.8B (a secondary source) to Mordor Intelligence's $5.4B (2025, about 17% CAGR), and the SOM is now the P&L's year 3 revenue.
 16. **Video pipeline.** The promo is generated, not hand-edited. `npm run promo-video` records the real prototype with Playwright and cuts both versions with ffmpeg. This ffmpeg build has no `drawtext` filter, so captions and cards are HTML rendered to PNG in the product's type and colours. Pitch timing is about 8:30 (the slide notes add up to 8:35).
 17. **Playbook export.** `model/export_playbook.py` runs pandoc (images embedded, table of contents) and then python-docx for Arial, table borders and a refresh of the table of contents when Word opens the file. Word may ask to update fields on first open; answer Yes.
+18. **Final state (Dec 8, 2026).** All seven phases are done. typecheck, test:app (178 passed), test:product and test:product-site (83 checks) pass. What remains is founder-only work, listed step by step in `SUBMISSION.md`: class time, midterm feedback, survey and interviews, USPTO, domains and handles, the Lovable deck, recording the three videos, the Trello board, and sharing the artifact.
