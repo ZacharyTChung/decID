@@ -15,10 +15,11 @@ Zachary Chung, founder · BUAD 301 Technology Entrepreneurship, USC · Dr. Antho
 | --- | --- |
 | Live prototype | https://zacharytchung.github.io/decID/ |
 | Source code | https://github.com/ZacharyTChung/decID |
-| P&L workbook | `decID-PnL.xlsx` (attached) |
-| Pitch deck | [INSERT: Lovable deck link] |
+| P&L workbook | `decID-PnL.xlsx` (attached; also https://zacharytchung.github.io/decID/files/) |
+| Pitch deck | https://zacharytchung.github.io/decID/deck/ (PDF and PowerPoint in https://zacharytchung.github.io/decID/files/) |
 | Trello board | https://trello.com/b/YbFHJeTH/decid |
-| Pitch video · Promo video · Podcast | [INSERT: pitch video link] · [INSERT: promo video link] · [INSERT: podcast link] |
+| Promo video · Podcast · A/B ads | https://zacharytchung.github.io/decID/media/ |
+| Every deliverable, including the pitch video | https://zacharytchung.github.io/decID/submission/ |
 
 Everything in the prototype uses demo data: the people are made up, the ID issuer is simulated and the blockchain runs privately inside the page. Every market figure and benchmark below has a source in §19. Where a number is my own assumption, I say so and explain the reasoning.
 
@@ -124,7 +125,7 @@ decID doesn't try to replace identity-proofing vendors or phone wallets. It reus
 | One Pass for online checkout, delivery and the door, with match codes and fraud signals. | No real issuer or wallet-verifier registration yet: the prototype uses a simulated issuer and a test DMV. |
 | **New:** self-serve onboarding and pricing that match the P&L, so a business can start without a sales call. | Not independently audited yet. A security audit is the first use of funds (month 3). |
 | **New:** KPIs computed without personal data, which keeps the promise even in analytics. | **New:** the P&L depends on assumptions I haven't validated with customers yet, especially checks per merchant and pass-rate economics. |
-| Working prototype with 178 unit tests, an 83-check end-to-end browser test and 68 of 68 security attacks blocked. | |
+| Working prototype with 178 unit tests, an 87-check end-to-end browser test and 68 of 68 security attacks blocked. | |
 | **Opportunities** | **Threats** |
 | Laws keep creating forced demand: alcohol delivery, adult sites, app stores, social media. | Apple and Google could add receipts and dashboards to their wallets. |
 | Mobile IDs are spreading (Apple Wallet in 16 states plus Puerto Rico) and the EU wallet must be accepted by businesses from December 2027. | **New:** k-ID's AgeKey is a free, reusable credential with backing from Discord. Incode and Yoti are moving into reusable tokens. |
@@ -142,7 +143,7 @@ I'm Zachary Chung, a junior at USC in a dual degree program: a BS in Computer Sc
 
 ### How I used Claude Code as my build partner
 
-I built decID with Claude Code, Anthropic's AI coding agent, as my engineering partner. I wrote the specifications and pushed back when something felt wrong, and it wrote, tested and reviewed the code with me. Every prompt is recorded (Appendix in §10). The working rule was that a feature didn't count as done until an automated test proved it, which is why the repository has 178 unit tests, an 83-check end-to-end test of the hosted prototype, a red-team script with 68 attacks and an independent-evaluation pass. The most useful moments were when it caught its own mistakes, for example a race condition where two servers revoking credentials at once left some active (now covered by `npm run test:multi-instance`). The least useful moments were matters of taste. The first interface looked obviously AI generated, and it took two redesigns based on real identity products before it looked like something a person designed (`docs/DESIGN.md`).
+I built decID with Claude Code, Anthropic's AI coding agent, as my engineering partner. I wrote the specifications and pushed back when something felt wrong, and it wrote, tested and reviewed the code with me. Every prompt is recorded (Appendix in §10). The working rule was that a feature didn't count as done until an automated test proved it, which is why the repository has 178 unit tests, an 87-check end-to-end test of the hosted prototype, a red-team script with 68 attacks and an independent-evaluation pass. The most useful moments were when it caught its own mistakes, for example a race condition where two servers revoking credentials at once left some active (now covered by `npm run test:multi-instance`). The least useful moments were matters of taste. The first interface looked obviously AI generated, and it took two redesigns based on real identity products before it looked like something a person designed (`docs/DESIGN.md`).
 
 ### Gaps, hiring plan and advisors
 
@@ -749,7 +750,7 @@ The P&L's peak is about **35 million checks in year 5**, or about 1.1 checks per
 - **68 of 68** red-team attacks blocked against a live local stack: credential forgery, impersonation and replay, registry and chain attacks, API abuse, selective-disclosure attacks, privacy probes, audit-trail attacks, device unlock and fraud, and forged or relayed government IDs (`docs/REDTEAM-REPORT.md`). The harness itself is mutation-tested.
 - **Contracts:** 37 tests, 8 fuzz properties with 1,000 runs each, 4 stateful invariants, and 100% line coverage.
 - **178 unit and integration tests**, including interoperability with independent libraries and W3C conformance, an OpenAPI conformance test, and a chain-outage test showing the verifier fails closed.
-- **End to end:** the full product test and the 83-check hosted-prototype test, both with axe accessibility audits.
+- **End to end:** the full product test and the 87-check hosted-prototype test, both with axe accessibility audits.
 - **Privacy regression:** every transaction and event is scanned for sample personal values, and none appear.
 
 ### What isn't production-ready yet
@@ -770,41 +771,41 @@ The technology budget inside the $4.25M round is about **$805,000 of product and
 
 ## 16. Investor Presentation
 
-**Deck:** [INSERT: Lovable deck link]. It was built in Lovable from `docs/PITCH-DECK-PROMPT.md` and updated with `PITCH-DECK-UPDATE-PROMPT.md`.
-**Pitch video:** [INSERT: pitch video link (YouTube, unlisted)], recorded with `PITCH-RECORDING-GUIDE.md`.
+**Deck:** https://zacharytchung.github.io/decID/deck/ (14 slides in the browser: arrow keys or clicks to move, F for full screen, N for the presenter view with the talking points and a timer). Downloads: `decID-Deck.pdf` and `decID-Deck.pptx` (speaker notes in the notes pane) at https://zacharytchung.github.io/decID/files/. I built it in the repo (`site/deck/`) instead of Lovable, following the spec in `PITCH-DECK-UPDATE-PROMPT.md` and the midterm feedback (§2).
+**Pitch video:** linked on the submission page, https://zacharytchung.github.io/decID/submission/, and in the submission email. It is recorded with `PITCH-RECORDING-GUIDE.md`.
 
-**Storyline (14 slides, about 8 minutes 30 seconds):**
+**Storyline (14 slides, about 8 minutes 35 seconds):**
 
 1. **Title.** "Prove you're 21. Nothing else."
 2. **Problem.** You hand over everything to prove one fact; ID photos leak; customers quit.
 3. **Why now.** Laws require checks, and phones can now share one fact.
 4. **Solution.** Verify once, answer with one tap, the business gets yes plus a receipt.
 5. **Live demo.** Checkout, the door with matching codes, the under-21 refusal.
-6. **Validation.** 67% would rather share only the age confirmation and 65% want to verify once (Jumio 2026), plus 83 checks and 68 attacks blocked, and my survey once it's run.
-7. **Market.** TAM $44.2B, SAM about $5.4B, year-3 revenue $2.21M.
+6. **Published research.** Labelled as published research, not yet my own interviews: 67% would rather share only the age confirmation and 65% want to verify once (Jumio 2026), 52% would abandon over a selfie check (LexisNexis 2025), plus 87 checks and 68 attacks blocked. The business interviews are named as the next step.
+7. **Market.** TAM $44.2B, SAM about $5.4B, year-3 revenue $2.21M from about 460 merchants, each tied to a channel.
 8. **Competition.** The only option that shares one fact *and* gives proof.
-9. **Business model.** Businesses pay, people don't, no ads, with the three plans.
-10. **Go-to-market.** Beachhead, partnerships, self-serve, the door and invite loop; CAC $2,311, LTV to CAC 8.1x.
+9. **Business model.** Businesses pay, people don't, no ads; the three plans against published Veriff, Persona and Yoti prices.
+10. **Go-to-market.** The 60-day pilot, partnerships, self-serve, the door and invite loop; CAC $2,311, LTV to CAC 8.1x.
 11. **Financials.** Revenue to $5.34M, break-even in month 43, trough $3.31M.
 12. **Technology and moat.** Receipts anchored on a blockchain, open standards.
-13. **Team.** Me, Claude Code as my build partner, the hiring plan.
-14. **Ask.** $4.25M seed, use of funds, pilot partners.
+13. **Founder.** Why I'm the person to build this, Claude Code as my build partner, the hiring plan and the advisors I'm recruiting.
+14. **Ask.** $4.25M seed, use of funds, and one specific pilot: an online alcohol retailer and an LA bar for 60 days, targeting 2,000 verified checks and 85% completion.
 
 ---
 
 ## 17. Promotional Video
 
-**Link:** [INSERT: promo video link (YouTube, unlisted)]. Files: `video/decID-promo-1920x1080.mp4` and the vertical `video/decID-promo-1080x1920.mp4`, 65 seconds each.
+**Watch:** https://zacharytchung.github.io/decID/media/ (the landing page of the prototype embeds it too). Files: `video/decID-promo-1920x1080.mp4` and the vertical `video/decID-promo-1080x1920.mp4`, 69.5 seconds each.
 
-The video was produced from real screen recordings of the prototype, cut with title cards and captions in decID's type and colours (`video/PROMO-STORYBOARD.md`). It runs: the promise; the problem (with the Discord breach figure); the consent sheet; the checkout getting a yes and a receipt; the door turning green with matching codes; an under-21 guest refused; fraud flagged on the dashboard; an operator's attempt to rewrite history caught by the blockchain; and a business signing up and running a test check; then an end card with the price and the link. I'll add royalty-free music and record the timed voiceover script over it.
+The video was produced from real screen recordings of the prototype, cut with title cards and captions in decID's type and colours (`video/PROMO-STORYBOARD.md`). It runs: the promise; the problem (with the Discord breach figure); the consent sheet; the checkout getting a yes and a receipt; the door turning green with matching codes; an under-21 guest refused; fraud flagged on the dashboard; an operator's attempt to rewrite history caught by the blockchain; and a business signing up and running a test check; then an end card with the price and the link. The voiceover is an AI voice (a stock Kokoro voice, not mine) reading the storyboard script, over original music generated for it, mastered to −16 LUFS.
 
 ---
 
 ## 18. Video Podcast
 
-**Link:** [INSERT: podcast link (YouTube, unlisted)]. Plan: `PODCAST.md`; thumbnail: `podcast/podcast-thumbnail-1280x720.png`.
+**Watch:** https://zacharytchung.github.io/decID/media/#podcast (11:09). Script, chapters and how it was made: `PODCAST.md`; thumbnail: `podcast/podcast-thumbnail-1280x720.png`.
 
-*Prove You're 21, Nothing Else: building decID from a class comment with an AI coding partner* is a 10 to 12 minute conversation with a friend asking the questions. It covers where the idea came from (Professor Borquez mentioning in class that verifications could be put on a blockchain as proof of records), building it with Claude Code, the challenges (feedback that the UI looked AI generated, the demo wallet confusing people, scoping down a product that had grown too wide, and running low on AI credits), and what's next for age checks: ID-upload breaches, new age-verification laws, and IDs moving into phone wallets.
+*Prove You're 21, Nothing Else: how one student built decID from a class comment, with an AI coding partner.* Two AI hosts, Maya and Leo, tell the story in the third person from my notes and build history, and the opening card says so. It covers where the idea came from (Professor Borquez mentioning in class that verifications could be put on a blockchain as proof of records), what decID does at a checkout and a door, building it with Claude Code and testing everything, what went wrong (the UI that looked AI generated, the confusing demo, a product grown too wide, running low on AI credits, and the midterm feedback that I hadn't yet talked to a single business), and where age checks are going: ID-upload breaches, new age-verification laws and IDs moving into phone wallets. Captions run throughout, and the picture cuts to the deck and the prototype recordings whenever the hosts mention them.
 
 ---
 

@@ -41,3 +41,16 @@
 | POS or delivery platform partnership | Month 13 | Signed, and listed in the partner's app marketplace |
 | Later verticals (cannabis, vape, ticketing) | Month 19 | First paying merchant in a new vertical |
 | SOC 2 Type II | Month 21 | Report issued |
+
+## Sprint 6 cards (Dec 9)
+
+| # | Card | Done when | Verified by |
+| --- | --- | --- | --- |
+| S6-1 | Final pitch deck built in the repo (web, PDF, PowerPoint) | 14 slides at /deck/ with presenter view; PDF and PPTX with notes; feedback changes on slides 6, 7, 9, 13 and 14 | `npm run deck:export` (no overflow, no console errors); `scripts/pages-check.ts` |
+| S6-2 | Promo video: voiceover and original music | Both cuts play with an AI voiceover and generated music at −16 LUFS | ffmpeg EBU R128 (−16.0 LUFS); `scripts/pages-check.ts` decodes audio |
+| S6-3 | Video podcast episode | 8 to 12 minutes, two AI voices, AI notice on the opening card, captions, cutaways | `npm run podcast` (11:09); drift ≤ 0.13 s; plays with audio live |
+| S6-4 | Focus group update: research synthesis and persona panel | §6 has sourced findings with 3 charts, a labelled simulated panel and the next-round guide | `model/research_charts.py`; no survey or interview number in the playbook |
+| S6-5 | Legal checks: trademark, domains and handles | USPTO searched directly with screenshots; RDAP for the domains; name and handles chosen | `docs/final/legal/` |
+| S6-6 | Submission page and final playbook | /submission/, /media/ and /files/ live; playbook .docx and .pdf re-exported | `scripts/pages-check.ts` at 1440 and 390 px |
+| S6-7 | Record the pitch presentation (5 to 10 min) | Unlisted YouTube link in the email and `site/pages/links.json` | Zach |
+| S6-8 | Send the final submission email | Sent with the playbook and P&L attached | Zach |

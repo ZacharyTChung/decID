@@ -68,7 +68,7 @@ const mark = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
 const page = (title: string, body: string, opts: { noindex?: boolean; up?: string } = {}) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>${opts.noindex ? '\n<meta name="robots" content="noindex, nofollow" />' : ""}
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark.replace(/currentColor/g, "#0066cc"))}" />
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/currentColor/g, "#0066cc"))}" />
 <style>
 @font-face{font-family:Inter;src:url("${opts.up ?? "../"}deck/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--bg:#fbfbfd;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:#e5e5ea;--accent:#0066cc}

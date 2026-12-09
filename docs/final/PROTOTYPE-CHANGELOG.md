@@ -51,7 +51,7 @@ The guided tour, Hopline checkout, the Neon Hall door with matching codes, the u
 
 | Suite | Result |
 | --- | --- |
-| `npm run test:product-site` (hosted prototype, Chromium) | **Passed: 83 checks**, up from 53 at the midterm (one of which failed then). New checks cover the landing page and pricing against the P&L, the invite loop, every onboarding step, the Analytics numbers after the busy night, the new business's bill, the seven-step tour, phone width and axe on every new screen |
+| `npm run test:product-site` (hosted prototype, Chromium) | **Passed: 87 checks**, up from 53 at the midterm (one of which failed then). New checks cover the landing page and pricing against the P&L, the invite loop, every onboarding step, the Analytics numbers after the busy night, the new business's bill, the seven-step tour, phone width and axe on every new screen |
 | `npm run test:product` (full Next.js product, Chromium) | Passed. The shared components changed, so this proves the server product still works |
 | `npm run test:app` | 178 passed (7 new pricing and analytics tests) |
 | `npm run typecheck` | Clean |
@@ -66,3 +66,8 @@ The guided tour, Hopline checkout, the Neon Hall door with matching codes, the u
 - `src/components/product/analytics.tsx`: the Analytics page.
 - `src/lib/shared/analytics.ts`: KPI engine.
 - `src/lib/shared/pricing.json` and `src/lib/shared/pricing.ts`: pricing.
+
+## Dec 9 follow-up
+
+- **Landing page: "See it in 70 seconds."** A click-to-play promo video (nothing loads until play is pressed) and links to the pitch deck (`deck/`) and the media page (`media/`). Checks: "landing: links to the pitch deck", "the promo video loads nothing until play is pressed", "play swaps in the promo video from media/" (87 checks in total).
+- **Favicon.** The full page declares the decID mark as an inline icon, so browsers no longer request a missing `/favicon.ico` (it was a 404 on GitHub Pages).

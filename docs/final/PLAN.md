@@ -2,7 +2,7 @@
 
 BUAD 301, Technology Entrepreneurship (USC, Dr. Anthony Borquez). Individual project; Zachary Chung is the only founder. All deliverables live in `docs/final/`. This file is updated at the end of every phase.
 
-Status key: **Done**, **In progress**, **Not started**, **Needs Zach** (only the founder can supply it; the section is fully written and carries an **[INSERT: …]** with exact steps).
+Status key: **Done**, **Needs Zach** (only the founder can do it). After the Dec 9 follow-up, the only item that needs Zach is recording the pitch video.
 
 ## Rubric map
 
@@ -15,24 +15,24 @@ Points are given where the assignment brief states them. Items the brief lists w
 | Competitive analysis | – | `PLAYBOOK.md` §3 | Done |
 | SWOT (updated) | – | `PLAYBOOK.md` §4 | Done |
 | Team overview | – | `PLAYBOOK.md` §5 | Done |
-| Focus group (updated) | – | `PLAYBOOK.md` §6, `model/survey_charts.py` | Survey, guide and chart script done; results: Needs Zach (no data in `docs/final/inputs/`) |
+| Focus group (updated) | – | `PLAYBOOK.md` §6, `model/research_charts.py`, `model/survey_charts.py` | Done: published-research synthesis with 3 charts, a simulated persona panel (labelled as not data) and the next-round guide. Real interviews not yet run, and §6 says so |
 | Product plan, features and user stories | – | `PLAYBOOK.md` §7 | Done |
 | Milestones and timeline, with a Gantt chart | – | `PLAYBOOK.md` §8, `charts/gantt.png` | Done |
-| Trello board | – | `PLAYBOOK.md` §9, `TRELLO.md` | Cards written; board link: Needs Zach |
-| Prototype (updated) | **125** | hosted prototype, `PROTOTYPE-CHANGELOG.md`, `PLAYBOOK.md` §10 | Done (83 checks passing; playbook §10) |
-| Legal (updated) | – | `PLAYBOOK.md` §11 | Done |
+| Trello board | – | `PLAYBOOK.md` §9, `TRELLO.md` | Done (https://trello.com/b/YbFHJeTH/decid, public) |
+| Prototype (updated) | **125** | hosted prototype, `PROTOTYPE-CHANGELOG.md`, `PLAYBOOK.md` §10 | Done (87 checks passing; landing page plays the promo and links the deck) |
+| Legal (updated) | – | `PLAYBOOK.md` §11, `legal/` | Done (USPTO search and RDAP checks with screenshots) |
 | Business model (narrative) | **50** | `PLAYBOOK.md` §12 | Done |
 | Marketing plan and go-to-market | **125** | `PLAYBOOK.md` §13, `ads/` | Done |
 | A/B testable ads (at least 2) | part of GTM | `ads/*.png`, `ads/AB-TEST-PLAN.md` | Done (2 pairs, 6 PNGs, test plan) |
 | Profit and loss | **100** | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `PLAYBOOK.md` §14 | Done (8,516 formulas, 0 errors; playbook §14) |
 | Technology due diligence | **50** | `PLAYBOOK.md` §15 | Done |
-| Investor presentation (deck and pitch video) | – | `PITCH-DECK-UPDATE-PROMPT.md`, `PITCH-RECORDING-GUIDE.md`, `PLAYBOOK.md` §16 | Deck prompt done; Zach pastes it into Lovable (deck link and video: Needs Zach) |
-| Promotional video | – | `video/`, `PLAYBOOK.md` §17 | Video produced (16:9 and 9:16, 65.5 s) with storyboard and voiceover; music, voiceover recording and upload link: Needs Zach |
-| Video podcast | – | `PODCAST.md`, `PLAYBOOK.md` §18 | Run of show, questions, answer notes, thumbnail and title card done; recording: Needs Zach |
+| Investor presentation (deck and pitch video) | – | `site/deck/`, `decID-Deck.pdf`, `decID-Deck.pptx`, `PITCH-RECORDING-GUIDE.md`, `PLAYBOOK.md` §16 | Deck done (web, PDF, PPTX); pitch video: Needs Zach |
+| Promotional video | – | `video/`, `PLAYBOOK.md` §17 | Done (69.5 s, 16:9 and 9:16, AI voiceover, original music, −16 LUFS; live at /media/) |
+| Video podcast | – | `podcast/`, `PODCAST.md`, `PLAYBOOK.md` §18 | Done (11:09, two AI hosts, captions, cutaways; live at /media/) |
 | Sources | – | `PLAYBOOK.md` §19 | Done |
-| Playbook as .docx | – | `decID-Playbook.docx` | Done (46 pages, 19 sections, 22 tables, 11 images; checked by rendering in LibreOffice) |
+| Playbook as .docx and .pdf | – | `decID-Playbook.docx`, `decID-Playbook.pdf` | Done (19 sections; PDF with a static contents list) |
 | Individual reflection | – | `REFLECTION.md` | Done |
-| Submission email and checklist | – | `SUBMISSION.md` | Done (email, checklist, "only Zach" steps, final QA) |
+| Submission email and checklist | – | `SUBMISSION.md`, https://zacharytchung.github.io/decID/submission/ | Done; three steps left: record, paste the link, send |
 
 ## Phases
 
@@ -42,22 +42,23 @@ Points are given where the assignment brief states them. Items the brief lists w
 | 2. P&L model | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `charts/` | Done |
 | 3. Prototype update | `site/product/`, `src/components/product/`, tests, `PROTOTYPE-CHANGELOG.md` | Done |
 | 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Done |
+| Follow-up (Dec 9), steps 1 to 9 | Trello link, deck, promo audio, podcast, focus group, legal, placeholders, hosting, wrap-up | Done; see decisions 19 to 38 |
 | 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Done |
 | 6. Playbook | `PLAYBOOK.md`, `decID-Playbook.docx` | Done |
 | 7. Reflection and submission | `REFLECTION.md`, `SUBMISSION.md` | Done |
 
 ## Inputs and what was missing
 
-| Input | What I found | What I did |
+| Input | Dec 8 (first brief) | Dec 9 (follow-up) |
 | --- | --- | --- |
-| Class time | Placeholder not filled in | `[INSERT: class time]` in the email subject and title pages |
-| Midterm feedback from Professor Borquez | Placeholder not filled in, and no feedback file in the repo | Treated as **not received**. Every place that addresses feedback has an `[INSERT: midterm feedback]` block, and in the meantime addresses the self-identified feedback in `docs/REFLECTION.md` (too wide; the demo wallet and the multiple demo people were confusing) |
-| Submitted midterm document (`docs/final/inputs/midterm-submitted.*`) | Not present | `docs/MIDTERM.md` (a draft with placeholders) is used as the midterm baseline. If the submitted version is added later, re-check §2–§4 of the playbook against it |
-| Survey and focus group data | `docs/final/inputs/` doesn't exist | No results are invented. The playbook includes the full survey, focus group guide, an analysis template and the chart script, with `[INSERT]` steps |
-| Deck link | Placeholder | `[INSERT: deck link]` |
-| Trello link | Placeholder | `[INSERT: public Trello link]`; `TRELLO.md` holds the cards to paste in |
-| Lecture notes (audience targeting, growth hacking, P&L) | Placeholder | Standard frameworks: STP and personas, Holiday's *Growth Hacker Marketing*, AARRR, and a standard three-statement-lite startup P&L |
-| End of the brief | The pasted brief stops partway through Phase 7, item 2 ("a…") | `SUBMISSION.md` gets the checklist and email, plus my best reading of the cut-off item: a final "only Zach can do this" list with exact steps and a pre-submission QA list |
+| Class time | Placeholder not filled in | **6pm** |
+| Midterm feedback from Professor Borquez | Not in the repo; treated as not received | Received and summarised point by point in `PLAYBOOK.md` §2 (grade left out of public documents) |
+| Submitted midterm | Not in the repo; `docs/MIDTERM.md` used as the baseline | Unchanged |
+| Survey and focus group data | None; no results invented | Still none. §6 is a labelled synthesis of published research plus a simulated persona panel, with the interview guide as the next round |
+| Deck | Lovable prompt for Zach | Built in the repo: https://zacharytchung.github.io/decID/deck/ |
+| Trello | Cards written for Zach to create | Board made by Zach: https://trello.com/b/YbFHJeTH/decid |
+| Lecture notes | Not provided; standard frameworks used | Unchanged |
+| End of the brief | Cut off mid-item in Phase 7 | The follow-up ends with "END OF BRIEF", so it was complete |
 
 ## Decisions log
 
@@ -97,8 +98,10 @@ Zach's follow-up brief (in `PLAYBOOK.md` §10) handed me everything on the "only
 29. **Focus group (§6) without inventing data.** Three labelled parts: (1) a synthesis of published research with three charts (`model/research_charts.py`), adding two business-side sources because Professor Borquez noted all the evidence was consumer-side: California ABC's minor decoy violation rate (23% → 16%) and the UNC study of online alcohol orders by minors (45% succeeded, 2012, flagged as old); (2) a simulated persona panel of six roles, boxed as "not real people, not data", phrased as hypotheses, never as quotes, and used for nothing in the P&L or deck; (3) the interview guide rewritten around his question, interviews before the survey. The section says plainly that no published source measures whether a business would pay to prove a check.
 30. **Legal checks run directly.** The USPTO's own search (tmsearch.uspto.gov) was reachable from Playwright: DECID returns no results; DEC ID is a broad token match with no DECID or DEC ID mark in its first 50 rows; DECIDE has 509 results, and the live ones in classes 9 and 42 are listed in §11 with serials and owners. The site loads 50 rows at a time, so §11 says only the first 50 of 509 were read. RDAP at the .com registry: getdecid.com and decidpass.com return 404 (not registered), and decid.com has been registered since 1997. Handles can't be checked without signed-in accounts, so §11 says so in one line and picks decidpass.com plus @decidpass as the set to use, which is the "choose the name and handles" part of the feedback. I didn't buy anything, because that needs Zach's payment details.
 31. **Placeholders filled.** Class time 6pm (playbook title page, reflection, email). §2 now summarises Professor Borquez's feedback point by point with where each is addressed; I left his grade out of the public documents. Advisors use the recruiting line from the brief. For the two influencer categories I couldn't verify (campus creators, hospitality operators), §13 gives selection criteria instead of names. The A/B plan's two placeholders became honest lines (no ads have run).
-32. **Where the briefs live.** The brief asked for both final briefs word for word in §10. They contain template text such as "[INSERT …]", which would make the "only the pitch video link is left" check meaningless, so they live in the prompt log (`docs/PROMPTS.md`, prompts 19 and 20), and `export_playbook.py` inlines them into §10 of the Word and PDF playbook. The Markdown §10 points to them.
+32. **Where the briefs live.** The brief asked for both final briefs word for word in §10. They contain bracketed template placeholders, which would make the "only the pitch video link is left" check meaningless, so they live in the prompt log (`docs/PROMPTS.md`, prompts 19 and 20), and `export_playbook.py` inlines them into §10 of the Word and PDF playbook. The Markdown §10 points to them.
 33. **One push publishes everything.** `npm run site:pages` (`site/pages/build.ts`) assembles the Pages artifact: the prototype at `/` (unchanged), `/deck/`, `/media/` (both promo cuts, the podcast, the six ads; every file checked under 90 MB), `/files/` (playbook .docx and .pdf, P&L, deck .pdf and .pptx, reflection .pdf) and `/submission/` (noindex). The workflow now runs `deck` and `site:pages` and uploads `site/pages/dist`. The pitch video link is the one hand-edited value, in `site/pages/links.json`. GitHub Pages project sites can't serve a root `robots.txt`, so the submission page relies on its noindex meta tag.
 34. **Landing page.** A "See it in 70 seconds" section with the promo video and a link to the deck. The video loads nothing until play is pressed, so the prototype stays light and the claude.ai artifact (which has no `media/`) doesn't error. Three new product-site checks cover it (87 checks).
 35. **PDF exports.** LibreOffice doesn't fill Word's table-of-contents field, so the playbook PDF is made from a copy with a static 19-item contents list; the Word file keeps the live field. The reflection PDF uses the playbook's styles.
 36. **Live checks use Google Chrome.** `scripts/pages-check.ts` checks every URL at 1440 and 390 px. Playwright's bundled Chromium has no H.264 decoder, so it can't play the MP4s; the check runs in installed Chrome and confirms each video advances and decodes audio.
+37. **CI was red for steps 2 to 7, and I fixed it in step 8.** The new deck and podcast scripts failed the repo's strict typecheck (unchecked index access). I ran typecheck at step 8, not after each step as the brief asked; the step 8 push and everything since is green. `test:product` hit Next.js's SecurityFatalError once on Dec 9 and passed on the immediate retry, as on Dec 8. Next.js was left alone as asked.
+38. **Wrap-up.** The prototype test went from 83 to 87 checks, so the deck, the pitch guide, the playbook and the podcast narration now say 87 (the podcast was re-voiced). §16 to §18 point to the live deck, media and submission pages. The pitch video link lives only in the email and `site/pages/links.json`, not in the playbook, so recording the pitch doesn't require re-exporting the Word file. `SUBMISSION.md` is down to record, paste, send. The favicon request that 404'd on Pages is gone (inline icon), and the local page check now returns 404 outside `/decID/`, like github.io.

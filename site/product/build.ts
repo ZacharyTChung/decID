@@ -70,7 +70,9 @@ const body = `<div id="root"></div>
 <noscript>decID needs JavaScript: the whole prototype runs in this page.</noscript>
 <script type="module" src="app.js"></script>`;
 writeFileSync(path.join(DIST, "index.html"), `${head}\n${body}\n`);
-writeFileSync(path.join(DIST, "local.html"), `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${head}</head><body>${body}</body></html>\n`);
+// The full document (served at / on GitHub Pages) declares an inline icon, so browsers don't request a missing /favicon.ico.
+const icon = `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25" fill="none" stroke="#0066cc" stroke-width="1.75"/><path d="M12 5.5a6.5 6.5 0 0 1 0 13z" fill="#0066cc"/></svg>')}">`;
+writeFileSync(path.join(DIST, "local.html"), `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${icon}${head}</head><body>${body}</body></html>\n`);
 
 const kb = (n: number) => `${(n / 1024).toFixed(0)} KB`;
 const js = Object.values(result.metafile.outputs).reduce((a, o) => a + o.bytes, 0);

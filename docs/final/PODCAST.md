@@ -68,7 +68,7 @@ These are Zach's own answer notes, the source the episode script was written fro
 
 **Q6. Did you just trust what the AI wrote?**
 - No. The rule was that a feature isn't done until there's an automated test that proves it.
-- Today that's 178 unit tests, an 83-check browser test of the whole prototype and a red-team script that tries 68 attacks (forged credentials, replayed answers, borrowed phones). All 68 are blocked.
+- Today that's 178 unit tests, an 87-check browser test of the whole prototype and a red-team script that tries 68 attacks (forged credentials, replayed answers, borrowed phones). All 68 are blocked.
 - Some of the best moments were the AI finding its own bugs in review, like a race condition when two servers revoked credentials at the same time.
 
 **Q7. What's something AI was surprisingly bad at?**

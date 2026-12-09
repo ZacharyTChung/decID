@@ -80,7 +80,7 @@ const html = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>decID Pitch Deck</title>
 <meta name="description" content="decID: prove you're 21, nothing else. 14-slide investor pitch for BUAD 301." />
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark.replace(/currentColor/g, "#0066cc"))}" />
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/currentColor/g, "#0066cc"))}" />
 <style>${readFileSync(path.join(HERE, "deck.css"), "utf8")}</style>
 </head>
 <body>

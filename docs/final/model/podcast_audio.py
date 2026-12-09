@@ -39,7 +39,7 @@ GAP_CHAPTER = 1.2
 # The script is written the way it is spoken; captions show numbers the way they are read.
 WRITTEN = [
     ("a hundred and forty-nine dollars a month plus eight cents a check", "$149 a month plus 8 cents a check"),
-    ("a hundred and seventy-eight", "178"), ("eighty-three-check", "83-check"),
+    ("a hundred and seventy-eight", "178"), ("eighty-seven-check", "87-check"),
     ("Sixty-eight out of sixty-eight", "68 out of 68"), ("sixty-eight", "68"),
     ("two point two million dollars", "$2.2 million"), ("four point two five million dollar", "$4.25 million"),
     ("twenty-two to twenty-eight percent", "22 to 28%"), ("Ninety-nine percent", "99%"),

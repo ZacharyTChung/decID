@@ -23,7 +23,8 @@ if (!base) {
   const types: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".woff2": "font/woff2", ".mp4": "video/mp4", ".pdf": "application/pdf", ".svg": "image/svg+xml", ".json": "application/json", ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
   server = createServer((req, res) => {
     const u = decodeURIComponent(new URL(req.url!, "http://x").pathname);
-    if (!u.startsWith("/decID/")) { res.writeHead(301, { location: "/decID/" }); return res.end(); }
+    if (u === "/decID") { res.writeHead(301, { location: "/decID/" }); return res.end(); }
+    if (!u.startsWith("/decID/")) { res.writeHead(404); return res.end("not found"); } // like github.io: nothing else on the domain
     let f = path.join(DIST, u.slice("/decID/".length));
     if (existsSync(f) && statSync(f).isDirectory()) f = path.join(f, "index.html");
     if (!existsSync(f)) { res.writeHead(404); return res.end("not found"); }

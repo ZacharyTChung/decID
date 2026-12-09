@@ -54,7 +54,7 @@ SEGMENTS = [
         ("leo", "Here's what gets me. Zach is one person. How did he build all of this?", "studio"),
         ("maya", "With Claude Code, Anthropic's AI coding agent, as his engineering partner. He described what he wanted in plain English, and it wrote, tested and fixed the code with him. He made the product calls: who it's for, what to cut, what felt wrong.", "slide:13"),
         ("leo", "Did he just trust whatever the AI wrote?", "studio"),
-        ("maya", "No, and this is my favourite part. His rule was that nothing counts as done until an automated test proves it. Today that's a hundred and seventy-eight unit tests, an eighty-three-check browser test of the whole prototype, and a red-team script that tries sixty-eight attacks, like forged credentials, replayed answers and borrowed phones.", "slide:13"),
+        ("maya", "No, and this is my favourite part. His rule was that nothing counts as done until an automated test proves it. Today that's a hundred and seventy-eight unit tests, an eighty-seven-check browser test of the whole prototype, and a red-team script that tries sixty-eight attacks, like forged credentials, replayed answers and borrowed phones.", "slide:13"),
         ("leo", "How many get through?", "slide:13"),
         ("maya", "None. Sixty-eight out of sixty-eight are blocked. Some of the best moments were the AI catching its own bugs in review, like a race condition when two servers revoked credentials at the same time.", "slide:13"),
         ("leo", "Okay, so what was the AI bad at?", "studio"),
