@@ -39,7 +39,9 @@
     "audit-log": "tsx --conditions=react-server scripts/audit-log.ts",
     "site:product": "tsx site/product/build.ts",
     "test:product-site": "tsx site/product/build.ts && tsx scripts/product-site-test.ts",
-    "verify-receipts": "tsx scripts/verify-receipts.ts"
+    "verify-receipts": "tsx scripts/verify-receipts.ts",
+    "deck-shots": "tsx scripts/deck-shots.ts",
+    "ads": "tsx scripts/render-ads.ts"
   },
   "dependencies": {
     "@auth0/mdl": "3.0.1",

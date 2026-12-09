@@ -23,10 +23,10 @@ Points are given where the assignment brief states them. Items the brief lists w
 | Legal (updated) | – | `PLAYBOOK.md` §11 | Not started |
 | Business model (narrative) | **50** | `PLAYBOOK.md` §12 | Not started |
 | Marketing plan and go-to-market | **125** | `PLAYBOOK.md` §13, `ads/` | Not started |
-| A/B testable ads (at least 2) | part of GTM | `ads/*.png`, `ads/AB-TEST-PLAN.md` | Not started |
+| A/B testable ads (at least 2) | part of GTM | `ads/*.png`, `ads/AB-TEST-PLAN.md` | Done (2 pairs, 6 PNGs, test plan) |
 | Profit and loss | **100** | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `PLAYBOOK.md` §14 | Workbook and summary done (8,516 formulas, 0 errors after LibreOffice recalc); playbook section not started |
 | Technology due diligence | **50** | `PLAYBOOK.md` §15 | Not started |
-| Investor presentation (deck and pitch video) | – | `PITCH-DECK-UPDATE-PROMPT.md`, `PITCH-RECORDING-GUIDE.md`, `PLAYBOOK.md` §16 | Not started (deck link and video: Needs Zach) |
+| Investor presentation (deck and pitch video) | – | `PITCH-DECK-UPDATE-PROMPT.md`, `PITCH-RECORDING-GUIDE.md`, `PLAYBOOK.md` §16 | Deck prompt done; Zach pastes it into Lovable (deck link and video: Needs Zach) |
 | Promotional video | – | `video/`, `PLAYBOOK.md` §17 | Not started (upload link: Needs Zach) |
 | Video podcast | – | `PODCAST.md`, `PLAYBOOK.md` §18 | Not started (recording: Needs Zach) |
 | Sources | – | `PLAYBOOK.md` §19 | Not started |
@@ -41,7 +41,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 | 1. Plan and audit | `PLAN.md`, `PROTOTYPE-AUDIT.md` | Done |
 | 2. P&L model | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `charts/` | Done |
 | 3. Prototype update | `site/product/`, `src/components/product/`, tests, `PROTOTYPE-CHANGELOG.md` | Done |
-| 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Not started |
+| 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Done |
 | 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Not started |
 | 6. Playbook | `PLAYBOOK.md`, `decID-Playbook.docx` | Not started |
 | 7. Reflection and submission | `REFLECTION.md`, `SUBMISSION.md` | Not started |
@@ -74,3 +74,5 @@ Points are given where the assignment brief states them. Items the brief lists w
 11. **Result.** Break-even in month 43 (Jul 2030), cash trough $3.31M in month 42, seed ask **$4.25M**, month 36 run-rate ARR $2.83M, and year 3 revenue $2.21M (the midterm SOM was about $2.4M ARR by year 3; `PNL-SUMMARY.md` explains the gap). The conservative scenario doesn't break even within 60 months, and the playbook says so.
 12. **Prototype additions.** In priority order: audit fixes and the two-part guided path; landing page with pricing; merchant onboarding; Analytics page; the "Skip the ID line together" invite. The roadmap extra is the Shopify-style "Add decID to your checkout" install inside onboarding. The full Next.js product shares the changed components and still passes `test:product`.
 13. **Next.js security notice.** `next build` printed a SecurityFatalError recommending a Next.js upgrade, then built on retry. I didn't upgrade, because changing the framework version mid-project risks the test suites; it's recorded here and in the final report for Zach to decide.
+14. **Hosting.** GitHub Pages had never been enabled, and every deploy since the workflow was added had failed. I enabled it (source: GitHub Actions), pinned the runners to Ubuntu 24.04 because Playwright 1.56 doesn't support 26.04, and made Pages serve the full HTML document. The live site is https://zacharytchung.github.io/decID/, and the claude.ai artifact was republished with the same build (it is private until Zach shares it).
+15. **Deck.** 14 slides: "demo" and "in-person checks" share slide 5 (a live demo of both), to stay within 12 to 14. The SAM was refreshed from Marketintelo's $1.8B (a secondary source) to Mordor Intelligence's $5.4B (2025, about 17% CAGR), and the SOM is now the P&L's year 3 revenue.
