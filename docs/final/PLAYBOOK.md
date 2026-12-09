@@ -160,42 +160,75 @@ Payroll burden is 22% on top of salary (my assumption, below the BLS all-employe
 
 ## 6. Focus Group (updated)
 
-**Status:** the survey and interviews below are designed and ready, but I don't have results yet: there is no response data in `docs/final/inputs/`. I'm not putting any numbers here until they are real. The published research in §2 is what the plan relies on for now.
+**Where this stands.** I haven't run my own survey or interviews yet, and Professor Borquez's midterm feedback named that as the biggest gap: every number came from someone else's study, and nothing yet showed that a bar manager or a delivery company would pay to prove a check happened. This section has three parts, kept clearly separate:
 
-**[INSERT: survey results. Steps: (1) open the Google Form built from the six questions below, (2) collect at least 30 responses from students and adults 21+, (3) export the responses as CSV to `docs/final/inputs/survey.csv`, (4) run `python3 docs/final/model/survey_charts.py`, which prints n and the percentages and writes `charts/survey-*.png`, (5) paste the numbers into the table and add the charts here.]**
+1. **Published research**, synthesised: real data from other people's studies, with sources.
+2. **A simulated persona panel**: AI-written personas used to sharpen my questions. **It is not research, not real people and not data**, and no number in this playbook comes from it.
+3. **The next round**: the survey and the interview guide I'll run first, built around Professor Borquez's question.
 
-| Measure | Result |
-| --- | --- |
-| Responses (n) | [INSERT] |
-| Comfortable uploading a licence photo (4 or 5 out of 5) | [INSERT] % |
-| Abandoned a purchase because of an ID or selfie check | [INSERT] % |
-| Likely to use an app that proves 21+ without sharing details (4 or 5) | [INSERT] % |
-| Top priority (privacy, speed, not carrying an ID) | [INSERT] |
-| More comfortable if every check left a record on their phone (4 or 5) | [INSERT] % |
+### 6.1 What published research says
 
-### Survey (Google Forms, target n ≥ 30, adults 21+)
+| Side | Finding | Source | What it means for decID |
+| --- | --- | --- | --- |
+| Consumers | **79%** of Americans worry about privacy when verifying their age; 72% don't trust the companies doing it | All About Cookies via Fortune, Mar and Sep 2026 | The objection is to the ID handover, not to the check |
+| Consumers | **67%** would be more comfortable sharing only that they meet the age requirement; **65%** prefer to verify once and reuse it | Jumio Online Identity Study, 8,003 adults, 2026 | Two-thirds describe decID's two core features unprompted |
+| Consumers | **52%** would abandon a purchase over a selfie or liveness check | LexisNexis Risk Solutions, UK, Jul 2025 | Upload checks cost sellers sales |
+| Consumers | Only **22 to 28%** finished a government ID upload, against **99%** for a checkbox | Carnegie Mellon CyLab, 1,635-person field experiment, USENIX Security 2026 | Behaviour, not just attitudes: the drop-off is real |
+| Businesses | **16%** of California licensees sold alcohol to an underage decoy in FY 2022-23 (23% in FY 2020-21) | California ABC, Minor Decoy Program, Apr 2024 | Checks fail at the counter, and the state tests for it |
+| Businesses | Minors who ordered alcohol online succeeded **45%** of the time; only 28% of orders were rejected by an age check | Williams and Ribisl, UNC Gillings School of Public Health, 2012 | Online sellers have a documented weak spot at checkout and delivery (the study is old, which is a reason to ask, not a conclusion) |
+| Businesses | ID scanner vendor IDScan.net confirmed a cloud breach in Sep 2026 | TechCrunch, Sep 2026 | The tool many venues use to "prove" checks is itself a liability |
 
+![Consumer attitudes to age checks, published surveys](charts/research-consumer-attitudes.png)
+
+![Completion of an ID upload against a checkbox, Carnegie Mellon field experiment](charts/research-completion.png)
+
+![Published measurements of failed age checks, online and in person](charts/research-business-risk.png)
+
+**What the research does and doesn't show.** The consumer side is strong and consistent across four sources: people accept the check, dislike handing over the ID, and abandon when asked for it. The business side shows that checks fail and that regulators test for it, but **no published source I found measures whether a business would pay to prove a check happened**. That is the claim the business model rests on, and it is the first thing the interviews below have to test.
+
+### 6.2 Simulated persona panel (not real people, not data)
+
+> **Simulated.** These six personas were written with an AI model from the published research above and general knowledge of each role. They are not real people, nothing here is a quote, and none of it is evidence. I use them only to stress-test my questions before the real interviews, and every "possible answer" below is a hypothesis for those interviews to confirm or reject.
+
+| Persona (simulated) | Situation | Possible reaction to decID | Hypothesis to test in real interviews |
+| --- | --- | --- | --- |
+| **Bartender** at a busy LA bar | Checks IDs at the door on weekends; worries about fake IDs and lines | Likes the matching 4-letter code and a fast green or red screen; doubts guests will install anything on a Friday night | Door staff will use it only if it is faster than reading a licence and works for guests who don't have a Pass yet |
+| **Owner of a small liquor delivery business** | Drivers check ID at the door; an underage sale risks the licence | Cares most about a record that protects the licence; cost per order matters more than design | Delivery operators value the receipt as proof more than consumers value privacy, and will pay per check if it costs less than one lost order |
+| **Compliance officer** at a multi-store alcohol retailer | Prepares for audits and decoy operations | Wants an auditor export and to know who is liable if decID fails; will ask about legal acceptance of mobile IDs in each state | The Compliance plan sells on audit readiness, and state-by-state acceptance is a gating question |
+| **Student over 21** (social, goes out weekly) | Has been carded constantly; has used a phone wallet | Would try it to skip a line; privacy is a bonus, not the reason | Convenience beats privacy as the consumer hook (matches ad variant B in §13) |
+| **Student over 21** (shops online for drinks) | Has abandoned a checkout that asked for an ID photo | Would use it if a store offered it at checkout; wouldn't download an app on spec | The online checkout, not the app store, is where consumers adopt |
+| **Privacy-sceptical adult** | Avoids ID uploads; distrusts "blockchain" | Wants to know exactly what is stored and who can see it; the word blockchain is a negative | Lead with "nothing personal stored" and explain the blockchain only as tamper-proof receipts |
+
+**What the panel changed.** Writing these made three questions sharper: whether door staff will accept a guest without a Pass (the door QR onboarding exists for this), whether proof for the licence is worth money to a delivery operator, and whether "blockchain" helps or hurts with sceptical adults. All three are in the guide below. Nothing in the P&L or the deck was changed because of the panel.
+
+### 6.3 Next round: survey and interviews
+
+**Interviews first (5 to 8 businesses, 20 minutes each)**, following Professor Borquez's advice: businesses legally required to check age, asked about their last audit or fine, what they use today, what it costs and who decides what to buy, with decID described only at the end.
+
+**Who:** two or three bar managers or door leads in Los Angeles; two owners or managers of a liquor store or alcohol delivery business; one compliance lead at a multi-store retailer.
+
+**Business questions, in order:**
+1. "If a regulator asked you to prove you checked a customer last Friday, what would you show?"
+2. "When were you last audited, visited by a decoy operation or fined? What happened?"
+3. "What do you use to check ages today, and what does it cost in money, time and lost customers?"
+4. "Who decides what you buy for this, and how did you choose what you have now?"
+5. "What would make you switch?"
+6. Only now: show the prototype's door, dashboard and Analytics page. "Which of these would you look at weekly? Which plan would you pick, and at what price would you say no?"
+
+**Consumer questions (two or three students over 21, one sceptical adult):** "Walk me through the last time you showed an ID." · Show the consent sheet: "What do you think the bar learns?" (tests whether the screen is clear) · "Would you send the invite to friends before a night out?" · "Does the word blockchain make you trust it more or less?"
+
+**Survey (Google Forms, target n ≥ 30, adults 21+), after the interviews:**
 1. In the last 12 months, how often were you asked for ID to buy alcohol, enter a venue or use an age-restricted site? (Never / 1 to 5 / 6 to 20 / 20+)
 2. How comfortable are you uploading a photo of your driver's licence to a website? (1 to 5)
 3. Have you ever abandoned an online purchase because of an ID or selfie check? (Yes / No)
 4. Would you use an app that proves "21+" without sharing your name, birth date or photo? (1 to 5)
 5. Which matters most: privacy, speed, or not carrying a physical ID?
 6. Would you be more comfortable if every check left a record you could see on your phone? (1 to 5)
-7. **New for the final:** Which would make you try it first: skipping the line at a bar, or never uploading your ID to a store again? (This mirrors the A/B ad test in §13.)
+7. Which would make you try it first: skipping the line at a bar, or never uploading your ID to a store again? (This mirrors the A/B ad test in §13.)
 
-### Focus group and interview guide (5 to 8 conversations, 20 minutes each)
+When the responses are in, `docs/final/model/survey_charts.py` reads `docs/final/inputs/survey.csv` and prints n and the percentages with charts. Interview notes go in `docs/final/inputs/interviews.md`.
 
-**Who:** two or three bartenders, door staff or bar managers; one or two owners or managers of a liquor store or alcohol delivery business; two or three students over 21.
-
-**Opening (all):** "Walk me through the last time you checked or showed an ID." Then: "What goes wrong: fake IDs, lines, disputes?"
-
-**Businesses:** "If a regulator asked you to prove you checked a customer last Friday, what would you show?" · "What does an ID check cost you today, in time or in lost customers?" · Show the prototype's dashboard and Analytics page: "Which of these numbers would you look at weekly?" · Show the pricing: "Which plan would you pick, and what would make you switch?"
-
-**Consumers:** "What would make you trust a phone-based check?" · Show the consent sheet: "What do you think the bar learns?" (This tests whether the screen is clear.) · Show the invite: "Would you send this to friends before a night out?"
-
-**Record:** short quotes, patterns, and anything that surprised me. **[INSERT: 3 to 5 real quotes with the role of each speaker, plus the patterns. Save the raw notes in `docs/final/inputs/interviews.md`.]**
-
-**What I'll do with the answers.** If businesses care more about lost checkouts than audits, the business ads lead with conversion (variant B in §13). If consumers pick skipping the line over privacy, the consumer brand leads with convenience. If bar owners won't pay a monthly fee, more of them stay on Pay as you go, and I'll rerun the P&L with that plan mix.
+**What I'll do with the answers.** If businesses can't name a time they had to prove a check, the business pitch moves from audit proof to conversion (fewer abandoned checkouts) and the Compliance plan's share in the P&L comes down. If they care more about lost checkouts than audits, the business ads lead with conversion (variant B in §13). If consumers pick skipping the line over privacy, the consumer brand leads with convenience. If bar owners won't pay a monthly fee, more of them stay on Pay as you go, and I'll rerun the P&L with that plan mix.
 
 ---
 
@@ -774,6 +807,8 @@ The video was produced from real screen recordings of the prototype, cut with ti
 - Jumio 2026 Online Identity Study: https://www.jumio.com/about/press-releases/identity-study-age-assurance-pressure/
 - Fortune / All About Cookies (2026): https://fortune.com/2026/03/27/age-verification-laws-americans-survey-easily-circumventable ; https://allaboutcookies.org/age-verification-checks-survey
 - LexisNexis Risk Solutions UK (2025): https://lexisnexisrisk.com/en-gb/business-services/press-room/2025/idv-checks-concerns
+- California ABC, Minor Decoy Program, violation rate FY 2020-21 and FY 2022-23 (Apr 2024): https://www.abc.ca.gov/april-is-alcohol-awareness-month-spotlight-on-minor-decoy-program/
+- Williams and Ribisl, internet alcohol sales to minors (UNC Gillings School of Public Health, 2012): https://sph.unc.edu/?p=61464
 
 **Competitors**
 - Veriff pricing: https://www.veriff.com/pricing ; AgeChecker.net pricing: https://agechecker.net/pricing ; IDScan pricing: https://idscan.net/pricing
