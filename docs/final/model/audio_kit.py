@@ -18,9 +18,29 @@ SR = 48000
 _pipe = None
 
 
+# Kokoro's inline pronunciation overrides, [word](/phonemes/), checked by printing its G2P output
+# (docs/final/model/pronunciation_check.py). Without them it says "deck I D" and "Los Angels".
+PRONOUNCE = [
+    ("decID's", "[decID's](/dˈɛs ˌI dˈiz/)"),
+    ("decID", "[decID](/dˈɛs ˌI dˈi/)"),
+    ("Los Angeles", "[Los Angeles](/lɔs ˈænʤələs/)"),
+    ("BUAD 301", "[BUAD 301](/bˌiˌjuˌAdˈi θɹˈi ˌO wˈʌn/)"),  # course number: "three oh one", not "three hundred one"
+]
+
+
 def say_name(text: str) -> str:
-    """The TTS reads "decID" as "deck I D", the way I say it."""
-    return text.replace("decID's", "deck I D's").replace("decID", "deck I D")
+    """decID is said "dess I D"; Los Angeles as in English, not "Los Angels"; BUAD 301 as "three oh one"."""
+    out, i = [], 0
+    while i < len(text):
+        for word, spoken in PRONOUNCE:
+            if text.startswith(word, i):
+                out.append(spoken)
+                i += len(word)
+                break
+        else:
+            out.append(text[i])
+            i += 1
+    return "".join(out)
 
 
 def tts(text: str, voice: str = "af_heart", speed: float = 1.0) -> np.ndarray:

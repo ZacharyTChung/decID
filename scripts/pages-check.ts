@@ -49,7 +49,7 @@ const check = (ok: boolean, msg: string) => { console.log(`${ok ? "✔" : "✘"}
 // Google Chrome, not the bundled Chromium: Chromium has no H.264 decoder, so it can't play the MP4s visitors will.
 const browser = await chromium.launch({ channel: process.env.PAGES_CHECK_CHANNEL ?? "chrome", args: ["--autoplay-policy=no-user-gesture-required"] });
 
-const PAGES = ["", "deck/", "media/", "files/", "submission/"];
+const PAGES = ["", "deck/", "media/", "files/", "submission/", "script/"];
 for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]] as const) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: label === "phone" ? 2 : 1 });
   for (const p of PAGES) {
@@ -64,11 +64,13 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["ph
     check(errors.length === 0, `${label} /${p}: no console errors${errors.length ? ` (${errors[0]!.slice(0, 120)})` : ""}`);
     if (label === "phone") check(overflow <= 0, `${label} /${p}: no horizontal scrolling (${overflow}px)`);
     if (p === "") check(await page.getByTestId("start-demo").isVisible(), `${label} /: prototype landing loads (Start the demo)`);
+    if (p === "script/") check((await page.locator('meta[name="robots"][content*="noindex"]').count()) === 1 && /NEXT SLIDE/.test(await page.locator("body").innerText()), `${label} /script/: noindex, with the script`);
     if (p === "deck/") check((await page.locator(".slide").count()) === 14, `${label} /deck/: 14 slides`);
     if (p === "submission/") {
       check((await page.locator('meta[name="robots"][content*="noindex"]').count()) === 1, `${label} /submission/: noindex`);
       check((await page.locator('a[href="https://trello.com/b/YbFHJeTH/decid"]').count()) === 1, `${label} /submission/: links the Trello board`);
       check(/Pitch video/.test(await page.locator("body").innerText()), `${label} /submission/: has the pitch video slot`);
+      check((await page.locator('a[href*="script"]').count()) === 0, `${label} /submission/: does not link the private /script/ page`);
       const hrefs = await page.$$eval("a[href]", (as) => as.map((a) => (a as HTMLAnchorElement).href));
       for (const h of hrefs.filter((h) => h.startsWith(base!))) {
         const r = await ctx.request.get(h, { maxRedirects: 3 });
@@ -95,7 +97,7 @@ for (const [label, viewport] of [["desktop", { width: 1440, height: 900 }], ["ph
     await page.close();
   }
   if (label === "desktop") {
-    for (const f of ["decID-Playbook.docx", "decID-Playbook.pdf", "decID-PnL.xlsx", "decID-Deck.pdf", "decID-Deck.pptx", "decID-Reflection.pdf"]) {
+    for (const f of ["decID-Playbook.docx", "decID-Playbook.pdf", "decID-PnL.xlsx", "decID-Deck.pdf", "decID-Deck.pptx", "decID-Reflection.pdf", "decID-Reflection.docx"]) {
       const r = await ctx.request.get(`${base}files/${f}`);
       check(r.status() === 200 && (await r.body()).length > 1000, `/files/${f}: HTTP ${r.status()}, ${((await r.body()).length / 1e6).toFixed(1)} MB`);
     }

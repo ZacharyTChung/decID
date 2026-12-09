@@ -51,6 +51,7 @@ export function scriptPage(md = readFileSync(SCRIPT_PATH, "utf8")): string {
 <html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>decID Pitch Script</title>
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25" fill="none" stroke="#0066cc" stroke-width="1.75"/><path d="M12 5.5a6.5 6.5 0 0 1 0 13z" fill="#0066cc"/></svg>')}" />
 <style>
 :root{--bg:#fbfbfd;--ink:#1d1d1f;--ink2:#6e6e73;--line:#e5e5ea;--accent:#0066cc;--cue:#c4321f;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#111114;--ink:#f5f5f7;--ink2:#a1a1a6;--line:#2c2c30;--accent:#4da3ff;--cue:#ff7a66;--card:#1c1c1f}}

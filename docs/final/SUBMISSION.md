@@ -8,13 +8,13 @@ Everything is built, published and checked. **What's left: record the pitch, pas
 2. **Paste its link** in two places:
    - the email below, on the "Pitch video" line;
    - `site/pages/links.json`, as the value of `"pitchVideo"`, then commit and push. The submission page picks it up on the next deploy (about two minutes).
-3. **Send the email** below to buad301ab@gmail.com with the two attachments: `docs/final/decID-Playbook.docx` and `docs/final/decID-PnL.xlsx`.
+3. **Send two emails** to buad301ab@gmail.com: the final project email below (attach `docs/final/decID-Playbook.docx` and `docs/final/decID-PnL.xlsx`), and the reflection on its own in a separate email (attach `docs/final/decID-Reflection.docx`). Both are written out below.
 
 ## Email
 
 **To:** buad301ab@gmail.com
 **Subject:** Zachary Chung Final 6pm
-**Attachments:** `decID-Playbook.docx`, `decID-PnL.xlsx`
+**Attachments:** `decID-Playbook.docx`, `decID-PnL.xlsx` (the reflection goes in its own email, below)
 
 > Hi Professor Borquez,
 >
@@ -38,6 +38,21 @@ Everything is built, published and checked. **What's left: record the pitch, pas
 > Best,
 > Zachary Chung
 
+## Reflection email (separate)
+
+**To:** buad301ab@gmail.com
+**Subject:** Zachary Chung Reflection 6pm
+**Attachment:** `decID-Reflection.docx` (a PDF copy is at https://zacharytchung.github.io/decID/files/decID-Reflection.pdf)
+
+The assignment doesn't give a subject format for the reflection, so this one follows the final's ("Zachary Chung Final 6pm"). Change it if Professor Borquez specified something else.
+
+> Hi Professor Borquez,
+>
+> Attached is my individual reflection for the decID final project.
+>
+> Best,
+> Zachary Chung
+
 ## Deliverables
 
 | Deliverable | Where | Status |
@@ -52,7 +67,7 @@ Everything is built, published and checked. **What's left: record the pitch, pas
 | Video podcast | https://zacharytchung.github.io/decID/media/#podcast | Done; 11:09, two AI hosts, captions |
 | A/B ads | https://zacharytchung.github.io/decID/media/#ads · `ads/AB-TEST-PLAN.md` | Done |
 | Trello board | https://trello.com/b/YbFHJeTH/decid | Done (public) |
-| Individual reflection | `REFLECTION.md` · PDF at https://zacharytchung.github.io/decID/files/ | Done; read it once and change anything that doesn't sound like you |
+| Individual reflection | `decID-Reflection.docx` (attach, separate email) · PDF at https://zacharytchung.github.io/decID/files/decID-Reflection.pdf | Done; read it once and change anything that doesn't sound like you, then run `python3 docs/final/model/export_playbook.py` |
 
 ## Already checked for you
 

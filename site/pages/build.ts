@@ -61,6 +61,7 @@ const files = [
   { ...put("docs/final/decID-Deck.pdf", "files"), label: "Pitch deck", kind: "PDF" },
   { ...put("docs/final/decID-Deck.pptx", "files"), label: "Pitch deck, with speaker notes", kind: "PowerPoint" },
   { ...put("docs/final/decID-Reflection.pdf", "files"), label: "Individual reflection", kind: "PDF" },
+  { ...put("docs/final/decID-Reflection.docx", "files"), label: "Individual reflection", kind: "Word" },
 ];
 
 // ------------------------------------------------------------------ pages
@@ -153,6 +154,7 @@ ${card("../files/decID-Playbook.docx", "Technology Playbook (Word)", "19 section
 ${card("../files/decID-Playbook.pdf", "Technology Playbook (PDF)", "Same content as the Word file")}
 ${card("../files/decID-PnL.xlsx", "P&L model (Excel)", "Live formulas; every assumption sourced", true)}
 ${card("../files/decID-Reflection.pdf", "Individual reflection (PDF)", "What went right, what went wrong, what I'd do better")}
+${card("../files/decID-Reflection.docx", "Individual reflection (Word)", "Same content as the PDF", true)}
 </div>
 <h2>Media</h2>
 <div class="grid">
