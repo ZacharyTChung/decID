@@ -1,0 +1,70 @@
+# Final project plan: decID Technology Playbook
+
+BUAD 301, Technology Entrepreneurship (USC, Dr. Anthony Borquez). Individual project; Zachary Chung is the only founder. All deliverables live in `docs/final/`. This file is updated at the end of every phase.
+
+Status key: **Done**, **In progress**, **Not started**, **Needs Zach** (only the founder can supply it; the section is fully written and carries an **[INSERT: …]** with exact steps).
+
+## Rubric map
+
+Points are given where the assignment brief states them. Items the brief lists without points are marked "–".
+
+| Rubric item | Pts | File and section | Status |
+| --- | --- | --- | --- |
+| High level overview | – | `PLAYBOOK.md` §1 | Not started |
+| Overview and industry research (updated) | – | `PLAYBOOK.md` §2 | Not started |
+| Competitive analysis | – | `PLAYBOOK.md` §3 | Not started |
+| SWOT (updated) | – | `PLAYBOOK.md` §4 | Not started |
+| Team overview | – | `PLAYBOOK.md` §5 | Not started |
+| Focus group (updated) | – | `PLAYBOOK.md` §6, `inputs/` | Needs Zach (no survey data in `docs/final/inputs/`) |
+| Product plan, features and user stories | – | `PLAYBOOK.md` §7 | Not started |
+| Milestones and timeline, with a Gantt chart | – | `PLAYBOOK.md` §8, `charts/gantt.png` | Not started |
+| Trello board | – | `PLAYBOOK.md` §9, `TRELLO.md` | Not started (board link: Needs Zach) |
+| Prototype (updated) | **125** | hosted prototype, `PROTOTYPE-CHANGELOG.md`, `PLAYBOOK.md` §10 | Not started |
+| Legal (updated) | – | `PLAYBOOK.md` §11 | Not started |
+| Business model (narrative) | **50** | `PLAYBOOK.md` §12 | Not started |
+| Marketing plan and go-to-market | **125** | `PLAYBOOK.md` §13, `ads/` | Not started |
+| A/B testable ads (at least 2) | part of GTM | `ads/*.png`, `ads/AB-TEST-PLAN.md` | Not started |
+| Profit and loss | **100** | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `PLAYBOOK.md` §14 | Not started |
+| Technology due diligence | **50** | `PLAYBOOK.md` §15 | Not started |
+| Investor presentation (deck and pitch video) | – | `PITCH-DECK-UPDATE-PROMPT.md`, `PITCH-RECORDING-GUIDE.md`, `PLAYBOOK.md` §16 | Not started (deck link and video: Needs Zach) |
+| Promotional video | – | `video/`, `PLAYBOOK.md` §17 | Not started (upload link: Needs Zach) |
+| Video podcast | – | `PODCAST.md`, `PLAYBOOK.md` §18 | Not started (recording: Needs Zach) |
+| Sources | – | `PLAYBOOK.md` §19 | Not started |
+| Playbook as .docx | – | `decID-Playbook.docx` | Not started |
+| Individual reflection | – | `REFLECTION.md` | Not started |
+| Submission email and checklist | – | `SUBMISSION.md` | Not started |
+
+## Phases
+
+| Phase | Output | Status |
+| --- | --- | --- |
+| 1. Plan and audit | `PLAN.md`, `PROTOTYPE-AUDIT.md` | Done |
+| 2. P&L model | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `charts/` | Not started |
+| 3. Prototype update | `site/product/`, `src/components/product/`, tests, `PROTOTYPE-CHANGELOG.md` | Not started |
+| 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Not started |
+| 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Not started |
+| 6. Playbook | `PLAYBOOK.md`, `decID-Playbook.docx` | Not started |
+| 7. Reflection and submission | `REFLECTION.md`, `SUBMISSION.md` | Not started |
+
+## Inputs and what was missing
+
+| Input | What I found | What I did |
+| --- | --- | --- |
+| Class time | Placeholder not filled in | `[INSERT: class time]` in the email subject and title pages |
+| Midterm feedback from Professor Borquez | Placeholder not filled in, and no feedback file in the repo | Treated as **not received**. Every place that addresses feedback has an `[INSERT: midterm feedback]` block, and in the meantime addresses the self-identified feedback in `docs/REFLECTION.md` (too wide; the demo wallet and the multiple demo people were confusing) |
+| Submitted midterm document (`docs/final/inputs/midterm-submitted.*`) | Not present | `docs/MIDTERM.md` (a draft with placeholders) is used as the midterm baseline. If the submitted version is added later, re-check §2–§4 of the playbook against it |
+| Survey and focus group data | `docs/final/inputs/` doesn't exist | No results are invented. The playbook includes the full survey, focus group guide, an analysis template and the chart script, with `[INSERT]` steps |
+| Deck link | Placeholder | `[INSERT: deck link]` |
+| Trello link | Placeholder | `[INSERT: public Trello link]`; `TRELLO.md` holds the cards to paste in |
+| Lecture notes (audience targeting, growth hacking, P&L) | Placeholder | Standard frameworks: STP and personas, Holiday's *Growth Hacker Marketing*, AARRR, and a standard three-statement-lite startup P&L |
+| End of the brief | The pasted brief stops partway through Phase 7, item 2 ("a…") | `SUBMISSION.md` gets the checklist and email, plus my best reading of the cut-off item: a final "only Zach can do this" list with exact steps and a pre-submission QA list |
+
+## Decisions log
+
+1. **Midterm baseline is `docs/MIDTERM.md`**, because the submitted file isn't in the repo.
+2. **Scope down the demo.** Health records stay in the prototype, out of the guided path, under "More demos". The beachhead (online alcohol and delivery, then bars and venues) is the only story in the tour, the deck and the ads. This answers the reflection's "too wide" point.
+3. **One guided path in two parts**: customer, then business (see `PROTOTYPE-AUDIT.md`, A2).
+4. **The self-serve merchant is a third demo business slot ("sandbox")** named at sign-up, so the receipt chain, anchoring, risk and assistant code paths all work for it unchanged.
+5. **The P&L is the single source of truth.** The pricing page in the prototype, the playbook, the deck prompt, the pitch guide and the ads plan all read from `PNL-SUMMARY.md`, which is generated from the same Python inputs that write the workbook.
+6. **No ads in the business model.** decID is a privacy product, so selling attention or data would contradict the promise. Paid ads appear only as a marketing cost.
+7. **Research runs in parallel** (cost and ad benchmarks; market, legal and trends) into `docs/final/research/`, with publisher, year and URL for every number. Anything unverifiable is labelled as my assumption, with the reasoning.
