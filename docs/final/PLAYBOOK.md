@@ -17,7 +17,7 @@ Zachary Chung, founder · BUAD 301 Technology Entrepreneurship, USC · Dr. Antho
 | Source code | https://github.com/ZacharyTChung/decID |
 | P&L workbook | `decID-PnL.xlsx` (attached) |
 | Pitch deck | [INSERT: Lovable deck link] |
-| Trello board | [INSERT: public Trello link] |
+| Trello board | https://trello.com/b/YbFHJeTH/decid |
 | Pitch video · Promo video · Podcast | [INSERT: pitch video link] · [INSERT: promo video link] · [INSERT: podcast link] |
 
 Everything in the prototype uses demo data: the people are made up, the ID issuer is simulated and the blockchain runs privately inside the page. Every market figure and benchmark below has a source in §19. Where a number is my own assumption, I say so and explain the reasoning.
@@ -272,11 +272,11 @@ Each story lists the automated test that checks it.
 
 ## 9. Trello Board
 
-**Link:** [INSERT: public Trello link]
+**Link:** https://trello.com/b/YbFHJeTH/decid
 
-I ran the project in short sprints with Claude Code. Each sprint ended with the automated tests passing and a pushed commit, so `git log` is the real record of what happened when. The board mirrors that with five lists: Backlog, Final sprint: to do, In progress (at most two cards), Testing, Done. Every card has a user story, acceptance criteria as a checklist, and the test that proves it, because a card only moves to Done when its test passes.
+I ran the project in short sprints with Claude Code. Each sprint ended with the automated tests passing and a pushed commit, so `git log` is the real record of what happened when. The public board has one list per sprint (Sprint 1: Core protocol, Sprint 2: Product, Sprint 3: Feedback driven, Sprint 4: Depth, Sprint 5: Final project, Sprint 6: Finish and submit), plus Product Backlog, Testing and Done. Every card's description has a user story, acceptance criteria and a "Verified by" line naming the test that proves it, because a card only counts as done when its test passes.
 
-The semester ran in three phases. **Assignment 1** was the idea. The **midterm** ran as six sprints in late October: a working core, hardening, proving it works (fuzzing, a red team, accessibility), selective disclosure and evaluation, turning it into a product, and a shareable hosted prototype, followed by feedback-driven sprints for the redesign, on-chain anchoring, government ID, fraud signals and health records. The **final sprint** had 18 cards, from the first-time-user audit to this playbook. The full card list, with stories, acceptance criteria and tests, is in `TRELLO.md`, ready to paste into the board.
+The semester ran in three phases. **Assignment 1** was the idea. The **midterm** ran as sprints 1 to 4 in late October: a working core, hardening, proving it works (fuzzing, a red team, accessibility), selective disclosure, turning it into a product and a shareable hosted prototype, then feedback-driven work on the redesign, on-chain anchoring, government ID and fraud signals. **Sprint 5** (Dec 8) had 18 cards, from the first-time-user audit to this playbook, all done. **Sprint 6** (Dec 9) has 8 cards: the deck built in the repo, the promo voiceover and music, the podcast episode, the focus group update, the legal checks, the submission page, recording the pitch and sending the email. The Sprint 5 cards, with stories, acceptance criteria and tests, are also in `TRELLO.md`.
 
 ---
 

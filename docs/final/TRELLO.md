@@ -1,20 +1,10 @@
-# Trello: final sprint board
+# Trello board
 
-**Board link:** **[INSERT: public Trello link]**. On the board: Menu → Settings → Visibility → **Public**, then Share → copy the link.
+**Board link:** https://trello.com/b/YbFHJeTH/decid (public; checked Dec 9, 2026). Lists: Sprint 1 to Sprint 6, Product Backlog, Testing and Done. **Sprint 5: Final project (Dec 8)** holds the 18 cards below, all done. **Sprint 6: Finish and submit (Dec 9)** holds the 8 cards for the final follow-up (deck, promo audio, podcast, focus group, legal checks, submission page, the pitch recording and the email).
 
-**How to load it:** make these lists in this order, then one card per row below. Paste the user story into the card description, add the acceptance criteria as a checklist, and put the test in a comment (or a "Test" custom field). Labels: `consumer`, `business`, `growth`, `finance`, `media`, `quality`. Set due dates in the week of Dec 8, 2026.
+**Card format:** every card's description has the user story, the acceptance criteria and a "Verified by" line naming the test or file that proves it.
 
-| List | Purpose |
-| --- | --- |
-| Backlog | Roadmap after the class (from the P&L timeline) |
-| Final sprint: to do | Committed for this sprint |
-| In progress | At most two cards at once |
-| Testing | Built, waiting for its automated test to pass |
-| Done | Test passes and the change is pushed |
-
-The earlier sprints (Assignment 1, and sprints 1 to 6 before the midterm) are already described in `docs/PRODUCT-PLAN.md` ("How it was built"). Add them as archived cards so the board shows the whole semester.
-
-## Final sprint cards (all in Done)
+## Sprint 5 cards (all done)
 
 | # | Card | User story | Acceptance criteria | Test that proves it |
 | --- | --- | --- | --- | --- |

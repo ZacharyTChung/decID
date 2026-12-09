@@ -15,7 +15,7 @@
 | Pitch video (5 to 10 min) | [INSERT: YouTube link] | **You:** record with `PITCH-RECORDING-GUIDE.md` |
 | Promotional video | `docs/final/video/decID-promo-1920x1080.mp4`, [INSERT: YouTube link] | Video produced; **you:** add music and voiceover (`video/PROMO-STORYBOARD.md`), then upload |
 | Video podcast (5 to 15 min) | [INSERT: YouTube link] | **You:** record with a friend using `PODCAST.md`; thumbnail ready |
-| Trello board | [INSERT: public Trello link] | **You:** create the cards from `TRELLO.md` and set the board to public |
+| Trello board | https://trello.com/b/YbFHJeTH/decid | Done (public; Sprint 5 and Sprint 6) |
 | Focus group and survey | `PLAYBOOK.md` §6 | **You:** run the survey and interviews, then `model/survey_charts.py` |
 | Individual reflection | `docs/final/REFLECTION.md` | Done; read it once and change anything that doesn't sound like you |
 
@@ -35,7 +35,7 @@
 > - Pitch video: [INSERT: YouTube link]
 > - Promotional video: [INSERT: YouTube link]
 > - Video podcast: [INSERT: YouTube link]
-> - Trello board: [INSERT: public Trello link]
+> - Trello board: https://trello.com/b/YbFHJeTH/decid
 > - Source code: https://github.com/ZacharyTChung/decID
 >
 > The headline numbers: break-even in month 43 (July 2030), $2.21M of revenue in year 3, and a $4.25M seed ask covering a $3.31M cash trough plus about six months of buffer. Since the midterm the prototype gained merchant self-serve onboarding with pricing that matches the P&L, an analytics page, a built-in referral loop and a guided path for first-time users.
