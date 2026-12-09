@@ -1,7 +1,7 @@
 ---
 title: "decID Technology Playbook"
 subtitle: "Prove you're 21. Nothing else."
-author: "Zachary Chung · BUAD 301 Technology Entrepreneurship · Dr. Anthony Borquez · [INSERT: class time]"
+author: "Zachary Chung · BUAD 301 Technology Entrepreneurship · Dr. Anthony Borquez · 6pm"
 date: "December 2026"
 ---
 
@@ -9,7 +9,7 @@ date: "December 2026"
 
 **Prove you're 21. Nothing else.**
 
-Zachary Chung, founder · BUAD 301 Technology Entrepreneurship, USC · Dr. Anthony Borquez · [INSERT: class time] · December 2026
+Zachary Chung, founder · BUAD 301 Technology Entrepreneurship, USC · Dr. Anthony Borquez · 6pm · December 2026
 
 | | |
 | --- | --- |
@@ -40,7 +40,17 @@ The prototype works end to end today, and every automated test passes. My P&L mo
 
 ### What changed since the midterm
 
-**Midterm feedback from Professor Borquez:** [INSERT: paste the written feedback here. For each point, add one line saying where this playbook addresses it. If no written feedback was received, replace this paragraph with "No written feedback was returned on the midterm."]
+**Midterm feedback from Professor Borquez.** He ran the demo end to end and called narrowing identity down to one sharp problem "excellent product thinking". His points for the final, and where each one is addressed:
+
+| His point | What changed | Where |
+| --- | --- | --- |
+| Customer feedback: every number came from someone else's study; no conversations yet with a bartender, store owner or delivery operator, and nothing showing a business would pay to prove a check | The research is now labelled as published research everywhere, with business-side sources added. A simulated persona panel, clearly marked as not data, sharpened the questions. The interview guide now opens with his question, "If a regulator asked you to prove you checked a customer last Friday, what would you show?", and the interviews come before the survey. The real interviews are still to do, and I say so | §6; deck slide 6 |
+| Industry research: tie the SOM's merchant counts to a channel | The SOM now comes from the P&L's channel model: 608 merchants won in years 1 to 3 (288 through POS and delivery partners, 222 through direct sales, about 100 through LinkedIn ads and trade shows), about 460 active at the end of year 3 | §2, §14; deck slide 7 |
+| Industry research: replace my "$1 or more" estimate with published Persona, Veriff or Yoti pricing | Veriff $0.80 to $1.89 a check (pricing page), Persona $1 a check after 500 (startup program), Yoti £1.80 to £2.50 (UK G-Cloud) | §3, §12; deck slide 9 |
+| Legal: finish the domain and handle check, choose the name and handles, and search the USPTO site directly | USPTO search run on tmsearch.uspto.gov with screenshots; RDAP lookups for the domains; decidpass.com and @decidpass chosen | §11 |
+| Prototype: the prompt log summarised the first and most important prompt | The prompts appendix now has the original final-project brief and the follow-up brief word for word | §10 |
+| Deck: rename "What customers told us" until there is my own data; add a founder slide; make the ask specific (one delivery retailer and one bar, a 60-day pilot, a number); add richer imagery | All four done: slide 6 is "Published research, not yet my own interviews"; slide 13 is "Why I'm building this"; slide 14 asks for one online alcohol retailer and one LA bar for 60 days, targeting 2,000 verified checks and 85% completion; full-bleed product screenshots, a dark demo slide and an ID-card illustration | §16; `decID-Deck.pdf` |
+| Next steps: interview five to eight businesses, cut the scope, find one pilot partner | Scope is cut to alcohol online and at the door (health records left the deck and the story). The interviews and the pilot are the first two items on the roadmap; neither has happened yet | §6, §8 |
 
 My own reflection on the midterm said two things were wrong. The product had become too wide to explain in a sentence, and the demo wallet with several demo people confused anyone seeing it for the first time. This final version answers both. The story is now only age checks for alcohol online and at the door, with health records moved to a "later vertical". The prototype got a first-time-user audit and one guided path (§10). I also refreshed every market statistic that might be stale as of December 2026, replaced a secondary market-size source with primary research firms, and built the business side the midterm didn't have: pricing, a go-to-market plan with acquisition costs, and a P&L.
 
@@ -154,7 +164,7 @@ The honest gaps are **sales** (I've never sold to a bar owner or a liquor retail
 
 Payroll burden is 22% on top of salary (my assumption, below the BLS all-employer figure of about 30% of compensation for a lean startup). The team is 6 people at the end of year 1, 11 at year 2 and 14 at year 3.
 
-**Advisors:** [INSERT: names, or "Recruiting: a compliance advisor with alcohol beverage control experience, and an operator from an alcohol delivery or venue group"]. I plan to offer advisors standard equity (0.25 to 0.5% over two years) and to ask Professor Borquez for introductions.
+**Advisors:** Recruiting: a compliance advisor with alcohol beverage control experience, and an operator from an alcohol delivery or venue group. I plan to offer advisors standard equity (0.25 to 0.5% over two years) and to ask Professor Borquez for introductions.
 
 ---
 
@@ -361,7 +371,9 @@ The full list is in `PROTOTYPE-CHANGELOG.md`. In short, I audited the prototype 
 17. "okay can you get a fully complete version that would work well and good for a demo"
 18. "get decid absolutely finished and ready for a demonstration …"
 
-**Final-phase prompts:** [INSERT: paste the full final-project prompt (the one that asked for the P&L, the prototype update, the ads, the videos and this playbook, in seven phases) and any follow-up prompts, in order.] Summary of what it asked for: a plan and audit; a formula-driven P&L; merchant onboarding, pricing, KPIs and a growth loop in the prototype; 2x screenshots, two A/B ad pairs and a deck update; a produced promo video, a pitch guide and a podcast kit; this playbook; and the reflection and submission email.
+**Final-phase prompts, word for word.** The two briefs I gave Claude Code for the final are in the prompt log, `docs/PROMPTS.md` ("Final project prompts"), exactly as received: prompt 19, the final-project brief of Dec 8, 2026 (my paste was cut off mid-item in Phase 7, at "- a"), and prompt 20, the follow-up brief of Dec 9, 2026, after which I sent the class time and Professor Borquez's feedback. The Word and PDF versions of this playbook include both in full at this point.
+
+<!-- include-final-prompts -->
 
 ---
 
@@ -521,8 +533,8 @@ Holiday's argument in *Growth Hacker Marketing* (Portfolio/Penguin, 2014) is tha
 | Privacy and cybersecurity explainers | They already explain breaches to large audiences, and decID gives them a positive "what to do instead" | **Mental Outlaw**, YouTube @MentalOutlaw, 800K subscribers; **The Hated One**, YouTube @TheHatedOne, 497K; **Naomi Brockwell**, TikTok @naomibrockwell, 148.8K followers | A technical walkthrough of the receipt chain; offer the open source code for review rather than a scripted sponsorship |
 | Bartending and cocktail creators | Trusted by bar staff and by people who go out; can show the door from the staff side | **The Educated Barfly**, YouTube @TheEducatedBarfly, 552K (TikTok 89.3K); **Anders Erickson**, YouTube @AndersErickson, 654K; **Kevin Kos**, YouTube @KevinKos, 215K | "A night behind the door" video at a pilot venue |
 | Wine education | Reaches wine buyers and direct-to-consumer wine retailers, decID's online customers | **Wine Folly**, YouTube @WineFolly, about 146K (lower confidence), TikTok @winefolly, 17.1K | Co-branded guide to buying wine online legally |
-| College-life creators | Students over 21 are the earliest adopters at venues | Not verified: no specific handle could be confirmed | [INSERT: two or three USC or LA campus creators, with handle, followers and date checked] |
-| Small-business and hospitality operators | Bar owners trust other owners | Not verified | [INSERT: operator creators on LinkedIn or YouTube] |
+| College-life creators | Students over 21 are the earliest adopters at venues | None named: I couldn't verify a specific handle and follower count, so I give criteria instead | Selection criteria: based at USC or another LA campus; audience mostly 21 to 24 (check the creator's own audience insights before any deal); 5K to 50K followers, where engagement is highest and rates are affordable; already posts about nightlife or going out; no history of promoting fake IDs or underage drinking |
+| Small-business and hospitality operators | Bar owners trust other owners | None named, for the same reason | Selection criteria: owns or runs a bar, liquor store or delivery business; posts about operations (staffing, compliance, margins) on LinkedIn or YouTube; audience of owners and managers, not consumers; willing to try the door kit on camera before talking about it |
 
 Every partnership is disclosed under the FTC's endorsement guides, and creators must be 21 or older and target 21+ audiences for anything alcohol-related.
 

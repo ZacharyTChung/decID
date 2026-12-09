@@ -1,6 +1,6 @@
 # Individual Reflection: decID
 
-*Zachary Chung · BUAD 301 · Dr. Anthony Borquez · [INSERT: class time]*
+*Zachary Chung · BUAD 301 · Dr. Anthony Borquez · 6pm*
 
 **What went right.** The idea started as a throwaway line in class, when Professor Borquez mentioned that verifications could live on a blockchain as proof of records, and over the semester it turned into a product with a specific customer and a reason to exist. I narrowed "decentralized identity" in Assignment 1 down to age checks for alcohol and venues by the midterm, because that's where a check is legally required on every sale and where handing over a whole ID is an obvious, everyday privacy problem. Building with Claude Code meant I could get a working prototype in front of people quickly and then iterate the way a real startup would. Every time I pushed back, whether it was "this looks AI generated" or "the test wallet doesn't make sense", the next version got better, and the rule that nothing counted as done until a test proved it gave me confidence that the product actually works and isn't just a nice screen. For the final I'm proudest that the numbers now hang together: the price on the prototype's pricing page is the same price the P&L, the deck and the ads use, because they all read from one file.
 

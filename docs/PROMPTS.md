@@ -303,3 +303,235 @@ Primary references to consult as needed:
 
 Start by inspecting the repository, state your implementation plan briefly, and then build the MVP.
 ````
+
+
+## Final project prompts
+
+These are the two briefs for the BUAD 301 final, word for word. Brackets such as `[CLASS TIME, e.g. 6pm]` are template placeholders that were in the briefs as sent.
+
+### Prompt 19: final-project brief (Dec 8, 2026)
+
+My paste was cut off: it ends mid-item in Phase 7 ("- a"). Claude Code read the missing item as a list of founder-only steps plus a final check (`docs/final/PLAN.md`).
+
+````text
+You are working in my decID repo (github.com/ZacharyTChung/decID). It started as my BUAD 301 Technology Entrepreneurship midterm (USC, Dr. Anthony Borquez). Now I need to finish the FINAL PROJECT: a complete "Technology Playbook" plus every media deliverable. This is an individual project and I am the only founder.
+
+Do all of the work below in this repo, in phases, committing and pushing after each phase. Don't stop to ask me questions unless something truly blocks you. Make the most reasonable call, write it down in docs/final/PLAN.md, and keep going.
+
+## My inputs
+
+- Name: Zachary Chung. Class time: [CLASS TIME, e.g. 6pm]
+- Midterm feedback from Professor Borquez: [PASTE FEEDBACK, or "none received"]
+- My submitted midterm document: docs/final/inputs/midterm-submitted.(docx|pdf|md). If it is there, it is the source of truth. docs/MIDTERM.md is an earlier draft that still has placeholders.
+- Survey and focus group data: Google Forms CSV exports and interview notes in docs/final/inputs/ [or "none yet"]
+- Current deck: [DECK LINK]. It was built in Lovable from docs/PITCH-DECK-PROMPT.md.
+- Trello board (public): [TRELLO LINK]
+- Lecture notes on audience targeting, growth hacking and P&L guidelines: [PASTE, or "none"; if none, use standard frameworks]
+
+## Ground rules
+
+- Read first: HANDOFF.md, README.md, AGENTS.md, docs/MIDTERM.md, docs/PRODUCT-PLAN.md, docs/PRODUCT.md, docs/DESIGN.md, docs/ARCHITECTURE.md, docs/SECURITY.md, docs/PERFORMANCE.md, docs/REDTEAM-REPORT.md, docs/TRUST-FEATURES.md, docs/PROMPTS.md, docs/PITCH-DECK-PROMPT.md, docs/CLAUDE-DOCUMENT-PROMPT.md, docs/REFLECTION.md, and everything in docs/final/inputs/.
+- Never invent survey results, interview quotes, traction, customers, partnerships, trademark, domain or handle results, or midterm feedback. Where only I can supply something, write the section fully and put a clearly marked **[INSERT: ...]** with the exact steps I need to take.
+- Label any simulated data in the prototype as demo data.
+- Every market stat, ad benchmark (CPM, CPC, CPI, CTR, conversion rate) and cost assumption needs a real source found with web search, cited with publisher, year and URL. If you can't verify a number, label it as my assumption and give the reasoning. Refresh midterm stats that may be outdated as of December 2026.
+- One set of numbers everywhere. The P&L is the single source of truth for pricing, user counts, CAC, break-even and the funding ask. The playbook, deck prompt, pitch guide, ads test plan and prototype pricing page must match it exactly. Keep it consistent with the midterm SOM (about $2.4M ARR by year 3), or explain the change.
+- Business model facts: decID is NOT ad-supported because it is a privacy product, so say that explicitly. Midterm revenue streams were per-check fees paid by businesses ($0.05 to $0.15), a compliance subscription (about $150 a month) and issuer fees (about $1 per Pass). Consumers use decID Pass for free. Refine the tiers if research supports it.
+- Keep every existing test suite green (typecheck, test:app, test:product, test:product-site) and add tests for new prototype features. Follow AGENTS.md about the Next.js version.
+- Put all new deliverables under docs/final/. Keep each binary file under 50 MB so it can be committed. Install ffmpeg or Playwright browsers if missing.
+- Writing voice for the playbook, reflection and my talking points: first person as the founder, plain and human, specific, not cocky, and not underselling me. Use no em dashes or dashes as punctuation, don't start sentences with "And", don't use enumerated openers like "Two things.", and prefer sentences that run a bit longer over short punchy ones.
+
+## Phase 1: Plan and audit
+
+1. Write docs/final/PLAN.md: a table mapping every rubric item and its points to a file and section, with its status. Update it at the end of every phase.
+2. Audit the prototype as a first-time user. Build it (npm run site:product) and click through it in Chromium with Playwright at desktop and phone widths. List confusing spots, rough UI, dead ends and console errors. My midterm reflection already flagged that the product got too wide to explain simply and that the demo wallet and the multiple demo people confused people.
+
+## Phase 2: P&L model (100 pts) → docs/final/decID-PnL.xlsx
+
+Build the workbook with real Excel formulas (openpyxl), not hardcoded results. Put every input in blue on one Assumptions sheet, with a source or rationale column. After building, recalculate and confirm there are no #REF!, #DIV/0! or #VALUE! errors.
+
+Sheets:
+1. Assumptions: pricing, merchant ramp by segment (online alcohol retailers and delivery, bars, clubs and venues, then later verticals), checks per merchant, Pass activations, churn, ad benchmarks, salaries and costs, plus a base / conservative scenario switch.
+2. Revenue build: per-check fees, compliance subscriptions by tier, issuer fees.
+3. User acquisition, for both sides of the market:
+   - Merchants: direct sales, delivery platform and POS partnerships, LinkedIn ads, trade shows.
+   - Consumers (Pass activations): venue QR "skip the ID line", referrals, paid social by channel (Instagram and Facebook, TikTok, Reddit) and Google search.
+   - Spend by channel by month, driving new merchants and new Passes, with CAC per side and blended.
+4. Costs:
+   - COGS: cloud hosting and database, on-chain fees for the registry and receipt anchoring on an L2, mobile ID verification and wallet verifier registration, payment processing, support.
+   - OpEx: a headcount plan with roles and start months, security audit, SOC 2, legal, compliance and trademark, insurance, tools.
+5. P&L: monthly for 36 months, then annual for years 1 to 5. Revenue, COGS, gross margin, OpEx by category, EBITDA, net income, cumulative cash.
+6. Unit economics: CAC (merchant, consumer, blended), LTV, LTV:CAC, payback in months, gross margin per check.
+7. Break-even and funding: the break-even month (first month of positive net income) and the cumulative cash trough. The funding ask is the trough plus about 6 months of buffer, with a use-of-funds breakdown.
+
+Add charts for revenue vs total costs with break-even marked, and for cumulative cash. Export them as PNGs for the playbook and deck. Write docs/final/PNL-SUMMARY.md with the key numbers in one table for reuse.
+
+## Phase 3: Prototype update (125 pts): feature complete, more polished, new functionality since the midterm
+
+Goal: someone who has never seen decID understands it in under 2 minutes, and the prototype now shows the business side of the company, not just the protocol.
+
+1. Fix everything from the Phase 1 audit. Make one clear guided path through the first run (consumer, then business), with plain labels, no dead ends, good empty, loading and error states, a solid phone layout, no serious axe violations and no console errors. Follow docs/DESIGN.md.
+2. Address the midterm feedback above.
+3. Add new functionality that ties into the final project:
+   - Merchant self-serve onboarding: sign up a demo business, choose a plan (pricing exactly matching the P&L), get a sandbox API key, copy a short integration snippet, run a test check, and see it appear in the dashboard.
+   - A pricing section on the landing page that matches the P&L.
+   - A KPI / analytics view on the business dashboard showing the KPIs from the GTM plan (checks, pass rate, completion and drop-off, median time to verify, fraud caught), computed from the receipts with no personal data.
+   - A growth loop inside the Pass, such as a venue "skip the ID line" invite or a shareable referral QR, which the growth hacking section of the playbook references.
+   - Only after all of the above is solid: one more roadmap item that makes the demo more convincing, such as a Shopify-style "Add decID to your checkout" install flow.
+4. Keep the guided tour, busy night simulation, tamper demo and health demo working.
+5. Extend test:product-site to cover the new flows. Rebuild, then push so the GitHub Pages workflow deploys to https://zacharytchung.github.io/decID/, and confirm the live site loads with the new features. If you can also republish the claude.ai artifact (https://claude.ai/artifact/SE7SVzFQFUQpWQJm4su763), do it. Otherwise tell me that the Pages URL is the link to submit.
+6. Write docs/final/PROTOTYPE-CHANGELOG.md: what changed since the midterm, written for the playbook and my pitch.
+
+## Phase 4: Screenshots, A/B ads, deck update
+
+1. Refresh docs/deck-images/ with new 2x screenshots from Playwright. Keep the existing file names and add new ones for onboarding, pricing, KPIs and the growth loop.
+2. Ads in docs/final/ads/. The assignment needs at least 2 A/B-testable ads, so make two pairs:
+   - Consumer pair for Instagram (1080x1350 feed, plus 1080x1920 story versions). Keep the layout, visual and CTA the same and change only the hook. A is privacy ("Prove you're 21. Nothing else.", your ID shouldn't end up in a breach). B is convenience ("Skip the ID line").
+   - Business pair for LinkedIn (1200x627). A is compliance proof (a signed receipt for every check). B is conversion and cost (no ID uploads that make customers quit).
+   - Build each ad as HTML using real prototype screenshots and the decID design tokens, then render to PNG with Playwright. No fake testimonials, ratings or user counts.
+   - Write docs/final/ads/AB-TEST-PLAN.md: hypothesis, the one variable being tested, audience, platform, budget and duration (from the P&L), primary metric and guardrail metric, sample size reasoning, and the decision rule.
+3. Deck: write docs/final/PITCH-DECK-UPDATE-PROMPT.md, a follow-up prompt I paste into my existing Lovable deck project, listing the screenshots to attach by file name. Keep the midterm deck's style (see docs/PITCH-DECK-PROMPT.md). Update it to about 12 to 14 slides for a 5 to 10 minute fundraising competition pitch, covering: problem, why now, solution, demo, in-person checks, validation (real data only), market, competition, business model, go-to-market, financials (P&L chart, break-even, CAC), technology and moat, team, and the ask with use of funds. Include speaker notes for every slide, and address the midterm feedback.
+
+## Phase 5: Videos
+
+1. Promotional video (Kickstarter or company website) in docs/final/video/:
+   - Write PROMO-STORYBOARD.md: a 60 to 90 second storyboard and script.
+   - Actually produce the video. Record the real prototype flows with Playwright video capture: consent sheet, checkout verified, door "OK TO ENTER" with the match code, under-21 refused, dashboard catching fraud and the tamper attempt, and merchant onboarding. Edit them with ffmpeg into a 1920x1080 MP4 with title cards and on-screen captions in the product's type and colors, plus a 1080x1920 vertical cut for social.
+   - Leave out music (I'll add royalty-free music myself) and include a voiceover script with timings that I can record over it.
+   - Keep the raw screen recordings too, as backup B-roll for my pitch.
+2. Pitch recording (5 to 10 min, Zoom with screen share): write docs/final/PITCH-RECORDING-GUIDE.md with:
+   - per-slide talking points as bullets, with timing and the numbers I must hit (not a word-for-word script);
+   - the exact click path for a 90-second live demo in the hosted prototype;
+   - a backup plan if the demo breaks (play the screen recordings);
+   - a recording checklist (Zoom settings, screen layout, audio).
+3. Video podcast (5 to 15 min): write docs/final/PODCAST.md with:
+   - an episode title and a run of show with timings;
+   - questions a friend can ask me, with follow-ups, covering:
+     - the origin: Professor Borquez mentioning in class that verifications could be put on the blockchain as proof of records;
+     - building it with Claude Code;
+     - the challenges I overcame: feedback that the UI looked AI generated, the demo wallet confusing people, scoping down a product that got too wide, running low on AI credits;
+     - what this means for the future of the problem: breaches of ID uploads, age verification laws, IDs moving into phone wallets;
+   - my answers as bullet point facts and pointers only, so I can talk naturally;
+   - a simple thumbnail and title card PNG.
+
+## Phase 6: The Technology Playbook → docs/final/PLAYBOOK.md and docs/final/decID-Playbook.docx
+
+Export to .docx with images embedded (pandoc or python-docx), then open the .docx to check that headings, tables and images render. Use headings that match the rubric:
+
+1. High Level Overview
+2. Overview and Industry Research (updated with the midterm feedback; note what changed)
+3. Competitive Analysis
+4. SWOT (updated)
+5. Team Overview:
+   - Me as solo founder: USC junior in a dual BS program (Computer Science at Viterbi and Business Administration at Marshall), undergraduate researcher at USC's Networked Systems Lab, indie iOS developer, cofounder of CodeCanBridge (a nonprofit teaching coding to students with special needs), and Operations Chair for ACM at USC.
+   - How I used Claude Code as my build partner.
+   - The team's gaps, and the hiring plan and advisors from the P&L.
+6. Focus Group (updated): analyze the data in docs/final/inputs/ with charts. If there is none, include the full focus group guide and survey, with placeholders.
+7. Product Plan: core features, plus user stories with acceptance criteria (from PRODUCT-PLAN.md, updated with the new features).
+8. Major Milestones and Timeline: what's done (Assignment 1, midterm, final) and the next 24 months (pilot, security audit, native Pass app, going live with real mobile IDs, fundraise), as a table plus a simple Gantt chart image.
+9. Trello Board: the link and how the sprints ran. Also write docs/final/TRELLO.md with the lists and cards for this final sprint, where each card has a user story, acceptance criteria and the test that proves it.
+10. Prototype (updated): link, core mechanics, what changed since the midterm, and the exact prompts used (appendix, with [INSERT] for the prompts from this final phase).
+11. Legal (updated):
+    - Trademark, domain and social handle checks: try them with web search, and keep the [INSERT] steps for anything you can't verify from your environment.
+    - What the privacy policy and terms of service need to cover.
+    - What can be trademarked, copyrighted or patented.
+12. Business Model (50 pts): a narrative, NOT a list of the 9 canvas boxes. Cover who pays and why, how value flows between consumers, businesses and issuers, why consumers are free, pricing logic, channels, key partners, cost drivers, and why decID doesn't use ads. End with a summary paragraph of the P&L (break-even, CAC, funding need).
+13. Marketing Plan and Go-To-Market (125 pts). Answer every question from the assignment in its own subsection:
+    - Organic vs paid traffic, with how the mix changes over time.
+    - Social strategy by platform for both consumers and businesses: which platforms and why, content pillars, cadence.
+    - Other organic sources: PR around ID breaches and new laws, partnerships, campus and venue presence, developer docs, Product Hunt and Hacker News, compliance content.
+    - Growth hacking techniques, explicitly using Ryan Holiday's Growth Hacker Marketing (product market fit first, finding the growth hack, building virality into the product, then retention and optimization), tied to real features in the prototype.
+    - Influencers: categories with reasoning. Only name specific creators you verified on the web, with handle, follower count and the date you checked.
+    - ASO for the decID Pass app (name, subtitle, keyword field, screenshot captions, ratings prompts) and SEO for the website (merchant-intent keywords, content hub).
+    - Traffic acquisition plan, with a channel budget table from the P&L.
+    - Audience targeting: personas for both sides, using demographic, psychographic and behavioral targeting plus lookalikes and retargeting, and the lecture concepts if notes were provided.
+    - User acquisition costs, tied to the P&L.
+    - The A/B ads (embedded) and the test plan.
+    - Analytics: a north star metric, Reach, Activation, Retention and Revenue KPIs with targets, and how each is measured, using privacy-preserving analytics that don't break the "no personal data" promise.
+14. Profit and Loss (100 pts): summary tables and charts, break-even, CAC, key assumptions, and a note that the full .xlsx is attached.
+15. Technology Due Diligence (50 pts):
+    - the core technology;
+    - a table mapping each feature or user story to the technology it needs;
+    - the tech stack as it actually exists in the repo, plus the production changes (for example Postgres instead of SQLite, an L2 instead of the local chain, a native app with Secure Enclave keys);
+    - the intellectual property created;
+    - the scale plan, using real numbers from docs/PERFORMANCE.md and the multi-instance test;
+    - security evidence (test suites, red team results);
+    - what isn't production-ready yet;
+    - the funding needed to build it (from the P&L).
+16. Investor Presentation: deck link, slide-by-slide storyline, and pitch video link [INSERT].
+17. Promotional Video: link [INSERT] and storyboard summary.
+18. Video Podcast: link [INSERT] and summary.
+19. Sources.
+
+## Phase 7: Reflection and submission
+
+1. docs/final/REFLECTION.md: at most one page, in my voice, updated from docs/REFLECTION.md to cover the whole semester. Answer what went right, what went wrong, and what I'd do better next time. Because this is individual work, handle the "strength and weakness of each team member" prompt honestly: cover myself and Claude Code as my build partner, and note that no peer evaluation applies.
+2. docs/final/SUBMISSION.md:
+   - a checklist of every deliverable with its file or link and its status;
+   - the exact email to buad301ab@gmail.com, subject "Zachary Chung Final [CLASS TIME]", including the playbook, deck link, prototype link, Trello link, video links and the P&L attachment;
+   - a
+````
+
+### Prompt 20: follow-up brief (Dec 9, 2026)
+
+After this I replied with my class time (6pm) and pasted Professor Borquez's written midterm feedback, which `docs/final/PLAYBOOK.md` §2 summarises point by point.
+
+````text
+Follow-up for the BUAD 301 final. This brief ends with the line "END OF BRIEF". If you don't see that line, tell me before starting.
+
+- Class time: [CLASS TIME, e.g. 6pm]
+- Midterm feedback: [PASTE IT, or "none received"]
+
+The goal: I will only record my pitch presentation. Everything else in docs/final/SUBMISSION.md's "Only you can do these" list is now yours, except the Trello board, which is done. Don't leave [INSERT] items for me. Make reasonable calls, log them in docs/final/PLAN.md, commit and push after each step, and keep all four test suites green. Leave Next.js alone: the submitted site is a static esbuild build, so the warning doesn't affect it.
+
+1. Trello (done already). The board is public at https://trello.com/b/YbFHJeTH/decid with Sprint 5 (all 18 cards done) and Sprint 6 (the work below). Put this link in PLAYBOOK.md §9, TRELLO.md, SUBMISSION.md and the email.
+
+2. Pitch deck. Build it yourself instead of using Lovable. docs/final/PITCH-DECK-UPDATE-PROMPT.md is the spec: 14 slides, the content, the files and the timings. Keep the visual style described in docs/PITCH-DECK-PROMPT.md.
+   - Deliver it as a web deck at /deck/ on Pages, with arrow and click navigation, a present mode, and a presenter view (N key) showing the talking points from PITCH-RECORDING-GUIDE.md.
+   - Export docs/final/decID-Deck.pdf, and docs/final/decID-Deck.pptx with each slide as a full-bleed image and the notes in the notes pane.
+   - For the survey tile, use the published-stat fallback the spec gives. For advisors, use "Recruiting: a compliance advisor with alcohol beverage control experience, and an operator from an alcohol delivery or venue group".
+   - Screenshot every slide with Playwright and fix anything that overflows or looks off.
+   - Mark the Lovable prompt as superseded.
+
+3. Promo video with sound.
+   - Voiceover: read the script in video/PROMO-STORYBOARD.md with a natural neural TTS voice installed with pip. Try Kokoro, then Piper, then edge-tts. It must not imitate my voice.
+   - Music: generate an original, copyright-free background track in Python and duck it under the voice. Normalize to about -16 LUFS.
+   - Re-render both cuts and check that they play with audio.
+
+4. Video podcast, 8 to 12 minutes, fully produced.
+   - Two hosts in two distinct neural TTS voices, telling my story in the third person. Build it from the questions and answer notes in PODCAST.md, using only true facts from the repo and docs.
+   - The opening card says: "Voices are AI generated. Content is based on Zach's notes and build history."
+   - Use the existing title card and thumbnail, speaker labels, captions rendered as PNG overlays (this ffmpeg has no drawtext), and cutaways to the raw screen recordings and deck slides when the hosts mention them.
+   - Update PODCAST.md so it no longer says to record with a friend.
+   - If no natural TTS voice will install for steps 3 and 4, finish everything else and put that blocker at the top of your final message.
+
+5. Focus group (PLAYBOOK §6). Replace every survey and interview [INSERT] with:
+   - a synthesis of the published consumer and business research already cited, with two or three charts;
+   - a simulated persona panel (bartender, liquor delivery owner, compliance officer, two students over 21, a privacy-skeptical adult), clearly labelled as simulated and never presented as real people or real data;
+   - the survey and interview guide, kept as "next round".
+
+6. Legal (§11). Try the USPTO search (tmsearch.uspto.gov) for DECID, DEC ID and DECIDE with Playwright and save screenshots. Check getdecid.com and decidpass.com through RDAP. Record exactly what you verified. Anything you couldn't reach gets one honest line saying so, not an [INSERT].
+
+7. Other placeholders.
+   - Class time and midterm feedback: fill them in everywhere. If no feedback was received, say that and point to the reflection-driven changes.
+   - Advisors (§5): use the recruiting line above.
+   - Influencers (§13): only creators you verify on the web, with handle, follower count and the date checked. Otherwise give selection criteria instead of names.
+   - Prompts appendix (§10): include the original final-project brief as you received it (note that it was cut off) and this follow-up, word for word.
+
+8. Hosting. Update the Pages workflow so one push publishes:
+   - the prototype at / (unchanged);
+   - /deck/;
+   - /media/ (both promo cuts, the podcast and the ad images; keep each file under 90 MB);
+   - /files/ (playbook .docx and .pdf, P&L .xlsx, deck .pdf and .pptx, reflection .pdf);
+   - /submission/, a clean noindex page for Professor Borquez linking every deliverable, Trello included, with a "Pitch video" slot I'll fill.
+   Embed the promo video on the landing page and link the deck from it. Check every live URL at desktop and phone widths.
+
+9. Wrap-up.
+   - Point PLAYBOOK §16 to §18 at the live URLs.
+   - Re-export the playbook (.docx and .pdf) and the reflection (.pdf).
+   - Rewrite SUBMISSION.md so the only steps left are "record the pitch, paste its link, send". Its email lists the live links and attaches the playbook .docx and the P&L .xlsx.
+   - Update PLAN.md and TRELLO.md.
+
+Done means: grep -rn "\[INSERT" docs/final returns only the pitch video link, all tests pass, the deck PDF and PPTX open, both videos play with audio, and every live URL loads. End with the list of live URLs and any blockers.
+
+END OF BRIEF
+````

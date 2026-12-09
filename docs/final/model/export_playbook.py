@@ -24,6 +24,10 @@ TMP.parent.mkdir(exist_ok=True)
 # The YAML title block replaces the Markdown H1 and tagline in the Word version.
 md = SRC.read_text()
 md = md[: md.index("# decID Technology Playbook")] + md[md.index("| | |\n| --- | --- |\n| Live prototype") :]
+# §10's prompts appendix: the two final-project briefs, word for word, from the prompt log.
+log = (FINAL.parent / "PROMPTS.md").read_text()
+briefs = log[log.index("### Prompt 19") :].replace("### Prompt", "#### Prompt")
+md = md.replace("<!-- include-final-prompts -->", briefs)
 TMP.write_text(md)
 subprocess.run(["pandoc", str(TMP), "-o", str(OUT), f"--resource-path={FINAL}", "--toc", "--toc-depth=2", "--shift-heading-level-by=-1", "-f", "markdown"], check=True)
 
