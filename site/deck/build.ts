@@ -24,7 +24,7 @@ mkdirSync(path.join(DIST, "fonts"), { recursive: true });
 let slides = readFileSync(path.join(HERE, "slides.html"), "utf8");
 
 // Images: copy exactly the files the slides reference.
-const used = new Set([...slides.matchAll(/src="img\/([^"]+)"/g)].map((m) => m[1]));
+const used = new Set([...slides.matchAll(/src="img\/([^"]+)"/g)].map((m) => m[1]!));
 for (const f of used) {
   const from = [path.join(ROOT, "docs", "deck-images", f), path.join(ROOT, "docs", "final", "charts", f)].find((p) => {
     try { readFileSync(p); return true; } catch { return false; }

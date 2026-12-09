@@ -35,7 +35,7 @@ for (let i = 0; i < n; i++) {
   await page.waitForTimeout(150);
   await page.evaluate(() => Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => (im.onload = im.onerror = r))))));
   const found = await page.evaluate((k) => {
-    const s = document.querySelectorAll<HTMLElement>(".slide")[k];
+    const s = document.querySelectorAll<HTMLElement>(".slide")[k]!;
     const box = s.getBoundingClientRect();
     const out: string[] = [];
     s.querySelectorAll<HTMLElement>("*").forEach((el) => {
@@ -52,7 +52,7 @@ for (let i = 0; i < n; i++) {
   problems.push(...found.map((f) => `slide ${i + 1}: ${f}`));
   await page.screenshot({ path: path.join(OUT, `slide-${String(i + 1).padStart(2, "0")}.png`) });
   notes.push(await page.evaluate((k) => {
-    const s = document.querySelectorAll<HTMLElement>(".slide")[k];
+    const s = document.querySelectorAll<HTMLElement>(".slide")[k]!;
     const nn = s.querySelector(".notes")!;
     return {
       title: s.dataset.title || "",

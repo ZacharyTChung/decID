@@ -73,6 +73,22 @@ export function Landing({ onStart, onBusiness }: { onStart: () => void; onBusine
         </div>
       </section>
 
+      <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]" aria-labelledby="watch-title" data-testid="watch">
+        <PromoVideo />
+        <div>
+          <h2 id="watch-title" className="font-display text-h1 font-semibold tracking-[-0.02em]">See it in 70 seconds</h2>
+          <p className="mt-3 text-body text-ink-11">The promo video is recorded from this prototype: a checkout, a club door, a 16-year-old turned away, and a business signing up. AI voiceover, original music, demo data.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="deck/" data-testid="open-deck" className="press inline-flex h-11 items-center gap-2 rounded-full bg-ink-12 px-5 text-[15px] font-semibold text-white hover:bg-ink-11">
+              Open the pitch deck <ArrowRight size={16} strokeWidth={2} aria-hidden />
+            </a>
+            <a href="media/" className="press inline-flex h-11 items-center gap-2 rounded-full bg-ink-3 px-5 text-[15px] font-semibold text-ink-12 hover:bg-ink-4">
+              Videos and podcast
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6" aria-labelledby="why-title">
         <h2 id="why-title" className="font-display text-h1 font-semibold tracking-[-0.02em]">Why now</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -102,6 +118,35 @@ export function Landing({ onStart, onBusiness }: { onStart: () => void; onBusine
         </div>
       </footer>
     </div>
+  );
+}
+
+/**
+ * The promo video (published next to the prototype at media/ on GitHub Pages). Nothing loads until
+ * the visitor presses play, so the prototype stays light and works where the file isn't deployed.
+ */
+function PromoVideo() {
+  const [playing, setPlaying] = useState(false);
+  if (playing)
+    return (
+      <video className="aspect-video w-full rounded-lg bg-ink-12 shadow-float" src="media/decID-promo-1920x1080.mp4" controls autoPlay playsInline data-testid="promo-video">
+        <track kind="captions" />
+      </video>
+    );
+  return (
+    <button
+      onClick={() => setPlaying(true)}
+      data-testid="play-promo"
+      className="press group relative flex aspect-video w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-lg bg-ink-12 text-white shadow-float"
+    >
+      <span className="absolute inset-0 bg-[radial-gradient(60%_80%_at_30%_70%,rgba(0,102,204,.45),transparent),radial-gradient(50%_60%_at_85%_20%,rgba(255,62,165,.25),transparent)]" aria-hidden />
+      <span className="relative grid size-16 place-items-center rounded-full bg-white text-ink-12 transition-transform group-hover:scale-105">
+        <Play size={26} strokeWidth={2} className="translate-x-[2px]" aria-hidden />
+      </span>
+      <span className="sr-only">Play the promo video: </span>
+      <span className="relative font-display text-[22px] font-semibold tracking-[-0.01em] sm:text-[28px]">Prove you’re 21. Nothing else.</span>
+      <span className="relative text-meta text-white/70">1:10 · with sound</span>
+    </button>
   );
 }
 

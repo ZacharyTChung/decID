@@ -70,7 +70,7 @@ await shot(base(`<div style="position:absolute;left:0;right:0;bottom:0;height:15
 // Studio: one per (speaker, chapter).
 const hostIds = Object.keys(tl.hosts);
 const tile = (id: string, active: boolean) => {
-  const h = tl.hosts[id];
+  const h = tl.hosts[id]!;
   return `<div style="width:760px;height:600px;border-radius:40px;background:${active ? "#fff" : "#ececf0"};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
     box-shadow:${active ? `0 0 0 8px ${h.color}, 0 40px 80px -30px rgba(0,0,0,.35)` : "none"};opacity:${active ? 1 : 0.55}">
     <div style="width:230px;height:230px;border-radius:50%;background:${h.color};color:#fff;font-size:110px;font-weight:750;display:grid;place-items:center">${h.name[0]}</div>
@@ -90,13 +90,13 @@ for (const ch of tl.chapters) for (const id of hostIds) {
 }
 // Speaker label and chapter for cutaways.
 for (const ch of tl.chapters) for (const id of hostIds) {
-  const h = tl.hosts[id];
+  const h = tl.hosts[id]!;
   await shot(base(`<div class="pill" style="left:40px;top:34px;background:${h.color};color:#fff"><span style="width:14px;height:14px;border-radius:50%;background:#fff"></span>${h.name} · AI voice</div>
     <div class="pill" style="right:40px;top:34px;background:rgba(255,255,255,.92);color:#1d1d1f">${esc(ch.title)}</div>`), path.join(PNG, `label-${id}-${tl.chapters.indexOf(ch)}.png`));
 }
 // Captions.
 for (const [i, c] of tl.captions.entries()) {
-  const h = tl.hosts[c.speaker];
+  const h = tl.hosts[c.speaker]!;
   await shot(base(`<div class="cap"><b style="color:${h.color === "#1f7a3d" ? "#5fd38a" : "#7fb8ff"}">${h.name}</b>${esc(c.text)}</div>`), path.join(PNG, `cap-${i}.png`));
 }
 await browser.close();
@@ -114,7 +114,7 @@ parts.push(open);
 const turns = tl.turns;
 for (const [i, t] of turns.entries()) {
   const start = t.start;
-  const end = i + 1 < turns.length ? turns[i + 1].start : tl.outroStart;
+  const end = i + 1 < turns.length ? turns[i + 1]!.start : tl.outroStart;
   const dur = +(end - start).toFixed(3);
   const ci = tl.chapters.findIndex((c) => c.title === t.chapter);
   const caps = tl.captions.map((c, k) => ({ ...c, k })).filter((c) => c.start >= start - 0.01 && c.start < end - 0.01);

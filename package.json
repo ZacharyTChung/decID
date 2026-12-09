@@ -45,7 +45,8 @@
     "promo-video": "tsx scripts/promo-video.ts",
     "deck": "tsx site/deck/build.ts",
     "deck:export": "tsx site/deck/build.ts && tsx scripts/deck-export.ts",
-    "podcast": "tsx scripts/podcast-video.ts"
+    "podcast": "tsx scripts/podcast-video.ts",
+    "site:pages": "tsx site/pages/build.ts"
   },
   "dependencies": {
     "@auth0/mdl": "3.0.1",

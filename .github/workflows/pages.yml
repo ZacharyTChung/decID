@@ -1,7 +1,11 @@
 name: Deploy prototype to GitHub Pages
 
-# Builds the hosted prototype (site/product: the whole product running in one browser tab)
-# and publishes it at https://<owner>.github.io/<repo>/ on every push to main.
+# Builds and publishes, on every push to main, at https://<owner>.github.io/<repo>/:
+#   /             the hosted prototype (site/product: the whole product running in one browser tab)
+#   /deck/        the pitch deck (site/deck)
+#   /media/       promo videos, the video podcast and the A/B ads (committed under docs/final)
+#   /files/       playbook, P&L, deck and reflection downloads (committed under docs/final)
+#   /submission/  a noindex page linking every deliverable (site/pages/links.json holds the pitch video link)
 # One-time setup: repository Settings → Pages → Source: "GitHub Actions".
 
 on:
@@ -31,14 +35,15 @@ jobs:
       - run: npm ci
       - run: npm run compile
       - run: npm run site:product
-      # index.html is the body-only page for the claude.ai Artifact; Pages needs the full document.
-      - run: cp site/product/dist/local.html site/product/dist/index.html
+      - run: npm run deck
+      # Assembles prototype, deck, media, files and the submission page (full HTML document as index.html).
+      - run: npm run site:pages
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site/product/dist
+          path: site/pages/dist
   deploy:
     needs: build
     runs-on: ubuntu-24.04

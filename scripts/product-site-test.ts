@@ -82,8 +82,16 @@ try {
     check(JSON.stringify(pnl.pricing.plans.map((x) => [x.id, x.monthly, x.perCheck])) === JSON.stringify(pricing.plans.map((x) => [x.id, x.monthly, x.perCheck])) && pnl.pricing.issuanceFee === pricing.issuanceFee, "landing: pricing matches the P&L summary (docs/final/model/pnl-summary.json)");
   }
   check(/No ads/.test(await page.getByTestId("pricing").innerText()), "landing: says decID has no ads");
+  check((await page.getByTestId("open-deck").getAttribute("href")) === "deck/", "landing: links to the pitch deck at deck/");
+  check((await page.locator("video").count()) === 0 && (await page.getByTestId("play-promo").isVisible()), "landing: the promo video loads nothing until play is pressed");
   await page.screenshot({ path: path.join(SHOTS, "00-landing.png"), fullPage: true });
   await audit(page, "landing");
+  // On Pages the video sits next to the prototype at media/; here the test serves the committed file.
+  await page.route("**/media/decID-promo-1920x1080.mp4", (r) => r.fulfill({ path: path.join(process.cwd(), "docs", "final", "video", "decID-promo-1920x1080.mp4"), contentType: "video/mp4" }));
+  await page.getByTestId("play-promo").click();
+  check((await page.getByTestId("promo-video").getAttribute("src")) === "media/decID-promo-1920x1080.mp4", "landing: play swaps in the promo video from media/");
+  await page.reload();
+  await page.waitForSelector('[data-testid="start-demo"]');
   await page.getByTestId("start-demo").click();
   await phone.getByTestId("add-id").waitFor({ timeout: 30_000 });
   check(/Add your ID/.test(await page.getByTestId("tour-hint").innerText()), "tour: the first hint tells a new visitor exactly what to tap");
