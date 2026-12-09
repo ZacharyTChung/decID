@@ -11,6 +11,7 @@
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import QRCode from "qrcode";
+import { slideScriptHtml } from "../script/render";
 
 const ROOT = process.cwd();
 const HERE = path.join(ROOT, "site", "deck");
@@ -71,6 +72,17 @@ uses.forEach((u, i) => {
 });
 const donut = `<svg viewBox="0 0 900 560" role="img" aria-label="Use of funds: ${uses.map((u) => `${label(u.category)} ${Math.round(u.share * 100)}%`).join(", ")}">${arcs.join("")}${legend.join("")}<text x="${cx}" y="${cy - 12}" text-anchor="middle" font-size="50" font-weight="750" fill="#1d1d1f" letter-spacing="-1">$${(ask / 1e6).toFixed(2)}M</text><text x="${cx}" y="${cy + 30}" text-anchor="middle" font-size="22" fill="#6e6e73">use of funds</text></svg>`;
 
+// Speaker notes: each slide's word-for-word script from docs/final/PITCH-SCRIPT.md (presenter view and PPTX notes),
+// and its target time from the same file, so the deck and the script can't drift apart.
+{
+  const parts = slides.split('<section class="slide');
+  slides = parts[0] + parts.slice(1).map((part, i) => {
+    const sc = slideScriptHtml(i + 1);
+    return part
+      .replace(/data-time="[^"]*"/, `data-time="${sc.time}"`)
+      .replace(/<p class="script">[\s\S]*?<\/p>/, `<div class="script">${sc.html}</div>`);
+  }).map((x) => '<section class="slide' + x).join("");
+}
 slides = slides.replace(/\{\{QR\}\}/g, qr).replace(/\{\{MARK\}\}/g, mark).replace("{{DONUT}}", donut);
 
 const html = `<!doctype html>

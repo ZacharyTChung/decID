@@ -774,7 +774,7 @@ The technology budget inside the $4.25M round is about **$805,000 of product and
 **Deck:** https://zacharytchung.github.io/decID/deck/ (14 slides in the browser: arrow keys or clicks to move, F for full screen, N for the presenter view with the talking points and a timer). Downloads: `decID-Deck.pdf` and `decID-Deck.pptx` (speaker notes in the notes pane) at https://zacharytchung.github.io/decID/files/. I built it in the repo (`site/deck/`) instead of Lovable, following the spec in `PITCH-DECK-UPDATE-PROMPT.md` and the midterm feedback (§2).
 **Pitch video:** linked on the submission page, https://zacharytchung.github.io/decID/submission/, and in the submission email. It is recorded with `PITCH-RECORDING-GUIDE.md`.
 
-**Storyline (14 slides, about 8 minutes 35 seconds):**
+**Storyline (14 slides, about 8 minutes 15 seconds; word-for-word script in `PITCH-SCRIPT.md`):**
 
 1. **Title.** "Prove you're 21. Nothing else."
 2. **Problem.** You hand over everything to prove one fact; ID photos leak; customers quit.

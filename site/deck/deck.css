@@ -11,8 +11,9 @@ html, body { height: 100%; }
 body { background: var(--stage); color: var(--ink); font-family: "Inter", -apple-system, "SF Pro Display", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
 
 /* ---------- stage and scaling ---------- */
-#stage { position: fixed; inset: 0; display: grid; place-items: center; }
-#deck { position: relative; width: 1920px; height: 1080px; transform-origin: center center; flex: none; }
+/* The 1920x1080 canvas is centred on the screen and scaled to fit (letterboxed); deck.js sets the scale. */
+#stage { position: fixed; inset: 0; overflow: hidden; }
+#deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 50% 50%; transform: translate(-50%, -50%); }
 .slide { position: absolute; inset: 0; width: 1920px; height: 1080px; background: var(--bg); color: var(--ink); padding: 110px 128px 96px; overflow: hidden;
   opacity: 0; visibility: hidden; transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s; transform: translateX(24px); }
 .slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .35s ease; }
@@ -215,12 +216,16 @@ body.notes-open #drawer { transform: none; }
 #drawer h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #a1a1a6; margin-bottom: 6px; }
 #drawer ul { margin: 8px 0 8px 20px; color: #d1d1d6; }
 #drawer .nums { color: #8ec5ff; }
+#drawer .script { font-size: 20px; color: #fff; }
+#drawer .script table { border-collapse: collapse; font-size: 16px; }
+#drawer .script td, #drawer .script th { border-top: 1px solid #3a3a3c; padding: 4px 6px; text-align: left; vertical-align: top; }
+#drawer .cue { color: #ff7a66; font-weight: 700; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ---------- narrow screens: slides stack and scroll ---------- */
 body.stacked { overflow: auto; background: #1d1d1f; }
-body.stacked #stage { position: static; display: block; padding: 12px 16px 80px; }
-body.stacked #deck { transform: none !important; width: auto; height: auto; }
+body.stacked #stage { position: static; display: block; overflow: visible; padding: 12px 16px 80px; }
+body.stacked #deck { position: static; transform: none !important; width: auto; height: auto; }
 body.stacked .slide-wrap { position: relative; margin: 0 auto 14px; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
 body.stacked .slide { position: absolute; left: 0; top: 0; opacity: 1; visibility: visible; transform-origin: 0 0; transition: none; }
 body.stacked #bar { display: none; }
@@ -233,8 +238,8 @@ body.stacked .stack-head { display: block; }
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
   body { background: none; overflow: visible; }
-  #stage { position: static; display: block; }
-  #deck { transform: none !important; width: 1920px; height: auto; }
+  #stage { position: static; display: block; overflow: visible; }
+  #deck { position: static; transform: none !important; width: 1920px; height: auto; }
   .slide { position: relative; opacity: 1; visibility: visible; transform: none; page-break-after: always; break-after: page; }
   #bar, #drawer, .stack-head { display: none !important; }
 }

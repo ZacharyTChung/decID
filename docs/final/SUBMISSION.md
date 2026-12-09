@@ -4,7 +4,7 @@ Everything is built, published and checked. **What's left: record the pitch, pas
 
 ## The three steps
 
-1. **Record the pitch.** Follow `PITCH-RECORDING-GUIDE.md` (about 8:35; the deck is https://zacharytchung.github.io/decID/deck/, press F for full screen and N for the presenter view with your talking points). Upload it to YouTube as **Unlisted**.
+1. **Record the pitch.** Read `PITCH-SCRIPT.md` word for word (about 8:15; on your phone at https://zacharytchung.github.io/decID/script/; setup and Zoom settings in `PITCH-RECORDING-GUIDE.md`; the deck is https://zacharytchung.github.io/decID/deck/, press F for full screen and N for the presenter view with your talking points). Upload it to YouTube as **Unlisted**.
 2. **Paste its link** in two places:
    - the email below, on the "Pitch video" line;
    - `site/pages/links.json`, as the value of `"pitchVideo"`, then commit and push. The submission page picks it up on the next deploy (about two minutes).

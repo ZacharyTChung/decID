@@ -45,7 +45,7 @@
     if (stacked) return stack();
     unstack();
     const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    deck.style.transform = `scale(${s})`;
+    deck.style.transform = `translate(-50%, -50%) scale(${s})`;
   }
   // Phones in portrait: every slide scaled to the screen width, one under the other.
   function stack() {
@@ -135,14 +135,21 @@
     style.textContent = `
       body.presenter{background:#1d1d1f;color:#f5f5f7;overflow:auto;font-family:Inter,system-ui,sans-serif}
       body.presenter #stage,body.presenter #bar,body.presenter #drawer,body.presenter .stack-head{display:none}
-      .pv{display:grid;grid-template-columns:1.35fr 1fr;gap:24px;padding:24px;min-height:100vh}
+      .pv{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.4fr);gap:28px;padding:24px;min-height:100vh}
       .pv h1{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#a1a1a6;font-weight:600;margin-bottom:10px}
       .pv .frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#fbfbfd}
       .pv .frame .slide{position:absolute;left:0;top:0;opacity:1;visibility:visible;transform-origin:0 0;transition:none}
+      .pv .next{margin-top:22px;opacity:.85}
       .pv .notes-pane{font-size:20px;line-height:1.5}
-      .pv .notes-pane .script{font-size:22px;margin-bottom:14px}
-      .pv .notes-pane ul{margin:0 0 12px 22px;color:#d1d1d6}
-      .pv .notes-pane .nums{color:#8ec5ff}
+      .pv .notes-pane .script{font-size:30px;line-height:1.5;color:#fff;margin-bottom:20px}
+      .pv .notes-pane .script p{margin:0 0 18px}
+      .pv .notes-pane .script table{border-collapse:collapse;font-size:22px;line-height:1.4;margin:6px 0 18px;width:100%}
+      .pv .notes-pane .script th,.pv .notes-pane .script td{border-top:1px solid #3a3a3c;padding:8px 6px;text-align:left;vertical-align:top}
+      .pv .notes-pane .script th{font-size:15px;color:#a1a1a6;text-transform:uppercase;letter-spacing:.05em}
+      .pv .notes-pane .script code{font-size:.75em;color:#d1d1d6}
+      .pv .cue{color:#ff7a66;font-weight:750;letter-spacing:.04em;font-size:.8em}
+      .pv .notes-pane ul{margin:0 0 12px 22px;color:#a1a1a6;font-size:17px}
+      .pv .notes-pane .nums{color:#8ec5ff;font-size:17px}
       .pv .clock{display:flex;gap:18px;align-items:baseline;font-variant-numeric:tabular-nums;margin:14px 0}
       .pv .clock b{font-size:44px} .pv .clock span{color:#a1a1a6;font-size:16px}
       .pv button{background:#2c2c2e;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer;margin-right:8px}
@@ -152,9 +159,10 @@
     root.className = "pv";
     root.innerHTML = `
       <div><h1>Now · <span id="pv-title"></span></h1><div class="frame" id="pv-now"></div>
-        <div class="clock"><b id="pv-timer">0:00</b><span>elapsed · target 8:35 · this slide <span id="pv-slot"></span></span></div>
-        <button id="pv-prev">← Previous</button><button id="pv-next">Next →</button><button id="pv-reset">Reset timer</button></div>
-      <div><h1>Next</h1><div class="frame" id="pv-next-frame"></div><h1 style="margin-top:22px">Talking points</h1><div class="notes-pane" id="pv-notes"></div></div>`;
+        <div class="clock"><b id="pv-timer">0:00</b><span>elapsed · target about 8:15 · this slide <span id="pv-slot"></span></span></div>
+        <button id="pv-prev">← Previous</button><button id="pv-next">Next →</button><button id="pv-reset">Reset timer</button>
+        <div class="next"><h1>Next</h1><div class="frame" id="pv-next-frame"></div></div></div>
+      <div><h1>Script</h1><div class="notes-pane" id="pv-notes"></div></div>`;
     document.body.append(root);
     let at = fromHash();
     let t0 = Date.now();

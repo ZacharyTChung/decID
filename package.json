@@ -46,7 +46,8 @@
     "deck": "tsx site/deck/build.ts",
     "deck:export": "tsx site/deck/build.ts && tsx scripts/deck-export.ts",
     "podcast": "tsx scripts/podcast-video.ts",
-    "site:pages": "tsx site/pages/build.ts"
+    "site:pages": "tsx site/pages/build.ts",
+    "deck:check": "tsx scripts/deck-layout-check.ts"
   },
   "dependencies": {
     "@auth0/mdl": "3.0.1",

@@ -7,6 +7,7 @@
  * inside its own box, fails the export with the slide number and the element.
  */
 import { chromium } from "playwright";
+import { scriptPage } from "../site/script/render";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -57,7 +58,10 @@ for (let i = 0; i < n; i++) {
     return {
       title: s.dataset.title || "",
       time: s.dataset.time || "",
-      script: nn.querySelector(".script")?.textContent?.trim() || "",
+      // The script as plain text: paragraphs, then each demo row as "Click … / Say …".
+      script: [...(nn.querySelector(".script")?.children ?? [])].map((el) => el.tagName === "TABLE"
+        ? [...el.querySelectorAll("tbody tr")].map((tr) => { const td = tr.querySelectorAll("td"); return `CLICK: ${td[0]?.textContent?.trim()}\nSAY: ${td[1]?.textContent?.trim()}`; }).join("\n\n")
+        : (el.textContent || "").trim()).join("\n\n"),
       points: [...nn.querySelectorAll("li")].map((li) => li.textContent!.trim()),
       nums: nn.querySelector(".nums")?.textContent?.trim() || "",
     };
@@ -68,6 +72,13 @@ const printPage = await browser.newPage({ viewport: { width: 1920, height: 1080 
 await printPage.goto(`${url}#1`);
 await printPage.evaluate(() => document.fonts.ready);
 await printPage.pdf({ path: path.join(ROOT, "docs", "final", "decID-Deck.pdf"), width: "1920px", height: "1080px", printBackground: true, margin: { top: "0", right: "0", bottom: "0", left: "0" } });
+// The word-for-word pitch script as a PDF (same page as /script/ on the site).
+const scriptHtml = path.join(OUT, "pitch-script.html");
+writeFileSync(scriptHtml, scriptPage());
+const sp = await browser.newPage();
+await sp.goto(pathToFileURL(scriptHtml).href);
+await sp.emulateMedia({ media: "print", colorScheme: "light" });
+await sp.pdf({ path: path.join(ROOT, "docs", "final", "PITCH-SCRIPT.pdf"), format: "Letter", margin: { top: "0.7in", bottom: "0.7in", left: "0.75in", right: "0.75in" }, printBackground: false });
 await browser.close();
 writeFileSync(path.join(OUT, "notes.json"), JSON.stringify(notes, null, 2));
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }

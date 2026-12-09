@@ -12,6 +12,7 @@
  */
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { scriptPage } from "../script/render";
 
 const ROOT = process.cwd();
 const FINAL = path.join(ROOT, "docs", "final");
@@ -161,5 +162,8 @@ ${card("../media/#ads", "A/B ads", "Instagram and LinkedIn pairs")}
 </div>
 `, { noindex: true })));
 
+// The pitch script for Zach to read while recording: phone-readable, noindex, linked from nowhere.
+mkdirSync(path.join(DIST, "script"), { recursive: true });
+writeFileSync(path.join(DIST, "script", "index.html"), scriptPage());
 const total = [media.promoH, media.promoV, media.podcast, ...files].reduce((a, f) => a + f.mb, 0);
 console.log(`site:pages: prototype, deck, media (3 videos, 6 ads), ${files.length} files, submission → site/pages/dist (${total.toFixed(1)} MB of media and files); pitch video ${links.pitchVideo ? "linked" : "pending"}; live at ${SITE}`);
