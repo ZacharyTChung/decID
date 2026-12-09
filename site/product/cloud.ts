@@ -12,6 +12,8 @@ import { failureCode, finalize, verifyPresentationCore } from "../../src/lib/ser
 import { World, type Holder } from "../src/world";
 import { detectRisk, riskForCheck, type CheckRecord, type RiskAlert } from "../../src/lib/shared/risk";
 import { answerQuestion, type AssistantAnswer } from "../../src/lib/shared/assistant";
+import { computeKpis, type Kpis } from "../../src/lib/shared/analytics";
+import { ISSUANCE_FEE, planById, type PlanId } from "../../src/lib/shared/pricing";
 import { HEALTH_FACTS, issueHealthRecord, presentHealthFact, verifyHealthFact, type HealthCheckResult, type HealthFact, type HealthRecord } from "../../src/lib/shared/health";
 import { buildRequest, decryptResponse, newReaderKey, sessionTranscript } from "../../src/lib/shared/mdl/annex-c";
 import { verifyMdlResponse } from "../../src/lib/shared/mdl/verify";
@@ -36,7 +38,8 @@ import { answerRequest, createTestAuthority, provisionTestLicence, type TestAuth
 
 export const SESSION_TTL = 300;
 
-export type MerchantId = "hopline" | "neonhall";
+/** "sandbox" is the business a visitor signs up during onboarding (named then). */
+export type MerchantId = "hopline" | "neonhall" | "sandbox";
 export interface Merchant {
   id: MerchantId;
   name: string;
@@ -45,7 +48,18 @@ export interface Merchant {
 export const MERCHANTS: Record<MerchantId, Merchant> = {
   hopline: { id: "hopline", name: "Hopline", kind: "online" },
   neonhall: { id: "neonhall", name: "Neon Hall", kind: "venue" },
+  sandbox: { id: "sandbox", name: "Your business", kind: "online" },
 };
+
+/** A business that signed up in the demo: its plan and sandbox API key (never a live key). */
+export interface Account {
+  merchantId: "sandbox";
+  name: string;
+  kind: "online" | "venue";
+  plan: PlanId;
+  apiKey: string;
+  createdAt: number;
+}
 
 export interface Person {
   id: string;
@@ -59,6 +73,15 @@ export interface Person {
   /** Face ID / fingerprint turned on for this Pass (simulated in the hosted prototype). */
   unlock?: boolean;
   history: { at: number; merchant: string; shared: string; outcome: "verified" | "rejected"; failureCode: string | null; matchCode: string | null }[];
+  /** The invite code that brought this person to decID (growth loop); no link to who invited them. */
+  joinedWith?: string;
+}
+
+/** A shareable "Skip the ID line" invite: a random code tied to the venue where it was shared. */
+export interface Invite {
+  code: string;
+  merchantId: MerchantId;
+  joined: number;
 }
 
 interface Session {
@@ -135,7 +158,14 @@ export class SessionError extends Error {
 export class DecidCloud {
   readonly people: Person[] = [];
   private sessions = new Map<string, Session>();
-  private receipts: Record<MerchantId, (ReceiptRow & { sessionId: string })[]> = { hopline: [], neonhall: [] };
+  private receipts: Record<MerchantId, (ReceiptRow & { sessionId: string })[]> = { hopline: [], neonhall: [], sandbox: [] };
+  /** The business signed up in onboarding, if any. */
+  account: Account | null = null;
+  private invites = new Map<string, Invite>();
+  /** Invite codes by person id, so the Pass shows the same code each time. */
+  private inviteOf = new Map<string, string>();
+  /** New Passes whose first verified check was at each business (billed at the issuance fee). */
+  private activatedBy: Record<MerchantId, number> = { hopline: 0, neonhall: 0, sandbox: 0 };
   /** The receipts as they were before a simulated attack, so the demo can restore them. */
   private tampered: { merchantId: MerchantId; kind: TamperKind; seq: number; backup: (ReceiptRow & { sessionId: string })[] } | null = null;
   /** Keys the per-business, per-day Pass pseudonym used by the fraud signals. */
@@ -293,6 +323,8 @@ export class DecidCloud {
     const sub = await this.world.present(person.holder, req.challenge);
     // In the hosted prototype the phone's Face ID is simulated; on the server it is a verified passkey assertion.
     const out = await this.submit(requestId, sub, { userVerified: !!person.unlock });
+    // A Pass's first check bills the issuance fee to that business (as in the P&L).
+    if (person.history.length === 0 && out.status === "verified") this.activatedBy[req.merchant.id]++;
     person.history.unshift({ at: Date.now(), merchant: req.merchant.name, shared: req.policy.short, outcome: out.status, failureCode: out.failureCode, matchCode: out.matchCode });
     this.changed();
     return out;
@@ -559,6 +591,81 @@ export class DecidCloud {
     this.changed();
   }
 
+  // ---------------------------------------------------------------- self-serve onboarding
+
+  /** Signs up a demo business: names the sandbox merchant, records the plan, issues a sandbox key. */
+  onboard(name: string, kind: "online" | "venue", plan: PlanId): Account {
+    const clean = name.trim().slice(0, 40) || "Your business";
+    MERCHANTS.sandbox.name = clean;
+    MERCHANTS.sandbox.kind = kind;
+    this.account = { merchantId: "sandbox", name: clean, kind, plan, apiKey: `dk_test_${hexlify(randomBytes(12)).slice(2)}`, createdAt: this.now() };
+    this.changed();
+    return this.account;
+  }
+
+  /** Changes the plan (the pricing comes from src/lib/shared/pricing.json, as in the P&L). */
+  setPlan(plan: PlanId): void {
+    if (!this.account) return;
+    this.account = { ...this.account, plan };
+    this.changed();
+  }
+
+  /** The customer walked away: the request can no longer be answered and counts as drop-off. */
+  cancelSession(merchantId: MerchantId, id: string): void {
+    const s = this.sessions.get(id);
+    if (!s || s.merchantId !== merchantId || s.status !== "pending") return;
+    s.expiresAt = Math.min(s.expiresAt, this.now());
+    this.changed();
+  }
+
+  // ---------------------------------------------------------------- growth loop: "Skip the ID line" invites
+
+  /** The person's invite for a venue: a random code (the same one each time), no personal data in it. */
+  inviteFor(person: Person, merchantId: MerchantId = "neonhall"): Invite {
+    let code = this.inviteOf.get(person.id);
+    if (!code) {
+      code = hexlify(randomBytes(4)).slice(2).toUpperCase();
+      this.inviteOf.set(person.id, code);
+      this.invites.set(code, { code, merchantId, joined: 0 });
+    }
+    return this.invites.get(code)!;
+  }
+
+  inviteUrl(invite: Invite): string {
+    return `https://decid.example/i/${invite.code}`;
+  }
+
+  /** A friend opens the invite and gets their own Pass (a synthetic adult, real issuance). */
+  async acceptInvite(code: string, label: string, onStep?: (s: "issuing" | "activating") => void): Promise<Person> {
+    const invite = this.invites.get(code);
+    if (!invite) throw new Error("this invite code doesn’t exist");
+    const d = new Date(this.now() * 1000);
+    d.setUTCFullYear(d.getUTCFullYear() - 24);
+    const person = await this.getVerified(label, { dateOfBirth: d.toISOString().slice(0, 10), country: "ZZ" }, onStep);
+    person.joinedWith = code;
+    invite.joined++;
+    this.changed();
+    return person;
+  }
+
+  /** New Passes that came through a business's invites (counted per code, never per person). */
+  passesFromInvites(merchantId: MerchantId): number {
+    return [...this.invites.values()].filter((i) => i.merchantId === merchantId).reduce((a, i) => a + i.joined, 0);
+  }
+
+  // ---------------------------------------------------------------- analytics
+
+  /** The go-to-market KPIs, from the business's check records only (src/lib/shared/analytics.ts). */
+  analytics(merchantId: MerchantId): Kpis {
+    const records = this.records(merchantId);
+    return computeKpis(records, { fraudFlagged: detectRisk(records, MERCHANTS[merchantId].kind, this.now()).length, passesFromGrowthLoop: this.passesFromInvites(merchantId) });
+  }
+
+  /** What this month would cost on the business's plan if its checks were live. */
+  bill(merchantId: MerchantId, plan: PlanId): { plan: ReturnType<typeof planById>; newPasses: number; issuanceFee: number } {
+    return { plan: planById(plan), newPasses: this.activatedBy[merchantId], issuanceFee: ISSUANCE_FEE };
+  }
+
   // ---------------------------------------------------------------- a busy night at the door
 
   /**
@@ -569,7 +676,7 @@ export class DecidCloud {
    * shows a Pass the issuer has revoked. The fraud signals (Risk page) pick these up.
    */
   async simulateNight(guests: number, onProgress?: (done: number, total: number, line: string) => void): Promise<void> {
-    const total = guests + 6;
+    const total = guests + 8;
     let done = 0;
     const step = (line: string) => onProgress?.(++done, total, line);
     const bornYearsAgo = (age: number) => {
@@ -588,6 +695,12 @@ export class DecidCloud {
       const out = await this.submit(s.id, await this.world.present(holder, this.walletRequest(s.id).challenge));
       queue.push(holder);
       step(`Guest ${i + 1} (${age}): ${out.status === "verified" ? `admitted · ${out.matchCode}` : "refused · not old enough"}`);
+    }
+    // Two guests open the request and walk away without answering: drop-off in the analytics.
+    for (let i = 1; i <= 2; i++) {
+      const sw = this.createSession("neonhall", "age_over_21", `night-walkaway-${i}`);
+      this.cancelSession("neonhall", sw.id);
+      step(`Walk-away ${i}: request opened, never answered`);
     }
     // Pass-back: the first admitted guest's phone comes back through the queue.
     const first = queue[0]!;

@@ -95,7 +95,7 @@ export function WalletHome({
 
   const ok = card.status === "Active";
   return (
-    <div className="pb-10">
+    <div className="pb-16">
       <LargeTitle
         title="decID Pass"
         trailing={
@@ -119,6 +119,13 @@ export function WalletHome({
           <span className={cx("h-2 w-2 rounded-full", card.status === undefined ? "bg-ink-7" : ok ? "bg-ok" : "bg-bad")} aria-hidden />
           {card.status === undefined ? "Checking the registry…" : ok ? "Active. Businesses can check it." : `${card.status === "NotRegistered" ? "Not activated" : card.status}. Businesses will refuse it.`}
         </p>
+        {card.status !== undefined && !ok && (
+          <div className="mt-3">
+            <PhoneButton onClick={onAdd} testId="replace-pass">
+              Get a new Pass
+            </PhoneButton>
+          </div>
+        )}
       </div>
       {notice}
 
@@ -258,7 +265,10 @@ export function AddIdFlow({
   onBack,
   onSubmit,
   governmentId,
+  quickStart,
 }: {
+  /** One-tap start for a guided demo (for example "Use Alex's demo ID"); other routes stay below it. */
+  quickStart?: { label: string; detail: string; onClick: () => void };
   issuerName: string;
   steps: { id: string; label: string; detail: string }[];
   step?: string;
@@ -300,7 +310,16 @@ export function AddIdFlow({
   if (stage === "issuer") {
     return (
       <div className="pb-10">
-        <LargeTitle title="Add your ID" subtitle="Choose how to prove who you are. You only do this once." leading={canGoBack ? back : undefined} />
+        <LargeTitle title="Add your ID" subtitle={quickStart ? "You only do this once. In this demo, use Alex’s made-up ID." : "Choose how to prove who you are. You only do this once."} leading={canGoBack ? back : undefined} />
+        {quickStart && (
+          <div className="mb-7 px-4">
+            <PhoneButton onClick={quickStart.onClick} testId="quick-id">
+              {quickStart.label}
+            </PhoneButton>
+            <p className="mt-2 px-2 text-center text-meta text-ink-10">{quickStart.detail}</p>
+            <p className="mt-6 px-2 text-meta font-medium text-ink-10">Other ways to add an ID</p>
+          </div>
+        )}
         {gov && (realWallet || gov.testIds) && (
           <Group
             title="ID on this phone"
@@ -409,7 +428,7 @@ export function AddIdFlow({
   };
   const field = (id: string, label: string, input: ReactNode) => (
     <label htmlFor={id} className="flex min-h-12 items-center gap-3 px-4">
-      <span className="w-28 shrink-0 text-[15px] text-ink-12">{label}</span>
+      <span className="w-[8.5rem] shrink-0 text-[15px] text-ink-12">{label}</span>
       {input}
     </label>
   );
@@ -417,7 +436,7 @@ export function AddIdFlow({
 
   return (
     <form onSubmit={submit} className="pb-10">
-      <LargeTitle title="Your details" subtitle="Synthetic people only." leading={back} />
+      <LargeTitle title="Your details" subtitle="Demo person. All details are made up." leading={back} />
       <div className="px-4 pb-4">
         <div role="radiogroup" aria-label="Demo person" className="grid grid-cols-3 rounded-sm border border-ink-6 bg-white p-0.5 text-ui">
           {(["alex", "sam", "custom"] as const).map((k) => (
@@ -431,8 +450,8 @@ export function AddIdFlow({
       <Group footer="The issuer sees these details to vouch for you. Businesses never do. Your Pass keeps yes/no answers, not your birth date.">
         {field("pass-name", "Full name", <input id="pass-name" required className={inputCls} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} />)}
         {field("pass-dob", "Date of birth", <input id="pass-dob" type="date" required className={inputCls} value={form.dateOfBirth} onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })} />)}
-        {field("pass-country", "Country", <input id="pass-country" required pattern="[A-Z]{2}" maxLength={2} className={inputCls} value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value.toUpperCase() })} />)}
-        {field("pass-doc", "ID number", <input id="pass-doc" required className={cx(inputCls, "font-mono text-[14px]")} value={form.documentNumber} onChange={(e) => setForm({ ...form, documentNumber: e.target.value })} />)}
+        {field("pass-country", "Country (demo)", <input id="pass-country" required pattern="[A-Z]{2}" maxLength={2} className={inputCls} value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value.toUpperCase() })} />)}
+        {field("pass-doc", "ID number (demo)", <input id="pass-doc" required className={cx(inputCls, "font-mono text-[14px]")} value={form.documentNumber} onChange={(e) => setForm({ ...form, documentNumber: e.target.value })} />)}
       </Group>
       <div className="px-4 pt-6">
         <PhoneButton type="submit" testId="verify-me">

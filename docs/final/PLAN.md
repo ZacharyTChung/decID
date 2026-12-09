@@ -19,7 +19,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 | Product plan, features and user stories | – | `PLAYBOOK.md` §7 | Not started |
 | Milestones and timeline, with a Gantt chart | – | `PLAYBOOK.md` §8, `charts/gantt.png` | Not started |
 | Trello board | – | `PLAYBOOK.md` §9, `TRELLO.md` | Not started (board link: Needs Zach) |
-| Prototype (updated) | **125** | hosted prototype, `PROTOTYPE-CHANGELOG.md`, `PLAYBOOK.md` §10 | Not started |
+| Prototype (updated) | **125** | hosted prototype, `PROTOTYPE-CHANGELOG.md`, `PLAYBOOK.md` §10 | Prototype and changelog done (83 checks passing); playbook section not started |
 | Legal (updated) | – | `PLAYBOOK.md` §11 | Not started |
 | Business model (narrative) | **50** | `PLAYBOOK.md` §12 | Not started |
 | Marketing plan and go-to-market | **125** | `PLAYBOOK.md` §13, `ads/` | Not started |
@@ -40,7 +40,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 | --- | --- | --- |
 | 1. Plan and audit | `PLAN.md`, `PROTOTYPE-AUDIT.md` | Done |
 | 2. P&L model | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `charts/` | Done |
-| 3. Prototype update | `site/product/`, `src/components/product/`, tests, `PROTOTYPE-CHANGELOG.md` | Not started |
+| 3. Prototype update | `site/product/`, `src/components/product/`, tests, `PROTOTYPE-CHANGELOG.md` | Done |
 | 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Not started |
 | 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Not started |
 | 6. Playbook | `PLAYBOOK.md`, `decID-Playbook.docx` | Not started |
@@ -72,3 +72,5 @@ Points are given where the assignment brief states them. Items the brief lists w
 9. **Issuance fee reading.** The midterm's "issuer fees (about $1 per Pass)" is modelled as a $1.00 issuance fee per new Pass, billed to the business whose check activates it (85% billable). decID pays the one-time ID check out of it (free for mobile-wallet IDs, $0.80 through a partner ID check), so the fee covers a real cost instead of charging consumers.
 10. **New Passes follow checks.** New Passes are a declining share of checks (12% in year 1, falling to 1.8% by year 5 as more people already hold a Pass), plus paid social, search and referrals. An earlier version used a fixed number per merchant and produced an implausible 17 checks per Pass in early months.
 11. **Result.** Break-even in month 43 (Jul 2030), cash trough $3.31M in month 42, seed ask **$4.25M**, month 36 run-rate ARR $2.83M, and year 3 revenue $2.21M (the midterm SOM was about $2.4M ARR by year 3; `PNL-SUMMARY.md` explains the gap). The conservative scenario doesn't break even within 60 months, and the playbook says so.
+12. **Prototype additions.** In priority order: audit fixes and the two-part guided path; landing page with pricing; merchant onboarding; Analytics page; the "Skip the ID line together" invite. The roadmap extra is the Shopify-style "Add decID to your checkout" install inside onboarding. The full Next.js product shares the changed components and still passes `test:product`.
+13. **Next.js security notice.** `next build` printed a SecurityFatalError recommending a Next.js upgrade, then built on retry. I didn't upgrade, because changing the framework version mid-project risks the test suites; it's recorded here and in the final report for Zach to decide.

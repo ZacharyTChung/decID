@@ -8,11 +8,17 @@
  *   dashboard: outcome and timing charts, intact receipt chain; an insider edit is detected and
  *              undone; a simulated busy night (real flow) blocks the borrowed and revoked passes
  *   phone width: no horizontal scrolling, Business/Phone switcher works
+ *   final project additions:
+ *     landing : one-line promise, pricing that matches src/lib/shared/pricing.json and the P&L summary
+ *     tour    : one guided path in two parts (customer, then business), seven steps
+ *     growth  : "Skip the ID line" invite in the Pass; a friend joins; the venue's analytics counts it
+ *     signup  : business, plan, sandbox key, snippet, Shopify-style install, test check, dashboard
+ *     KPIs    : pass rate, completion and drop-off, median time, fraud caught, bill on the plan
  *
  * Also runs axe (WCAG 2.1 A/AA) and fails on console errors. Screenshots: .product-site-test/.
  */
 import { createServer } from "node:http";
-import { mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -59,7 +65,28 @@ try {
   const phone = page.getByTestId("phone");
   const started = Date.now();
   await page.goto(base);
+
+  // Landing page and pricing (one set of numbers: pricing.json = P&L summary = this page)
+  await page.getByRole("heading", { name: "Prove you’re 21. Nothing else." }).waitFor({ timeout: 30_000 });
+  check(true, "landing: the one-line promise is the first thing a visitor sees");
+  const pricing = JSON.parse(readFileSync(path.join(process.cwd(), "src", "lib", "shared", "pricing.json"), "utf8")) as { issuanceFee: number; plans: { id: string; name: string; monthly: number; perCheck: number }[] };
+  let pricesOk = true;
+  for (const pl of pricing.plans) {
+    const t = await page.getByTestId(`plan-${pl.id}`).innerText();
+    pricesOk &&= t.includes(`$${pl.monthly}`) && t.includes(`$${pl.perCheck.toFixed(2)}`);
+  }
+  check(pricesOk && (await page.getByTestId("pricing").innerText()).includes(`$${pricing.issuanceFee.toFixed(2)}`), "landing: pricing shows every plan, per-check fee and the issuance fee from pricing.json");
+  const pnlFile = path.join(process.cwd(), "docs", "final", "model", "pnl-summary.json");
+  if (existsSync(pnlFile)) {
+    const pnl = JSON.parse(readFileSync(pnlFile, "utf8")) as { pricing: { issuanceFee: number; plans: { id: string; monthly: number; perCheck: number }[] } };
+    check(JSON.stringify(pnl.pricing.plans.map((x) => [x.id, x.monthly, x.perCheck])) === JSON.stringify(pricing.plans.map((x) => [x.id, x.monthly, x.perCheck])) && pnl.pricing.issuanceFee === pricing.issuanceFee, "landing: pricing matches the P&L summary (docs/final/model/pnl-summary.json)");
+  }
+  check(/No ads/.test(await page.getByTestId("pricing").innerText()), "landing: says decID has no ads");
+  await page.screenshot({ path: path.join(SHOTS, "00-landing.png"), fullPage: true });
+  await audit(page, "landing");
+  await page.getByTestId("start-demo").click();
   await phone.getByTestId("add-id").waitFor({ timeout: 30_000 });
+  check(/Add your ID/.test(await page.getByTestId("tour-hint").innerText()), "tour: the first hint tells a new visitor exactly what to tap");
   check(true, `the page boots: in-page chain, contracts deployed, issuer keys created (${((Date.now() - started) / 1000).toFixed(1)} s)`);
   check(await page.evaluate(async () => (await document.fonts.load("14px 'Inter Variable'")).length > 0), "the fallback UI font (Inter) is embedded and loads");
   await page.screenshot({ path: path.join(SHOTS, "01-start.png") });
@@ -109,7 +136,17 @@ try {
   await page.screenshot({ path: path.join(SHOTS, "07-door-ok.png") });
   await audit(page, "door: admitted");
   await page.getByRole("button", { name: "Codes match · next guest" }).click();
-  await phone.getByRole("button", { name: "Back to Neon Hall" }).click();
+  // Growth loop: "Skip the ID line" invite from the Pass after getting in.
+  await phone.getByTestId("invite-open").click();
+  await phone.getByTestId("invite-sheet").waitFor();
+  check(/decid\.example\/i\/[0-9A-F]{8}/.test(await phone.getByTestId("invite-code").innerText()), "growth: the Pass shows a shareable invite with a random code (no name in it)");
+  await page.waitForTimeout(400);
+  await audit(page, "growth: invite sheet");
+  await phone.getByTestId("invite-simulate").click();
+  await phone.getByTestId("invite-joined").getByText("1").waitFor({ timeout: 30_000 });
+  check(true, "growth: a friend opens the invite and gets their own Pass (real issuance)");
+  await page.screenshot({ path: path.join(SHOTS, "07b-invite.png") });
+  await phone.getByRole("button", { name: "Done" }).click();
 
   // decID Health: Lakeside College asks one health fact; the Pass adds a demo clinic record and shares only that.
   await page.getByRole("navigation", { name: "Scenario" }).getByRole("button", { name: /Health check/ }).click();
@@ -162,17 +199,18 @@ try {
   await phone.getByTestId("use-test-licence").click();
   await phone.getByTestId("wallet-share").click();
   await phone.getByRole("group", { name: "decID Pass for Jo: 18+" }).waitFor({ timeout: 30_000 });
-  await phone.locator("#pass-person").selectOption({ index: 2 });
+  await phone.locator("#pass-person").selectOption({ label: "Jo (revoked)" });
   await phone.getByTestId("pass-status").getByText(/^Revoked/).waitFor({ timeout: 10_000 });
+  check(await phone.getByTestId("replace-pass").isVisible(), "a revoked Pass offers “Get a new Pass” (no dead end)");
   check(true, "one licence backs one Pass: making a second Pass with Jo's licence revoked the first");
-  await phone.locator("#pass-person").selectOption({ index: 3 });
+  await phone.locator("#pass-person").selectOption({ label: "Jo" });
   await phone.getByRole("button", { name: /Face ID \/ fingerprint/ }).click();
   await phone.getByTestId("unlock-status").getByText("On").waitFor();
   check(true, "Face ID / fingerprint can be turned on for a Pass (simulated in the hosted prototype)");
 
   // Dashboard
   await page.getByRole("button", { name: "Business dashboard" }).click();
-  check((await page.locator("[data-tour][data-done]").count()) === 6, "the walkthrough shows all six steps done");
+  check((await page.locator("[data-tour][data-done]").count()) === 4, "tour: all four customer steps are done");
   check(await page.getByRole("img", { name: /Passed: 1, Not old enough: 1/ }).isVisible(), "outcome chart: 1 passed, 1 not old enough");
   check(await page.getByRole("img", { name: /Median verification time \d+ ms over 2 checks/ }).isVisible(), "timing chart over 2 checks");
   await page.screenshot({ path: path.join(SHOTS, "09-dashboard.png"), fullPage: true });
@@ -246,11 +284,67 @@ try {
   await page.getByRole("button", { name: "Data & privacy" }).click();
   await audit(page, "dashboard: data & privacy");
 
+  // KPIs on Neon Hall after the busy night (walk-aways, fraud, the invite).
+  await page.getByRole("navigation", { name: "Dashboard" }).getByRole("button", { name: "Analytics" }).click();
+  const completion = await page.getByTestId("kpi-completion").innerText();
+  check(/^\d+(\.\d)?%$/.test(completion) && completion !== "100%", `analytics: completion below 100% because two guests walked away (${completion})`);
+  check((await page.getByTestId("kpi-dropoff").innerText()).trim().endsWith("2"), "analytics: drop-off counts the two walk-aways");
+  check(Number((await page.getByTestId("kpi-fraud").innerText()).trim().split(/\s+/).pop()) >= 5, "analytics: fraud caught counts the fake, borrowed and revoked Passes");
+  check((await page.getByTestId("kpi-growth").innerText()).trim() === "1", "analytics: the venue sees one new Pass from its invites, without knowing who invited whom");
+  check(/^\$[\d,]+\.\d\d$/.test((await page.getByTestId("bill-estimate").innerText()).trim()), "analytics: this month's bill on the venue's plan");
+  await page.screenshot({ path: path.join(SHOTS, "12c-analytics.png"), fullPage: true });
+  await audit(page, "dashboard: analytics");
+
+  // Business self-serve onboarding
+  await page.locator('[data-tour="signup"]').click();
+  await page.locator("#biz-name").fill("Corner Cellar");
+  await audit(page, "signup: business");
+  await page.getByTestId("onb-next-details").click();
+  await page.getByTestId("onb-plan-compliance").click();
+  check(/\$389\.00 a month on Compliance/.test(await page.getByTestId("onb-estimate").innerText()), "signup: plan estimate uses the P&L pricing (3,000 checks on Compliance = $389.00)");
+  await audit(page, "signup: plan");
+  await page.getByTestId("onb-next-plan").click();
+  const apiKey = (await page.getByTestId("onb-api-key").innerText()).trim();
+  check(/^dk_test_[0-9a-f]{24}$/.test(apiKey), "signup: a sandbox API key is issued (dk_test_…)");
+  check(/createVerification\(\{ policy: "age_over_21"/.test(await page.getByTestId("onb-snippet").innerText()), "signup: the integration snippet uses the real SDK call");
+  await page.screenshot({ path: path.join(SHOTS, "15-signup-key.png") });
+  await audit(page, "signup: key");
+  await page.getByTestId("onb-next-key").click();
+  await page.getByTestId("onb-platform-shopify").click();
+  check(/won’t be able to[\s\S]*customer names/i.test(await page.getByTestId("onb-permissions").innerText()), "install: the Shopify-style permission screen lists what decID can't read");
+  await page.screenshot({ path: path.join(SHOTS, "16-install.png") });
+  await page.getByTestId("onb-install").click();
+  await page.getByTestId("onb-installed").waitFor();
+  await page.getByTestId("onb-next-install").click();
+  await page.getByTestId("onb-run-test").click();
+  await phone.locator("#consent-title").getByText("Corner Cellar").waitFor({ timeout: 30_000 });
+  check(true, "signup: the test check opens on the phone, named after the new business");
+  await page.waitForTimeout(400);
+  await phone.getByTestId("share").click();
+  await page.getByTestId("onb-test-result").getByText(/Test check passed/).waitFor({ timeout: 15_000 });
+  const got2 = await page.getByLabel("What Corner Cellar received").innerText();
+  check(got2.includes('"ageOver21": true') && !/Alex|1990|did:pkh|0x[0-9a-fA-F]{40}/.test(got2), "signup: the test check passes and the business receives nothing personal");
+  await page.screenshot({ path: path.join(SHOTS, "17-signup-test.png") });
+  await phone.getByRole("button", { name: "Back to Corner Cellar" }).click();
+  await page.getByTestId("onb-dashboard").click();
+  await page.getByTestId("kpi-pass-rate").getByText("100%").waitFor();
+  check((await page.getByTestId("kpi-completed").innerText()).trim() === "1", "dashboard: the new business's Analytics shows its test check");
+  // Alex's Pass already made its first check at Hopline, so Corner Cellar pays no issuance fee for it.
+  check((await page.getByTestId("bill-estimate").innerText()).trim() === "$149.08", "dashboard: bill on the Compliance plan = $149 + 1 check × $0.08 (no new Pass, so no issuance fee)");
+  await page.screenshot({ path: path.join(SHOTS, "18-signup-analytics.png"), fullPage: true });
+  check((await page.locator("[data-tour][data-done]").count()) === 7, "tour: all seven steps done (customer, then business)");
+  check((await page.locator("#biz-merchant").innerText()).includes("Corner Cellar"), "dashboard: the new business appears in the business menu");
+
   // Phone width
   const mobile = await (await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
   watch(mobile, "mobile");
   await mobile.goto(base);
+  await mobile.getByTestId("start-demo").waitFor({ timeout: 30_000 });
+  const landingOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  check(landingOverflow <= 0, `phone width: landing page has no horizontal scrolling (overflow ${landingOverflow}px)`);
+  await mobile.getByTestId("start-demo").click();
   await mobile.getByTestId("verify-age").waitFor({ timeout: 30_000 });
+  check(await mobile.getByTestId("tour-compact").isVisible(), "phone width: the tour is a compact “Step n of 7” bar with a Go button");
   const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(overflow <= 0, `no horizontal scrolling at phone width (overflow ${overflow}px)`);
   await mobile.getByRole("tab", { name: "Phone" }).click();

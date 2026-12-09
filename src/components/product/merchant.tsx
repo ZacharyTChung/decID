@@ -43,7 +43,7 @@ export function MerchantLogo({ merchant, size = 40 }: { merchant: MerchantBrand;
     );
   }
   return (
-    <span className="grid shrink-0 place-items-center rounded-md bg-ink-12 text-sm font-semibold text-white" aria-hidden>
+    <span className="grid shrink-0 place-items-center rounded-md bg-ink-12 font-semibold text-white" style={{ width: size, height: size, fontSize: Math.round(size * 0.45) }} aria-hidden>
       {merchant.name.slice(0, 1)}
     </span>
   );

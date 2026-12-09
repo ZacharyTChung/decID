@@ -86,9 +86,10 @@
   --animate-ring: ring-draw 520ms var(--ease-out) both;
   --animate-tick: tick-draw 260ms 360ms var(--ease-out) both;
 
+  /* Slide only: the backdrop fades, the sheet's text is full contrast from the first frame. */
   @keyframes sheet-in {
-    from { transform: translateY(24px); opacity: 0; }
-    to { transform: none; opacity: 1; }
+    from { transform: translateY(24px); }
+    to { transform: none; }
   }
   @keyframes fade-in {
     from { opacity: 0; }

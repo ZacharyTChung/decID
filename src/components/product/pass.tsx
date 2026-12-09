@@ -35,8 +35,10 @@ const OverlayTarget = createContext<HTMLElement | null>(null);
 export function SheetLayer({ children, label, labelledBy }: { children: ReactNode; label?: string; labelledBy?: string }) {
   const target = useContext(OverlayTarget);
   const layer = (
-    <div className={cx(target ? "absolute" : "fixed", "inset-0 z-30 flex flex-col justify-end bg-ink-12/35 animate-fade-in")} role="dialog" aria-modal="true" aria-label={label} aria-labelledby={labelledBy}>
-      {children}
+    <div className={cx(target ? "absolute" : "fixed", "inset-0 z-30 flex flex-col justify-end")} role="dialog" aria-modal="true" aria-label={label} aria-labelledby={labelledBy}>
+      {/* Only the backdrop fades; the sheet's text is full contrast from the first frame. */}
+      <div className="absolute inset-0 bg-ink-12/35 animate-fade-in" aria-hidden />
+      <div className="relative flex max-h-full flex-col justify-end">{children}</div>
     </div>
   );
   return target ? createPortal(layer, target) : layer;
@@ -233,7 +235,7 @@ export function ConsentSheet({ merchant, item, answer, expiresIn, revoked, busy,
 }
 
 /** A full-width verdict panel, after the GOV.UK confirmation panel. */
-export function ShareResult({ ok, merchant, item, matchCode, reason, onDone, doneLabel }: { ok: boolean; merchant: MerchantBrand; item: string; matchCode?: string | null; reason?: string; onDone: () => void; doneLabel?: string }) {
+export function ShareResult({ ok, merchant, item, matchCode, reason, onDone, doneLabel, extra }: { ok: boolean; merchant: MerchantBrand; item: string; matchCode?: string | null; reason?: string; onDone: () => void; doneLabel?: string; extra?: ReactNode }) {
   const venue = merchant.kind === "venue";
   return (
     <div className="flex min-h-full flex-col px-4 pb-8 pt-4">
@@ -251,6 +253,7 @@ export function ShareResult({ ok, merchant, item, matchCode, reason, onDone, don
         )}
       </section>
       <p className="mt-4 px-1 text-body text-ink-10">{venue ? (ok ? "The door screen shows the same code. Staff compare them before letting you in." : "The door screen shows the same answer.") : `${merchant.name}’s checkout has been updated.`}</p>
+      {extra}
       <div className="mt-auto pt-6">
         <PhoneButton variant="secondary" onClick={onDone}>
           {doneLabel ?? "Done"}

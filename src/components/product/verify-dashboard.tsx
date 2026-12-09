@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ChevronDown, FileCheck2, LayoutGrid, Link2, ListChecks, MessageSquareText, ScrollText, ShieldAlert, ShieldCheck } from "lucide-react";
+import { BarChart3, ChevronDown, FileCheck2, LayoutGrid, Link2, ListChecks, MessageSquareText, ScrollText, ShieldAlert, ShieldCheck } from "lucide-react";
+import { AnalyticsPage, type AnalyticsData } from "./analytics";
 import type { AssistantAnswer } from "../../lib/shared/assistant";
 import type { RiskAlert } from "../../lib/shared/risk";
 import { AssistantPage, RiskPage } from "./risk-assistant";
@@ -76,13 +77,18 @@ export interface VerifyDashboardProps {
   className?: string;
   /** Download link for the auditor export (verifiable with `npm run verify-receipts`). */
   exportHref?: string;
+  /** KPIs and the month's bill (shared/analytics.ts), computed from check records only. */
+  analytics?: AnalyticsData;
+  /** The page to open on first render. */
+  initialPage?: Page;
   /** Fraud signals (shared/risk.ts). */
   risk?: { alerts: RiskAlert[]; checksAnalysed: number };
   /** The compliance assistant (shared/assistant.ts). */
   assistant?: { ask: (question: string) => Promise<AssistantAnswer> };
 }
 
-type Page = "overview" | "checks" | "risk" | "receipts" | "assistant" | "data";
+export type DashboardPage = "overview" | "analytics" | "checks" | "risk" | "receipts" | "assistant" | "data";
+type Page = DashboardPage;
 
 /** Chart labels: short names for the ways a check is blocked. */
 const SHORT_REASON: Record<string, string> = {
@@ -119,7 +125,7 @@ const FIELD_PURPOSE: Record<string, string> = {
 };
 
 export function VerifyDashboard(p: VerifyDashboardProps) {
-  const [page, setPage] = useState<Page>("overview");
+  const [page, setPage] = useState<Page>(p.initialPage ?? "overview");
   const [open, setOpen] = useState<CheckDetail>();
   const underAge = p.stats.failures.POLICY_NOT_SATISFIED ?? 0;
   const blocked = p.stats.rejected - underAge;
@@ -127,6 +133,7 @@ export function VerifyDashboard(p: VerifyDashboardProps) {
   const running = !!night && night.done < night.total;
   const nav: [Page, string, typeof LayoutGrid][] = [
     ["overview", "Overview", LayoutGrid],
+    ...(p.analytics ? ([["analytics", "Analytics", BarChart3]] as [Page, string, typeof LayoutGrid][]) : []),
     ["checks", "Checks", ListChecks],
     ...(p.risk ? ([["risk", "Risk", ShieldAlert]] as [Page, string, typeof LayoutGrid][]) : []),
     ["receipts", "Receipts", ScrollText],
@@ -269,6 +276,7 @@ export function VerifyDashboard(p: VerifyDashboardProps) {
             </>
           )}
 
+          {page === "analytics" && p.analytics && <AnalyticsPage data={p.analytics} />}
           {page === "checks" && <ChecksPage rows={p.checks} now={p.now} onOpen={openCheck} />}
 
           {page === "risk" && p.risk && <RiskPage alerts={p.risk.alerts} checksAnalysed={p.risk.checksAnalysed} now={p.now} onOpenCheck={(id) => void openCheck(id)} />}

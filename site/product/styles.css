@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
 @import "../../src/styles/product-theme.css";
-@source "./app.tsx";
+@source "./*.tsx";
 @source "../../src/components/product";
 
 /* Fonts ship with the page (site/product/build.ts copies the woff2 files next to it). */
