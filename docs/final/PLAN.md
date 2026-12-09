@@ -10,27 +10,27 @@ Points are given where the assignment brief states them. Items the brief lists w
 
 | Rubric item | Pts | File and section | Status |
 | --- | --- | --- | --- |
-| High level overview | – | `PLAYBOOK.md` §1 | Not started |
-| Overview and industry research (updated) | – | `PLAYBOOK.md` §2 | Not started |
-| Competitive analysis | – | `PLAYBOOK.md` §3 | Not started |
-| SWOT (updated) | – | `PLAYBOOK.md` §4 | Not started |
-| Team overview | – | `PLAYBOOK.md` §5 | Not started |
-| Focus group (updated) | – | `PLAYBOOK.md` §6, `inputs/` | Needs Zach (no survey data in `docs/final/inputs/`) |
-| Product plan, features and user stories | – | `PLAYBOOK.md` §7 | Not started |
-| Milestones and timeline, with a Gantt chart | – | `PLAYBOOK.md` §8, `charts/gantt.png` | Not started |
-| Trello board | – | `PLAYBOOK.md` §9, `TRELLO.md` | Not started (board link: Needs Zach) |
-| Prototype (updated) | **125** | hosted prototype, `PROTOTYPE-CHANGELOG.md`, `PLAYBOOK.md` §10 | Prototype and changelog done (83 checks passing); playbook section not started |
-| Legal (updated) | – | `PLAYBOOK.md` §11 | Not started |
-| Business model (narrative) | **50** | `PLAYBOOK.md` §12 | Not started |
-| Marketing plan and go-to-market | **125** | `PLAYBOOK.md` §13, `ads/` | Not started |
+| High level overview | – | `PLAYBOOK.md` §1 | Done |
+| Overview and industry research (updated) | – | `PLAYBOOK.md` §2 | Done |
+| Competitive analysis | – | `PLAYBOOK.md` §3 | Done |
+| SWOT (updated) | – | `PLAYBOOK.md` §4 | Done |
+| Team overview | – | `PLAYBOOK.md` §5 | Done |
+| Focus group (updated) | – | `PLAYBOOK.md` §6, `model/survey_charts.py` | Survey, guide and chart script done; results: Needs Zach (no data in `docs/final/inputs/`) |
+| Product plan, features and user stories | – | `PLAYBOOK.md` §7 | Done |
+| Milestones and timeline, with a Gantt chart | – | `PLAYBOOK.md` §8, `charts/gantt.png` | Done |
+| Trello board | – | `PLAYBOOK.md` §9, `TRELLO.md` | Cards written; board link: Needs Zach |
+| Prototype (updated) | **125** | hosted prototype, `PROTOTYPE-CHANGELOG.md`, `PLAYBOOK.md` §10 | Done (83 checks passing; playbook §10) |
+| Legal (updated) | – | `PLAYBOOK.md` §11 | Done |
+| Business model (narrative) | **50** | `PLAYBOOK.md` §12 | Done |
+| Marketing plan and go-to-market | **125** | `PLAYBOOK.md` §13, `ads/` | Done |
 | A/B testable ads (at least 2) | part of GTM | `ads/*.png`, `ads/AB-TEST-PLAN.md` | Done (2 pairs, 6 PNGs, test plan) |
-| Profit and loss | **100** | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `PLAYBOOK.md` §14 | Workbook and summary done (8,516 formulas, 0 errors after LibreOffice recalc); playbook section not started |
-| Technology due diligence | **50** | `PLAYBOOK.md` §15 | Not started |
+| Profit and loss | **100** | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `PLAYBOOK.md` §14 | Done (8,516 formulas, 0 errors; playbook §14) |
+| Technology due diligence | **50** | `PLAYBOOK.md` §15 | Done |
 | Investor presentation (deck and pitch video) | – | `PITCH-DECK-UPDATE-PROMPT.md`, `PITCH-RECORDING-GUIDE.md`, `PLAYBOOK.md` §16 | Deck prompt done; Zach pastes it into Lovable (deck link and video: Needs Zach) |
 | Promotional video | – | `video/`, `PLAYBOOK.md` §17 | Video produced (16:9 and 9:16, 65.5 s) with storyboard and voiceover; music, voiceover recording and upload link: Needs Zach |
 | Video podcast | – | `PODCAST.md`, `PLAYBOOK.md` §18 | Run of show, questions, answer notes, thumbnail and title card done; recording: Needs Zach |
-| Sources | – | `PLAYBOOK.md` §19 | Not started |
-| Playbook as .docx | – | `decID-Playbook.docx` | Not started |
+| Sources | – | `PLAYBOOK.md` §19 | Done |
+| Playbook as .docx | – | `decID-Playbook.docx` | Done (46 pages, 19 sections, 22 tables, 11 images; checked by rendering in LibreOffice) |
 | Individual reflection | – | `REFLECTION.md` | Not started |
 | Submission email and checklist | – | `SUBMISSION.md` | Not started |
 
@@ -43,7 +43,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 | 3. Prototype update | `site/product/`, `src/components/product/`, tests, `PROTOTYPE-CHANGELOG.md` | Done |
 | 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Done |
 | 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Done |
-| 6. Playbook | `PLAYBOOK.md`, `decID-Playbook.docx` | Not started |
+| 6. Playbook | `PLAYBOOK.md`, `decID-Playbook.docx` | Done |
 | 7. Reflection and submission | `REFLECTION.md`, `SUBMISSION.md` | Not started |
 
 ## Inputs and what was missing
@@ -77,3 +77,4 @@ Points are given where the assignment brief states them. Items the brief lists w
 14. **Hosting.** GitHub Pages had never been enabled, and every deploy since the workflow was added had failed. I enabled it (source: GitHub Actions), pinned the runners to Ubuntu 24.04 because Playwright 1.56 doesn't support 26.04, and made Pages serve the full HTML document. The live site is https://zacharytchung.github.io/decID/, and the claude.ai artifact was republished with the same build (it is private until Zach shares it).
 15. **Deck.** 14 slides: "demo" and "in-person checks" share slide 5 (a live demo of both), to stay within 12 to 14. The SAM was refreshed from Marketintelo's $1.8B (a secondary source) to Mordor Intelligence's $5.4B (2025, about 17% CAGR), and the SOM is now the P&L's year 3 revenue.
 16. **Video pipeline.** The promo is generated, not hand-edited. `npm run promo-video` records the real prototype with Playwright and cuts both versions with ffmpeg. This ffmpeg build has no `drawtext` filter, so captions and cards are HTML rendered to PNG in the product's type and colours. Pitch timing is about 8:30 (the slide notes add up to 8:35).
+17. **Playbook export.** `model/export_playbook.py` runs pandoc (images embedded, table of contents) and then python-docx for Arial, table borders and a refresh of the table of contents when Word opens the file. Word may ask to update fields on first open; answer Yes.
