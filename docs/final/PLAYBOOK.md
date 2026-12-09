@@ -367,25 +367,48 @@ The full list is in `PROTOTYPE-CHANGELOG.md`. In short, I audited the prototype 
 
 ## 11. Legal (updated)
 
-### Trademark, domain and social handle checks (checked December 8, 2026)
+### Trademark, domain and social handle checks (checked December 9, 2026)
 
-**Trademark.** A search for "decid" on Trademarkia returned **0 results**, and the first page of results for "dec id" shows no DECID, DEC ID or DECIDID mark. Nearby live marks exist: **DECIDE**, Reg. No. 7310971 (Intuitive Research and Technology Corp.) and **DECIDE**, Serial 90156382 (Norwich University Applied Research Institutes). A DECIDE application in class 45 is dead. "decID" is close to the word "decide", so a likelihood-of-confusion objection is possible in classes 9 and 42. I couldn't query the USPTO's own search tool from my environment.
+Professor Borquez's midterm feedback asked for two things here: run the search on the USPTO's own site, not only through Justia, and finish the domain and handle check by choosing the name and handles I'll actually use. Below is exactly what was verified and how. The scripts are `scripts/legal-checks.ts` and `scripts/legal-uspto-rows.ts`; the screenshots and saved results are in `docs/final/legal/`.
 
-**[INSERT: USPTO search. Steps: go to https://tmsearch.uspto.gov, search "DECID", "DEC ID" and "DECIDE" one at a time, filter to live marks, note any in classes 9, 42 or 45 with their registration numbers and owners, and screenshot the results into `docs/final/inputs/`.]** Backup names if counsel advises against decID: **PassProof**, **OneFact ID**.
+**USPTO trademark search (tmsearch.uspto.gov, run with Playwright on Dec 9, 2026).**
 
-**Domains.**
+| Query | Result on the USPTO site | Screenshot |
+| --- | --- | --- |
+| DECID | **No results found** (0 live, 0 dead) | `legal/uspto-decid.png` |
+| DEC ID | 3,747 results (1,043 live), because the search matches "DEC" and "ID" separately. None of the first 50 rows (relevance order) is a DECID or DEC ID mark; they are marks such as DEC, EASI-DEC and DEC LOC | `legal/uspto-dec-id.png` |
+| DECIDE | 509 results (125 live, 384 dead) | `legal/uspto-decide.png` |
 
-| Domain | Status (DNS, web and whois, Dec 8, 2026) |
-| --- | --- |
-| decid.com | Taken and in use (French business-plan software, registered 1997) |
-| decid.io | Taken (redirects to Decidio, an IT services firm) |
-| decid.app | Registered, showing a paused hosting page |
-| getdecid.com | Appears available |
-| decidpass.com | Appears available |
+Live DECIDE marks in the classes that matter (9 software, 42 SaaS, 45 identity services), from the first 50 rows of the DECIDE search:
 
-**[INSERT: confirm availability and price for getdecid.com and decidpass.com at a registrar (Namecheap or Cloudflare), then buy decidpass.com.]**
+| Mark | Status | Class | Serial | Owner |
+| --- | --- | --- | --- | --- |
+| DECIDE | Live, registered | 042 | 90156382 | Norwich University Applied Research Institutes |
+| DECIDE | Live, registered | 009 | 87102006 | Norwich University Applied Research Institutes |
+| DECIDE | Live, registered | 042 | 90980776 and 90980775 | Intuitive Research and Technology Corporation |
+| DECIDE | Live, registered | 042 | 97182755 | LockerDome, Inc. |
+| DECIDE | Live, registered | 009 (with 016, 041, 044) | 97822318 and 97822336 | Northwell Health, Inc. |
+| TRY AND DECIDE | Live, registered | 009 | 77335743 | Acronis International GmbH |
+| LEARN. DECIDE. PROSPER. | Live, pending | 042 | 50137078 | Olyvanta LLC |
 
-**Social handles.** @decid is taken on Instagram, TikTok and X. **@decidpass** appears free on TikTok and X, and @getdecid appears free on X but is taken on TikTok. Instagram and LinkedIn didn't return a clear answer. The cleanest consistent set is **decidpass.com plus @decidpass** everywhere. **[INSERT: try registering @decidpass on Instagram, TikTok, X and a LinkedIn company page, and record which succeeded.]**
+No live DECIDE mark appeared in class 45 in those rows. Earlier DECIDE filings in classes 9 and 45 (eBay, DUA Corp) are dead. The site loads results 50 at a time, so rows beyond the first 50 of 509 were not read; a trademark attorney's full clearance search is still the right step before filing.
+
+**What it means.** DECID itself is clear on the USPTO register. The risk is the sound: most people will hear "decide", and live DECIDE registrations exist in classes 9 and 42 for software, so an examiner could raise likelihood of confusion. My plan is to file for the **DECID** word mark with a design (the half-filled circle) in classes 9, 42 and 45, describe the goods narrowly as age and identity verification, and keep **PassProof** and **OneFact ID** as backups if counsel advises against it. The earlier Trademarkia check (0 results for "decid") agrees with the USPTO result.
+
+**Domains (RDAP, the registries' official lookup service, Dec 9, 2026).**
+
+| Domain | RDAP result (rdap.verisign.com) | Decision |
+| --- | --- | --- |
+| getdecid.com | **Not registered** (HTTP 404 from the .com registry) | Buy as a redirect |
+| decidpass.com | **Not registered** (HTTP 404) | **Primary domain** |
+| decid.com | Registered since May 18, 1997 (HTTP 200) | Not available |
+| decid.io, decid.app | Taken (from the Dec 8 web and DNS check: decid.io redirects to Decidio, decid.app shows a paused hosting page) | Not available |
+
+RDAP confirms a name is unregistered at the registry; it doesn't show the retail price, and a name can be registered by someone else at any time until it's bought. I didn't buy either domain, because that takes Zach's payment details.
+
+**Social handles.** I couldn't verify handle availability directly: Instagram, TikTok, X and LinkedIn need a signed-in account to check or claim a handle, and their public pages don't give a reliable answer to automated requests. The Dec 8 web check found @decid taken on Instagram, TikTok and X, and @decidpass apparently free on TikTok and X, but that is indicative only. **Chosen name and handles:** decID, at **decidpass.com**, with **@decidpass** on every platform, because it is the one set that is unregistered as a domain and consistent across platforms. Backups if a platform has it taken: @decidpass.app, then @getdecid.
+
+Backup names if counsel advises against decID: **PassProof**, **OneFact ID**.
 
 ### What the privacy policy needs to cover
 
@@ -837,6 +860,8 @@ The video was produced from real screen recordings of the prototype, cut with ti
 - Plausible: https://plausible.io/ ; PostHog pricing: https://posthog.com/pricing ; Apple App Analytics opt-in: https://developer.apple.com/help/app-store-connect-analytics/engagement/app-usage
 
 **Name checks (Dec 8, 2026)**
+- USPTO Trademark Search, queries DECID, DEC ID and DECIDE (Dec 9, 2026): https://tmsearch.uspto.gov/search/search-information (screenshots and saved rows in docs/final/legal/)
+- RDAP .com registry lookups for getdecid.com, decidpass.com and decid.com (Dec 9, 2026): https://rdap.verisign.com/com/v1/domain/decidpass.com
 - Trademarkia "decid": https://www.trademarkia.com/search/trademarks?q=decid ; DECIDE Reg. No. 7310971: https://gleanmark.com/trademark/uspto-90980776 ; DECIDE Serial 90156382: https://trademarkdir.com/trademark/decide-90156382
 
 **decID's own evidence** (in the repository)

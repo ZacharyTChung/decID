@@ -1,0 +1,525 @@
+{
+ "query": "DEC ID",
+ "total": "3,747",
+ "loaded": 50,
+ "rows": [
+  {
+   "wordmark": "DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009",
+    "040"
+   ],
+   "serial": "78505187",
+   "owner": "BetaBatt, Inc. (CORPORATION; TEXAS, USA)",
+   "goods": "IC 009: Power generating and/or storage devices, namely, batteries..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "036",
+    "042"
+   ],
+   "serial": "74102185",
+   "owner": "LIGNELLI, JAMES E. (INDIVIDUAL; USA)",
+   "goods": "IC 036: [ real estate appraisal and valuation services ].; IC 042: [..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "016"
+   ],
+   "serial": "73439898",
+   "owner": "Duplo Seizo Kabushiki Kaisha (CORPORATION; JAPAN)",
+   "goods": "IC 016: [ Paper Processing Machines for Office Use-Namely,..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "010"
+   ],
+   "serial": "75816326",
+   "owner": "IMV TECHNOLOGIES (CORPORATION; FRANCE)",
+   "goods": "IC 010: VETERINARY APPARATUS, NAMELY ESTRUS DETECTION DEVICES FOR..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009"
+   ],
+   "serial": "74242523",
+   "owner": "Diamond Entertainment Corporation (CORPORATION; CALIFORNIA, USA)",
+   "goods": "IC 009: [ audio and video tapes featuring entertainment and..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "040",
+    "042"
+   ],
+   "serial": "88367792",
+   "owner": "Defense Electronics Corporation (CORPORATION; FLORIDA, USA)",
+   "goods": "IC 040: [ prototype fabrication, fabrication and assembly of..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "040"
+   ],
+   "serial": "75228391",
+   "owner": "Detroit Electro-Coatings Company, L.L.C. (LIMITED LIABILITY COMPANY; MICHIGAN, USA)",
+   "goods": "IC 040: [ electro-coating services ]."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009",
+    "040"
+   ],
+   "serial": "77036122",
+   "owner": "BetaBatt, Inc. (CORPORATION; TEXAS, USA)",
+   "goods": "IC 009: Power generating and/or storage devices, namely, batteries..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEAD",
+   "classes": [
+    "009"
+   ],
+   "serial": "72140108",
+   "owner": "DICKSON ELECTRONICS CORPORATION (CORPORATION; DELAWARE, USA)",
+   "goods": "US 021: [ ELECTRONIC PARTS AND ASSEMBLIES, PARTICULARLY SEMICONDUCTOR..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "035",
+    "042"
+   ],
+   "serial": "87356810",
+   "owner": "Domain Experts Corporation (CORPORATION; CALIFORNIA, USA)",
+   "goods": "IC 035: Consulting and information concerning accounting; Consulting..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "042"
+   ],
+   "serial": "77793064",
+   "owner": "Behavioral Healthcare Providers (non-profit corporation; MINNESOTA, USA)",
+   "goods": "IC 042: Providing Online Non-Downloadable Software in the Behavioral..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "010"
+   ],
+   "serial": "87307409",
+   "owner": "HOYA CORPORATION (CORPORATION; JAPAN)",
+   "goods": "IC 010: Medical endoscopes and parts and fittings therefor."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "040"
+   ],
+   "serial": "76601867",
+   "owner": "Detroit Electro-Coatings Company, L.L.C. (LIMITED LIABILITY COMPANY; MICHIGAN, USA)",
+   "goods": "IC 040: [ Electro coating services, metal finishing services and..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "036",
+    "042"
+   ],
+   "serial": "74563118",
+   "owner": "LIGNELLI, JAMES E. (INDIVIDUAL; USA)",
+   "goods": "IC 036: [ real estate appraisal and valuation services ].; IC 042: [..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEAD",
+   "classes": [
+    "009",
+    "009"
+   ],
+   "serial": "72365567",
+   "owner": "DIGITAL EQUIPMENT CORPORATION (CORPORATION; MASSACHUSETTS, USA)",
+   "goods": "US 026: [ DIGITAL DATA PROCESSING EQUIPMENT AND COMPONENTS, CONTROL..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "007"
+   ],
+   "serial": "74066355",
+   "owner": "Designed Equipment Corp. (CORPORATION; ILLINOIS, USA)",
+   "goods": "IC 007: [ davit systems comprising davits and sockets to support..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "014"
+   ],
+   "serial": "74121213",
+   "owner": "RICHLINE GROUP, INC. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 014: [ ladies' jewelry ]."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009",
+    "040",
+    "042"
+   ],
+   "serial": "77426062",
+   "owner": "Defense Electronics Corporation (CORPORATION; FLORIDA, USA)",
+   "goods": "IC 009: electronic components, namely, power supplies, electrical..."
+  },
+  {
+   "wordmark": "DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "009"
+   ],
+   "serial": "74444800",
+   "owner": "Singleton Corporation (CORPORATION; OHIO, USA)",
+   "goods": "IC 009: [ corrosion test chambers ]."
+  },
+  {
+   "wordmark": "DEC KOPKOC",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "025"
+   ],
+   "serial": "98385245",
+   "owner": "LU, HONGSHENG (INDIVIDUAL; CHINA)",
+   "goods": "IC 025: Gloves; Hats; Hoodies; Scarfs; Shoes; Trousers; Short-sleeved..."
+  },
+  {
+   "wordmark": "EN-DEC",
+   "status": "DEAD",
+   "classes": [
+    "009"
+   ],
+   "serial": "73095327",
+   "owner": "REACH ELECTRONICS, INC. (CORPORATION; NEBRASKA, USA)",
+   "goods": "IC 009: [ ELECTRONIC UNITS-NAMELY, COMBINATION ENCODERS AND DECODERS..."
+  },
+  {
+   "wordmark": "DEC-KOTE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "030"
+   ],
+   "serial": "73110700",
+   "owner": "H. C. Brill Company, Inc. (UNKNOWN; Not in List)",
+   "goods": "IC 030: [ CONFECTIONERY COATING FOR DONUTS, COOKIES, AND THE LIKE ]."
+  },
+  {
+   "wordmark": "PET-DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "005"
+   ],
+   "serial": "73287458",
+   "owner": "BEECHAM, INC. (CORPORATION; TENNESSEE, USA)",
+   "goods": "IC 005: [ Tablets for Use in the Treatment of Worms in Dogs ]."
+  },
+  {
+   "wordmark": "U-DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "009"
+   ],
+   "serial": "73279839",
+   "owner": "Medical Equipment Distributors, Inc. (CORPORATION; ILLINOIS, USA)",
+   "goods": "IC 009: [ Environmental Controls for the Physically Handicapped ]."
+  },
+  {
+   "wordmark": "SPEC-DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "006",
+    "011",
+    "019"
+   ],
+   "serial": "78722887",
+   "owner": "Zurn Industries, LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA)",
+   "goods": "IC 006: [ Building materials, namely trench drains, area drains,..."
+  },
+  {
+   "wordmark": "DEC DECHENG",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "012"
+   ],
+   "serial": "97181207",
+   "owner": "Shengtong Huarui Technology (Hainan) Co., Ltd. (limited company (ltd.); CHINA)",
+   "goods": "IC 012: Anti-theft automotive alarms; Automobile suspension devices,..."
+  },
+  {
+   "wordmark": "G-DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "009"
+   ],
+   "serial": "78484258",
+   "owner": "Fender Musical Instruments Corporation (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 009: [ Amplifiers ]."
+  },
+  {
+   "wordmark": "DEC-ETS",
+   "status": "DEAD",
+   "classes": [
+    "020"
+   ],
+   "serial": "72249067",
+   "owner": "POLY-DEC CO., INC. (CORPORATION; NEW JERSEY, USA)",
+   "goods": "US 050: [ HEAT FUSIBLE COLORED AND UNCOLORED TRANSPARENT PLASTIC..."
+  },
+  {
+   "wordmark": "FLITE-DEC",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "011"
+   ],
+   "serial": "98871925",
+   "owner": "Sloan Valve Company (CORPORATION; Delaware, USA)",
+   "goods": "IC 011: Wash basins being parts of sanitary installations."
+  },
+  {
+   "wordmark": "BLUE DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "001"
+   ],
+   "serial": "79325386",
+   "owner": "ASAHI KASEI KABUSHIKI KAISHA (CORPORATION; JAPAN)",
+   "goods": "IC 001: Battery electrolytes."
+  },
+  {
+   "wordmark": "DEC LOC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "006"
+   ],
+   "serial": "77686785",
+   "owner": "Dec Loc, Inc. (CORPORATION; CALIFORNIA, USA)",
+   "goods": "IC 006: Metal locks for skateboards, snowboards and scooters."
+  },
+  {
+   "wordmark": "DEC-KOR",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "006"
+   ],
+   "serial": "74400627",
+   "owner": "Dec-Kor, Inc. (CORPORATION; MICHIGAN, USA)",
+   "goods": "IC 006: [ post mountable, fence mountable and pole mountable metal..."
+  },
+  {
+   "wordmark": "DEC-KING",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "006"
+   ],
+   "serial": "74565095",
+   "owner": "ILLINOIS TOOL WORKS INC. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 006: metal fasteners, namely, [ pins, bolts, studs, ] screws, [..."
+  },
+  {
+   "wordmark": "SCULPTURE DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "016",
+    "027"
+   ],
+   "serial": "74518228",
+   "owner": "Ontario Paint & Wallpaper Limited (CORPORATION; CANADA)",
+   "goods": "IC 016: wallpaper sample books.; IC 027: plastic and vinyl..."
+  },
+  {
+   "wordmark": "EASI-DEC",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "006",
+    "007",
+    "009"
+   ],
+   "serial": "85663202",
+   "owner": "Easi-Dec Access Systems Ltd (COMPANY; UNITED KINGDOM)",
+   "goods": "IC 006: Access platforms being prefabricated metal platforms not for..."
+  },
+  {
+   "wordmark": "DEC STAR",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "011"
+   ],
+   "serial": "86106604",
+   "owner": "Regal Beloit America, Inc. (CORPORATION; WISCONSIN, USA)",
+   "goods": "IC 011: blower assembly for use in heating, ventilation, and air..."
+  },
+  {
+   "wordmark": "AV-DEC",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "009",
+    "017"
+   ],
+   "serial": "76683518",
+   "owner": "Aviation Device & Electronic Components,LLC (LIMITED LIABILITY COMPANY; TEXAS, USA)",
+   "goods": "IC 009: Aircraft antenna gaskets especially designed for aircraft..."
+  },
+  {
+   "wordmark": "HYJS DEC.",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "020"
+   ],
+   "serial": "97042784",
+   "owner": "Zhongshan Jiasheng Lighting Co., Ltd. (limited company (ltd.); CHINA)",
+   "goods": "IC 020: [ [ Vitrines; Bathroom furniture; ] Bathroom mirrors; Bathroom..."
+  },
+  {
+   "wordmark": "COMPU-DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009"
+   ],
+   "serial": "73366734",
+   "owner": "SONIC INSTRUMENTS, INC. (CORPORATION; NEW JERSEY, USA)",
+   "goods": "IC 009: [ ELECTRONIC INSTRUMENTS WHICH GENERATE A MULTI-SLOPE WAVEFORM..."
+  },
+  {
+   "wordmark": "PERMA-DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "019"
+   ],
+   "serial": "78744403",
+   "owner": "Innovative Venture Technologies, LLC (LIMITED LIABILITY COMPANY; NEW MEXICO, USA)",
+   "goods": "IC 019: Roofing system comprising pre-manufactured non-metal panels,..."
+  },
+  {
+   "wordmark": "B-DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "009"
+   ],
+   "serial": "78707444",
+   "owner": "Fender Musical Instruments Corporation (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 009: [ Amplifiers ]."
+  },
+  {
+   "wordmark": "DYNAMIC DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "042"
+   ],
+   "serial": "78853758",
+   "owner": "Kemper Independence Insurance Company (CORPORATION; ILLINOIS, USA)",
+   "goods": "IC 042: Providing temporary use of on-line non-downloadable software..."
+  },
+  {
+   "wordmark": "PEBBLE DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "019"
+   ],
+   "serial": "76271103",
+   "owner": "Pebble Technology, Inc (CORPORATION; ARIZONA, USA)",
+   "goods": "IC 019: [ Cement-based aggregate mix for use in surfacing sidewalks,..."
+  },
+  {
+   "wordmark": "JAN DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "025"
+   ],
+   "serial": "76365809",
+   "owner": "IBS Inc. (CORPORATION; NEW JERSEY, USA)",
+   "goods": "IC 025: [ Shirts, jackets, pants and caps ]."
+  },
+  {
+   "wordmark": "GIFTS & DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "016"
+   ],
+   "serial": "75681150",
+   "owner": "Reed Elsevier Properties Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 016: [ Magazine and magazine supplements in the field of specialty..."
+  },
+  {
+   "wordmark": "REC-DEC",
+   "status": "DEADABANDONED",
+   "classes": [
+    "017"
+   ],
+   "serial": "76050029",
+   "owner": "Hudon, Richard (UNKNOWN; CANADA)",
+   "goods": "IC 017: Interlocking portable reinforced polyurethane and/or plastic..."
+  },
+  {
+   "wordmark": "DEC TERMINALWORKS",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009",
+    "037",
+    "042"
+   ],
+   "serial": "74363542",
+   "owner": "DIGITAL EQUIPMENT CORPORATION (CORPORATION; MASSACHUSETTS, USA)",
+   "goods": "IC 009: [ computer software for use in connection with distribution..."
+  },
+  {
+   "wordmark": "DEC-TEC",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "017",
+    "027"
+   ],
+   "serial": "74379849",
+   "owner": "Skyline Building Systems Inc. (CORPORATION; CANADA)",
+   "goods": "IC 017: caulking, adhesive tape and adhesive sealant for vinyl..."
+  },
+  {
+   "wordmark": "PRO-DEC",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "002"
+   ],
+   "serial": "74381061",
+   "owner": "INSL - X PRODUCTS CORPORATION (CORPORATION; NEW YORK, USA)",
+   "goods": "IC 002: [ coatings; namely, paint but specifically excluding textured..."
+  },
+  {
+   "wordmark": "I-DEC",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "010"
+   ],
+   "serial": "79385339",
+   "owner": "HOYA CORPORATION (CORPORATION; JAPAN)",
+   "goods": "IC 010: Endoscopes for medical purposes; duodenoscopes for medical..."
+  }
+ ]
+}

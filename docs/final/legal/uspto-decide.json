@@ -1,0 +1,520 @@
+{
+ "query": "DECIDE",
+ "total": "509",
+ "loaded": 50,
+ "rows": [
+  {
+   "wordmark": "U DECIDE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "016"
+   ],
+   "serial": "75570523",
+   "owner": "Yellow Brick Publishing, Inc. (CORPORATION; MARYLAND, USA)",
+   "goods": "IC 016: [ motivational playing cards for goal setting and decision..."
+  },
+  {
+   "wordmark": "UUU DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "035"
+   ],
+   "serial": "78685067",
+   "owner": "Banasiak, Robert J. (INDIVIDUAL; USA)",
+   "goods": "IC 035: Novelty items, namely shirts, bumper stickers, keychains,..."
+  },
+  {
+   "wordmark": "DECIDE & DESIGN",
+   "status": "DEADABANDONED",
+   "classes": [
+    "006",
+    "011",
+    "019",
+    "024"
+   ],
+   "serial": "78819236",
+   "owner": "LF, LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA)",
+   "goods": "IC 006: METAL DOORS.; IC 011: LAMPS AND LAMP SHADES; ELECTRIC LIGHTING..."
+  },
+  {
+   "wordmark": "CAN'T DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "020"
+   ],
+   "serial": "87650365",
+   "owner": "Springs Global US, Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 020: Pillows."
+  },
+  {
+   "wordmark": "I'LL DECIDE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "025"
+   ],
+   "serial": "75297040",
+   "owner": "Headwall Ventures, Inc. (CORPORATION; TEXAS, USA)",
+   "goods": "IC 025: [ clothing, namely, shirts, caps, sweaters, jackets, shorts,..."
+  },
+  {
+   "wordmark": "I'LL DECIDE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "025"
+   ],
+   "serial": "77388124",
+   "owner": "I'LL DECIDE, LLC (LIMITED LIABILITY COMPANY; FLORIDA, USA)",
+   "goods": "IC 025: [ Clothing, namely, T-Shirts, underwear, sweatpants, baby..."
+  },
+  {
+   "wordmark": "U DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "003"
+   ],
+   "serial": "85164621",
+   "owner": "GlaxoSmithKline LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA)",
+   "goods": "IC 003: Oral care preparations, namely, dentifrices, dental gels,..."
+  },
+  {
+   "wordmark": "DISCUSS & DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "035"
+   ],
+   "serial": "77089344",
+   "owner": "Zytes Technologies, Inc, (CORPORATION; CALIFORNIA, USA)",
+   "goods": "IC 035: Advertising and commercial information services, via the..."
+  },
+  {
+   "wordmark": "I'LL DECIDE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "016"
+   ],
+   "serial": "75297039",
+   "owner": "Headwall Ventures, Inc. (CORPORATION; TEXAS, USA)",
+   "goods": "IC 016: [ paper goods and printed matter, namely, stationery, posters,..."
+  },
+  {
+   "wordmark": "RIDE & DECIDE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "012"
+   ],
+   "serial": "78175121",
+   "owner": "STRATOS BOATS, LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA)",
+   "goods": "IC 012: [ boats and structural parts therefor ]."
+  },
+  {
+   "wordmark": "CAN'T DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "024"
+   ],
+   "serial": "87650375",
+   "owner": "Springs Global US, Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 024: Mattress pads."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "041"
+   ],
+   "serial": "86314373",
+   "owner": "Wells Fargo & Company (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 041: Business training in the field of critical thinking, decision..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "014",
+    "025"
+   ],
+   "serial": "86902624",
+   "owner": "Singleton, Curron (INDIVIDUAL; USA)",
+   "goods": "IC 014: [ Jewelry ].; IC 025: [ T-shirts; Sweatshirts; Sweat pants;..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "042"
+   ],
+   "serial": "90156382",
+   "owner": "Norwich University Applied Research Institutes, Ltd. (non-profit research and development corporation; VERMONT, USA)",
+   "goods": "IC 042: Software as a service (SaaS) services featuring software for..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "045"
+   ],
+   "serial": "90095310",
+   "owner": "HORN, DOUGLAS (INDIVIDUAL; USA)",
+   "goods": "IC 045: Arbitration, mediation and alternative dispute resolution..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "009"
+   ],
+   "serial": "87102006",
+   "owner": "Norwich University Applied Research Institutes, Ltd. (non-profit research and development corporation; VERMONT, USA)",
+   "goods": "IC 009: Computer software for simulation of cyber attacks, natural..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009",
+    "042"
+   ],
+   "serial": "85735580",
+   "owner": "EBAY INC. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 009: Computer software in the form of a mobile application for use..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "009",
+    "016",
+    "041",
+    "044"
+   ],
+   "serial": "97822318",
+   "owner": "Northwell Health, Inc. (CORPORATION; NEW YORK, USA)",
+   "goods": "IC 009: Downloadable printable educational materials related to..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "042"
+   ],
+   "serial": "90980776",
+   "owner": "Intuitive Research and Technology Corporation (CORPORATION; TEXAS, USA)",
+   "goods": "IC 042: Software as a Service (SaaS) services featuring software for..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009"
+   ],
+   "serial": "90680347",
+   "owner": "Intuitive Research and Technology Corporation (CORPORATION; TEXAS, USA)",
+   "goods": "IC 009: Downloadable software for use in security analysis for..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEPENDING",
+   "classes": [
+    "005"
+   ],
+   "serial": "99658835",
+   "owner": "Nichino America, Inc. (CORPORATION; Delaware, USA)",
+   "goods": "IC 005: Fungicides for turf use."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "035"
+   ],
+   "serial": "86198872",
+   "owner": "Perceptix LLC (CORPORATION; COLORADO, USA)",
+   "goods": "IC 035: [ Assistance, advisory services and consultancy with regard to..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009",
+    "045"
+   ],
+   "serial": "87664465",
+   "owner": "DUA CORP (CORPORATION; CALIFORNIA, USA)",
+   "goods": "IC 009: Downloadable mobile applications for dating and meeting..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "042"
+   ],
+   "serial": "97182755",
+   "owner": "LockerDome, Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 042: Platform as a service (PAAS) featuring proprietary computer..."
+  },
+  {
+   "wordmark": "O-KAY DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "041"
+   ],
+   "serial": "99056317",
+   "owner": "O-KAY DECIDE LLC (LIMITED LIABILITY COMPANY; Illinois, USA)",
+   "goods": "IC 041: Career coaching services; Conducting workshops and seminars in..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "009",
+    "016",
+    "041",
+    "044"
+   ],
+   "serial": "97822336",
+   "owner": "Northwell Health, Inc. (CORPORATION; NEW YORK, USA)",
+   "goods": "IC 009: Downloadable printable educational materials related to..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "005"
+   ],
+   "serial": "97650990",
+   "owner": "Nichino America, Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 005: Fungicides for turf use."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "005"
+   ],
+   "serial": "97659209",
+   "owner": "Curae Pharma360, Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 005: Oral contraceptives."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "042"
+   ],
+   "serial": "90980775",
+   "owner": "Intuitive Research and Technology Corporation (CORPORATION; TEXAS, USA)",
+   "goods": "IC 042: Software as a Service (SaaS) services featuring software for..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "009"
+   ],
+   "serial": "90680295",
+   "owner": "Intuitive Research and Technology Corporation (CORPORATION; TEXAS, USA)",
+   "goods": "IC 009: Downloadable software for use in security analysis for..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "005"
+   ],
+   "serial": "88509595",
+   "owner": "Nichino America, Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 005: [ Fungicides for turf use ]."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "009"
+   ],
+   "serial": "78658763",
+   "owner": "SSS Research, Inc. (CORPORATION; ILLINOIS, USA)",
+   "goods": "IC 009: [ Computer software for intelligence analysis and..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "005"
+   ],
+   "serial": "78036752",
+   "owner": "Bristol-Myers Squibb Company (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 005: pharmaceutical preparations for the treatment of..."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "020"
+   ],
+   "serial": "79350565",
+   "owner": "Wilkhahn Wilkening + Hahne GmbH + Co. KG (LIMITED PARTNERSHIP; GERMANY)",
+   "goods": "IC 020: Furniture."
+  },
+  {
+   "wordmark": "DECIDE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "005"
+   ],
+   "serial": "85014453",
+   "owner": "Bellicum Pharmaceuticals, Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 005: [ Pharmaceuticals for use in the treatment of cancer and..."
+  },
+  {
+   "wordmark": "LEARN. DECIDE. PROSPER.",
+   "status": "LIVEPENDING",
+   "classes": [
+    "042"
+   ],
+   "serial": "50137078",
+   "owner": "OLYVANTA LLC (LIMITED LIABILITY COMPANY; Michigan, USA)",
+   "goods": "IC 042: Software as a service (SAAS) services featuring software for..."
+  },
+  {
+   "wordmark": "THINK. THEN DECIDE.",
+   "status": "DEADABANDONED",
+   "classes": [
+    "005"
+   ],
+   "serial": "74339706",
+   "owner": "Solgar Vitamin Company, Inc. (CORPORATION; NEW YORK, USA)",
+   "goods": "IC 005: [ vitamins, minerals and dietary supplements ]."
+  },
+  {
+   "wordmark": "DECIDE - N - DINE",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "009"
+   ],
+   "serial": "87090688",
+   "owner": "HOMic LLC (LIMITED LIABILITY COMPANY; ILLINOIS, USA)",
+   "goods": "IC 009: [ Downloadable mobile applications for finding restaurants ]."
+  },
+  {
+   "wordmark": "U DECIDE IT.",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "025"
+   ],
+   "serial": "86124033",
+   "owner": "Tessa Weber (INDIVIDUAL; USA)",
+   "goods": "IC 025: Hats; pants; shirts; shorts; socks; sweat pants; sweat shirts;..."
+  },
+  {
+   "wordmark": "PAUSE. REFLECT. DECIDE.",
+   "status": "DEADABANDONED",
+   "classes": [
+    "036"
+   ],
+   "serial": "99034810",
+   "owner": "Melody Brady (INDIVIDUAL; USA)",
+   "goods": "IC 036: Investment consultancy; Investment clubs; Investment..."
+  },
+  {
+   "wordmark": "QUESTION, EXPLORE, DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "041"
+   ],
+   "serial": "75822261",
+   "owner": "TheScience.com, Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 041: education and entertainment services, namely providing..."
+  },
+  {
+   "wordmark": "DECIDE. DEVELOP. DELIVER.",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "041"
+   ],
+   "serial": "90109670",
+   "owner": "Astroff Consultants Inc. (CORPORATION; CANADA)",
+   "goods": "IC 041: Training and coaching of candidates and prospective candidates..."
+  },
+  {
+   "wordmark": "CONTRIBUTE, INFLUENCE, DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "041"
+   ],
+   "serial": "98749123",
+   "owner": "J C COMPANIES LLC (LIMITED LIABILITY COMPANY; Indiana, USA)",
+   "goods": "IC 041: Educational services, namely, conducting classes, seminars,..."
+  },
+  {
+   "wordmark": "DECIDE. COMMIT. SUCCEED!",
+   "status": "DEADCANCELLED",
+   "classes": [
+    "044"
+   ],
+   "serial": "76522614",
+   "owner": "BEACHBODY, LLC (LIMITED LIABILITY COMPANY; DELAWARE, USA)",
+   "goods": "IC 044: [ diet programs in the nature of weight reduction diet..."
+  },
+  {
+   "wordmark": "TRY AND DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "009"
+   ],
+   "serial": "77335743",
+   "owner": "ACRONIS INTERNATIONAL GMBH (CORPORATION; SWITZERLAND)",
+   "goods": "IC 009: Computer software for use in backup and restoration of hard..."
+  },
+  {
+   "wordmark": "OMELETTE U DECIDE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "043"
+   ],
+   "serial": "98896910",
+   "owner": "OMELETTE U DECIDE LLC (LIMITED LIABILITY COMPANY; California, USA)",
+   "goods": "IC 043: Restaurant services featuring omelettes."
+  },
+  {
+   "wordmark": "DECIDE IT'S DONE",
+   "status": "LIVEREGISTERED",
+   "classes": [
+    "041"
+   ],
+   "serial": "97394255",
+   "owner": "Darrell Jenkins (INDIVIDUAL; USA)",
+   "goods": "IC 041: Life coaching services in the field of mindset, world..."
+  },
+  {
+   "wordmark": "DON'T PREDICT, DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "042"
+   ],
+   "serial": "90245282",
+   "owner": "Savvi AI Inc. (CORPORATION; DELAWARE, USA)",
+   "goods": "IC 042: Providing on-line non-downloadable software incorporating..."
+  },
+  {
+   "wordmark": "KRAMES CAREENGAGE DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "042",
+    "044"
+   ],
+   "serial": "87335783",
+   "owner": "The Staywell Company, LLC (LIMITED LIABILITY COMPANY; PENNSYLVANIA, USA)",
+   "goods": "IC 042: Providing temporary use of non-downloadable software for..."
+  },
+  {
+   "wordmark": "OMELETTE U DECIDE",
+   "status": "DEADABANDONED",
+   "classes": [
+    "043"
+   ],
+   "serial": "97232519",
+   "owner": "HUNDREDS UNIT LLC (LIMITED LIABILITY COMPANY; CALIFORNIA, USA)",
+   "goods": "IC 043: Restaurant services featuring omelettes."
+  }
+ ]
+}
