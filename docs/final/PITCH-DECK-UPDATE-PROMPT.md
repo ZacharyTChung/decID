@@ -23,7 +23,7 @@ This is a **follow-up message for the existing Lovable deck project** (the one b
 
 Update this deck for my **final fundraising pitch**. Keep the existing visual style exactly as it is: the colours, type, spacing, layout, transitions, presenter controls (arrow keys, the N key for notes, Present and PDF export) and the "one idea per slide, at most three short lines" rule. Change the deck to **exactly 14 slides** in the order below, replacing any old slides. I re-attached higher-resolution screenshots: **use the newly attached files wherever a file name matches**, and use the new screenshots and charts where listed. Never redraw, invent or alter the inside of any screenshot or chart. Crop, scale, round the corners (16 px) and add a soft shadow only.
 
-Make `PROTOTYPE_URL = "https://zacharytchung.github.io/decID/"` a single constant used for every link and QR code. Speaker notes go on every slide, written to the timings given (total about 7 minutes 30 seconds).
+Make `PROTOTYPE_URL = "https://zacharytchung.github.io/decID/"` a single constant used for every link and QR code. Speaker notes go on every slide, written to the timings given (total about 8 minutes 30 seconds).
 
 ### Slide 1. Title (0:20)
 - "decID", tagline **"Prove you're 21. Nothing else."**, subtitle "Reusable, private age verification for alcohol sellers and venues."
@@ -145,12 +145,12 @@ Make `PROTOTYPE_URL = "https://zacharytchung.github.io/decID/"` a single constan
 ### Final checks
 - Exactly 14 slides, at most three short lines of body text on each, every screenshot and chart from the attached files and sharp on a projector.
 - Every dollar figure must match the text above exactly: $4.25M, $3.31M, month 43, Jul 2030, $2.83M, $2.21M, $5.34M, $2,311, 8.1x, 4.6 months, 83%, $0.15, $0.08, $0.05, $149, $499, $1.00.
-- Total speaker-note time is about 7 minutes 30 seconds.
+- Total speaker-note time is about 8 minutes 30 seconds.
 
 ---
 
 ## After Lovable finishes
 
-- Present it once with the speaker notes and time yourself (target 7 to 8 minutes, inside the 5 to 10 minute window).
+- Present it once with the speaker notes and time yourself (target about 8 minutes 30 seconds, inside the 5 to 10 minute window).
 - Copy the deck's share link into `docs/final/SUBMISSION.md` and `PLAYBOOK.md` §16 (`[INSERT: deck link]`).
 - The talking points and the live demo click path are in `docs/final/PITCH-RECORDING-GUIDE.md`.

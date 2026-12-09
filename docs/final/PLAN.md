@@ -27,8 +27,8 @@ Points are given where the assignment brief states them. Items the brief lists w
 | Profit and loss | **100** | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `PLAYBOOK.md` §14 | Workbook and summary done (8,516 formulas, 0 errors after LibreOffice recalc); playbook section not started |
 | Technology due diligence | **50** | `PLAYBOOK.md` §15 | Not started |
 | Investor presentation (deck and pitch video) | – | `PITCH-DECK-UPDATE-PROMPT.md`, `PITCH-RECORDING-GUIDE.md`, `PLAYBOOK.md` §16 | Deck prompt done; Zach pastes it into Lovable (deck link and video: Needs Zach) |
-| Promotional video | – | `video/`, `PLAYBOOK.md` §17 | Not started (upload link: Needs Zach) |
-| Video podcast | – | `PODCAST.md`, `PLAYBOOK.md` §18 | Not started (recording: Needs Zach) |
+| Promotional video | – | `video/`, `PLAYBOOK.md` §17 | Video produced (16:9 and 9:16, 65.5 s) with storyboard and voiceover; music, voiceover recording and upload link: Needs Zach |
+| Video podcast | – | `PODCAST.md`, `PLAYBOOK.md` §18 | Run of show, questions, answer notes, thumbnail and title card done; recording: Needs Zach |
 | Sources | – | `PLAYBOOK.md` §19 | Not started |
 | Playbook as .docx | – | `decID-Playbook.docx` | Not started |
 | Individual reflection | – | `REFLECTION.md` | Not started |
@@ -42,7 +42,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 | 2. P&L model | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `charts/` | Done |
 | 3. Prototype update | `site/product/`, `src/components/product/`, tests, `PROTOTYPE-CHANGELOG.md` | Done |
 | 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Done |
-| 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Not started |
+| 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Done |
 | 6. Playbook | `PLAYBOOK.md`, `decID-Playbook.docx` | Not started |
 | 7. Reflection and submission | `REFLECTION.md`, `SUBMISSION.md` | Not started |
 
@@ -76,3 +76,4 @@ Points are given where the assignment brief states them. Items the brief lists w
 13. **Next.js security notice.** `next build` printed a SecurityFatalError recommending a Next.js upgrade, then built on retry. I didn't upgrade, because changing the framework version mid-project risks the test suites; it's recorded here and in the final report for Zach to decide.
 14. **Hosting.** GitHub Pages had never been enabled, and every deploy since the workflow was added had failed. I enabled it (source: GitHub Actions), pinned the runners to Ubuntu 24.04 because Playwright 1.56 doesn't support 26.04, and made Pages serve the full HTML document. The live site is https://zacharytchung.github.io/decID/, and the claude.ai artifact was republished with the same build (it is private until Zach shares it).
 15. **Deck.** 14 slides: "demo" and "in-person checks" share slide 5 (a live demo of both), to stay within 12 to 14. The SAM was refreshed from Marketintelo's $1.8B (a secondary source) to Mordor Intelligence's $5.4B (2025, about 17% CAGR), and the SOM is now the P&L's year 3 revenue.
+16. **Video pipeline.** The promo is generated, not hand-edited. `npm run promo-video` records the real prototype with Playwright and cuts both versions with ffmpeg. This ffmpeg build has no `drawtext` filter, so captions and cards are HTML rendered to PNG in the product's type and colours. Pitch timing is about 8:30 (the slide notes add up to 8:35).

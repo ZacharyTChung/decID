@@ -37,3 +37,5 @@ site/dist/
 .product-test/
 .product-site-test/
 site/product/dist/
+
+.promo-work/

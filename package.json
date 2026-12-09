@@ -41,7 +41,8 @@
     "test:product-site": "tsx site/product/build.ts && tsx scripts/product-site-test.ts",
     "verify-receipts": "tsx scripts/verify-receipts.ts",
     "deck-shots": "tsx scripts/deck-shots.ts",
-    "ads": "tsx scripts/render-ads.ts"
+    "ads": "tsx scripts/render-ads.ts",
+    "promo-video": "tsx scripts/promo-video.ts"
   },
   "dependencies": {
     "@auth0/mdl": "3.0.1",

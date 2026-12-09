@@ -1,0 +1,121 @@
+[
+ {
+  "id": "consent",
+  "start": 2.961,
+  "end": 8.607,
+  "phone": {
+   "x": 1379,
+   "y": 213,
+   "width": 496,
+   "height": 1040
+  },
+  "site": {
+   "x": 32,
+   "y": 200,
+   "width": 1291,
+   "height": 1019
+  }
+ },
+ {
+  "id": "checkout",
+  "start": 8.76,
+  "end": 13.286,
+  "phone": {
+   "x": 1379,
+   "y": 213,
+   "width": 496,
+   "height": 1040
+  },
+  "site": {
+   "x": 32,
+   "y": 200,
+   "width": 1291,
+   "height": 1019
+  }
+ },
+ {
+  "id": "door",
+  "start": 14.3,
+  "end": 21.677,
+  "phone": {
+   "x": 1379,
+   "y": 213,
+   "width": 496,
+   "height": 1040
+  },
+  "site": {
+   "x": 32,
+   "y": 200,
+   "width": 1291,
+   "height": 1019
+  }
+ },
+ {
+  "id": "underage",
+  "start": 22.548,
+  "end": 27.655,
+  "phone": {
+   "x": 1379,
+   "y": 213,
+   "width": 496,
+   "height": 1040
+  },
+  "site": {
+   "x": 32,
+   "y": 200,
+   "width": 1291,
+   "height": 1019
+  }
+ },
+ {
+  "id": "fraud",
+  "start": 31.246,
+  "end": 37.286,
+  "phone": {
+   "x": 1379,
+   "y": 213,
+   "width": 496,
+   "height": 1040
+  },
+  "site": {
+   "x": 32,
+   "y": 200,
+   "width": 1291,
+   "height": 1758
+  }
+ },
+ {
+  "id": "tamper",
+  "start": 37.972,
+  "end": 44.029,
+  "phone": {
+   "x": 1379,
+   "y": 213,
+   "width": 496,
+   "height": 1040
+  },
+  "site": {
+   "x": 32,
+   "y": 200,
+   "width": 1291,
+   "height": 2858
+  }
+ },
+ {
+  "id": "onboarding",
+  "start": 44.753,
+  "end": 58.558,
+  "phone": {
+   "x": 1379,
+   "y": 213,
+   "width": 496,
+   "height": 1040
+  },
+  "site": {
+   "x": 32,
+   "y": 200,
+   "width": 1291,
+   "height": 1019
+  }
+ }
+]
