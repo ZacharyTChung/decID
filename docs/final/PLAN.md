@@ -24,7 +24,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 | Business model (narrative) | **50** | `PLAYBOOK.md` §12 | Not started |
 | Marketing plan and go-to-market | **125** | `PLAYBOOK.md` §13, `ads/` | Not started |
 | A/B testable ads (at least 2) | part of GTM | `ads/*.png`, `ads/AB-TEST-PLAN.md` | Not started |
-| Profit and loss | **100** | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `PLAYBOOK.md` §14 | Not started |
+| Profit and loss | **100** | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `PLAYBOOK.md` §14 | Workbook and summary done (8,516 formulas, 0 errors after LibreOffice recalc); playbook section not started |
 | Technology due diligence | **50** | `PLAYBOOK.md` §15 | Not started |
 | Investor presentation (deck and pitch video) | – | `PITCH-DECK-UPDATE-PROMPT.md`, `PITCH-RECORDING-GUIDE.md`, `PLAYBOOK.md` §16 | Not started (deck link and video: Needs Zach) |
 | Promotional video | – | `video/`, `PLAYBOOK.md` §17 | Not started (upload link: Needs Zach) |
@@ -39,7 +39,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 | Phase | Output | Status |
 | --- | --- | --- |
 | 1. Plan and audit | `PLAN.md`, `PROTOTYPE-AUDIT.md` | Done |
-| 2. P&L model | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `charts/` | Not started |
+| 2. P&L model | `decID-PnL.xlsx`, `PNL-SUMMARY.md`, `charts/` | Done |
 | 3. Prototype update | `site/product/`, `src/components/product/`, tests, `PROTOTYPE-CHANGELOG.md` | Not started |
 | 4. Screenshots, A/B ads, deck prompt | `docs/deck-images/`, `ads/`, `PITCH-DECK-UPDATE-PROMPT.md` | Not started |
 | 5. Videos | `video/`, `PITCH-RECORDING-GUIDE.md`, `PODCAST.md` | Not started |
@@ -68,3 +68,7 @@ Points are given where the assignment brief states them. Items the brief lists w
 5. **The P&L is the single source of truth.** The pricing page in the prototype, the playbook, the deck prompt, the pitch guide and the ads plan all read from `PNL-SUMMARY.md`, which is generated from the same Python inputs that write the workbook.
 6. **No ads in the business model.** decID is a privacy product, so selling attention or data would contradict the promise. Paid ads appear only as a marketing cost.
 7. **Research runs in parallel** (cost and ad benchmarks; market, legal and trends) into `docs/final/research/`, with publisher, year and URL for every number. Anything unverifiable is labelled as my assumption, with the reasoning.
+8. **P&L structure.** 60 monthly columns on the build sheets (so years 4 and 5 are real sums), shown monthly for 36 months on the P&L sheet with months 37 to 60 grouped, plus annual columns. Month 1 = Jan 2027, when the seed round is assumed to close.
+9. **Issuance fee reading.** The midterm's "issuer fees (about $1 per Pass)" is modelled as a $1.00 issuance fee per new Pass, billed to the business whose check activates it (85% billable). decID pays the one-time ID check out of it (free for mobile-wallet IDs, $0.80 through a partner ID check), so the fee covers a real cost instead of charging consumers.
+10. **New Passes follow checks.** New Passes are a declining share of checks (12% in year 1, falling to 1.8% by year 5 as more people already hold a Pass), plus paid social, search and referrals. An earlier version used a fixed number per merchant and produced an implausible 17 checks per Pass in early months.
+11. **Result.** Break-even in month 43 (Jul 2030), cash trough $3.31M in month 42, seed ask **$4.25M**, month 36 run-rate ARR $2.83M, and year 3 revenue $2.21M (the midterm SOM was about $2.4M ARR by year 3; `PNL-SUMMARY.md` explains the gap). The conservative scenario doesn't break even within 60 months, and the playbook says so.

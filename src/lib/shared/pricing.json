@@ -1,0 +1,11 @@
+{
+  "_comment": "decID pricing. Single source for the prototype pricing page and the P&L builder (docs/final/model/build_pnl.py). Change prices here, then rebuild the P&L and the prototype.",
+  "currency": "USD",
+  "consumerPrice": 0,
+  "issuanceFee": 1.0,
+  "plans": [
+    { "id": "payg", "name": "Pay as you go", "monthly": 0, "perCheck": 0.15, "for": "Small shops and single venues getting started", "features": ["Online checkout and door checks", "Signed receipt for every check", "Dashboard and KPIs", "Email support"] },
+    { "id": "compliance", "name": "Compliance", "monthly": 149, "perCheck": 0.08, "for": "Licensed sellers who need proof for a regulator", "features": ["Everything in Pay as you go", "Auditor export, anchored on-chain", "Fraud signals and pass-back alerts", "Compliance assistant and weekly report"] },
+    { "id": "scale", "name": "Scale", "monthly": 499, "perCheck": 0.05, "for": "Multi-location venues, delivery fleets and platforms", "features": ["Everything in Compliance", "Multiple locations and door kits", "POS and delivery app integrations", "99.9% uptime SLA and priority support"] }
+  ]
+}
