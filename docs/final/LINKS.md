@@ -4,8 +4,8 @@ Every link below was loaded on the live site after the last deploy (`npx tsx scr
 
 | Deliverable | Direct URL |
 | --- | --- |
-| Technology Playbook (group document), PDF | https://zacharytchung.github.io/decID/files/decID-Playbook.pdf |
-| Technology Playbook (group document), DOCX | https://zacharytchung.github.io/decID/files/decID-Playbook.docx |
+| Technology Playbook, PDF | https://zacharytchung.github.io/decID/files/decID-Playbook.pdf |
+| Technology Playbook, DOCX | https://zacharytchung.github.io/decID/files/decID-Playbook.docx |
 | Presentation deck, web | https://zacharytchung.github.io/decID/deck/ |
 | Presentation deck, PDF | https://zacharytchung.github.io/decID/files/decID-Deck.pdf |
 | Presentation deck, PPTX (with speaker notes) | https://zacharytchung.github.io/decID/files/decID-Deck.pptx |
