@@ -40,7 +40,7 @@ for (let i = 0; i < n; i++) {
     const box = s.getBoundingClientRect();
     const out: string[] = [];
     s.querySelectorAll<HTMLElement>("*").forEach((el) => {
-      if (el.closest(".notes") || el.closest("svg")) return;
+      if (el.closest(".notes") || el.closest("svg") || el.parentElement?.classList.contains("crop")) return; // a cropped screenshot is clipped by its frame on purpose
       const r = el.getBoundingClientRect();
       if (r.width === 0 && r.height === 0) return;
       const name = `${el.tagName.toLowerCase()}.${[...el.classList].join(".")} "${(el.textContent || el.getAttribute("alt") || "").trim().slice(0, 40)}"`;
